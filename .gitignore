@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local config
+.env
+*.local
+
+# Runtime artefacts (traces, datasets); keep the folder, ignore contents
+data/*
+!data/.gitkeep
+
+# A frozen lockfile IS meant to be committed once generated:
+!requirements.lock.txt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

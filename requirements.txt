@@ -1,0 +1,15 @@
+# LearnLoop — Phase 0 dependencies (Python 3.12 recommended).
+# The [bedrock] extra pulls in the AWS signing deps (boto3/botocore).
+# Use a recent SDK: AnthropicBedrockMantle (needed for Opus 4.8) is new.
+#   pip install -U "anthropic[bedrock]"
+# After installing, freeze a lockfile:  pip freeze > requirements.lock.txt
+anthropic[bedrock]>=0.40
+pydantic>=2.5
+pydantic-settings>=2.1
+python-dotenv>=1.0
+pytest>=7.4
+
+# --- Arriving in later phases (roadmap; install when reached) ---
+# Phase 1+ : langgraph, langchain-core, langchain-aws (Bedrock-backed)
+# Phase 3  : docker            (sandboxed code execution)
+# Phase 8  : pandas            (metric export / analysis pipeline)
