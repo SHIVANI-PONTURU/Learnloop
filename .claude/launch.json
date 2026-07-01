@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "learnloop-web",
+      "runtimeExecutable": "S:\\Anaconda\\envs\\learnloop\\python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "learnloop.web.app:app", "--host", "127.0.0.1", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

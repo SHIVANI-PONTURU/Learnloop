@@ -9,6 +9,11 @@ pydantic-settings>=2.1
 python-dotenv>=1.0
 pytest>=7.4
 
+# --- Web UI (optional; the studio front-end) ---
+#   pip install -e ".[web]"   ->  installs the two lines below
+fastapi>=0.110
+uvicorn[standard]>=0.27
+
 # --- Arriving in later phases (roadmap; install when reached) ---
 # Phase 1+ : langgraph, langchain-core, langchain-aws (Bedrock-backed)
 # Phase 3  : docker            (sandboxed code execution)

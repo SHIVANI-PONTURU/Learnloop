@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LearnLoop — Socratic Coding Studio</title>
+  <link rel="stylesheet" href="/static/app.css?v=3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='none' stroke='%236d5cf5' stroke-width='8'/><path d='M30 62 Q50 30 70 62' fill='none' stroke='%236d5cf5' stroke-width='8' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+<div class="app">
+  <!-- ===================== Sidebar ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="9"/><path d="M28 64 Q50 28 72 64" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">Learn<b>Loop</b></span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="studio">
+        <span class="nav-ico">◆</span> Studio session
+      </button>
+      <div class="nav-future">
+        <button class="nav-item" disabled>👤 Career guidance <span class="soon">soon</span></button>
+        <button class="nav-item" disabled>💬 Personal chat <span class="soon">soon</span></button>
+        <button class="nav-item" disabled>✦ My interests <span class="soon">soon</span></button>
+        <button class="nav-item" disabled>⚙ Settings <span class="soon">soon</span></button>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button id="btn-trace" class="ghost-btn small">View raw trace</button>
+      <div class="sess-meta">
+        <span class="muted">session</span>
+        <code id="sess-id">—</code>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== Main ===================== -->
+  <main class="main">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="title">Studio session</h1>
+        <p class="subtitle"><span id="member-line">1 learner · 6 agents observing</span></p>
+      </div>
+      <div class="topbar-right">
+        <div class="seg" id="engine-toggle" title="Studio = six agents bid &amp; arbitrate (Condition B). Baseline = one answer-giving tutor (Condition A).">
+          <span class="seg-label">orchestrator</span>
+          <button class="seg-btn active" data-engine="studio">on</button>
+          <button class="seg-btn" data-engine="baseline">off</button>
+        </div>
+        <span class="badge model-badge" id="model-badge" title="live model">connecting…</span>
+        <button id="btn-theme" class="icon-btn" title="Toggle theme">◐</button>
+        <button id="btn-new" class="primary-btn small">New session</button>
+      </div>
+    </header>
+
+    <!-- Listening row -->
+    <div class="listening">
+      <span class="listening-label">listening</span>
+      <div class="chips" id="agent-chips"><!-- chips injected --></div>
+    </div>
+
+    <!-- Stage: chat + drawer -->
+    <section class="stage">
+      <div class="chat-col">
+        <div class="transcript" id="transcript">
+          <!-- empty state injected -->
+        </div>
+
+        <div class="composer">
+          <div class="quick" id="quick-actions">
+            <button class="chip-btn" data-quick="run">▶ Run my code</button>
+            <button class="chip-btn" data-quick="hint">💡 Ask for a hint</button>
+            <button class="chip-btn" data-quick="next">What should I do next?</button>
+            <button class="chip-btn" data-quick="solve">Just give me the answer</button>
+          </div>
+          <div class="composer-row">
+            <textarea id="composer-input" rows="1" placeholder="Message the studio…"></textarea>
+            <button id="btn-send" class="send-btn" title="Send (Enter)">
+              <span class="send-ico">➤</span> Send
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right drawer -->
+      <aside class="drawer" id="drawer">
+        <div class="drawer-head">
+          <div class="drawer-tabs">
+            <button class="tab active" data-tab="orch">Orchestrator</button>
+            <button class="tab" data-tab="code">Code &amp; Run</button>
+          </div>
+          <button id="btn-drawer" class="icon-btn small" title="Collapse panel">⟩</button>
+        </div>
+
+        <!-- Orchestrator inspector -->
+        <div class="tab-pane active" id="pane-orch">
+          <div id="orch-body" class="orch-body">
+            <div class="inspector-empty">
+              <div class="glass-ico">🔍</div>
+              <p>The <b>glass-box</b>. Every turn, each eligible agent submits a bid; the
+              Coordinator arbitrates and at most one speaks — or the studio stays silent.
+              Send a message and watch the decision unfold here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Code & Run -->
+        <div class="tab-pane" id="pane-code">
+          <div class="code-pane">
+            <div class="editor-wrap">
+              <div class="editor-bar">
+                <span class="muted">solution.py</span>
+                <span class="grow"></span>
+                <button id="btn-run" class="primary-btn small">▶ Run</button>
+              </div>
+              <div class="editor" id="editor">
+                <div class="gutter" id="gutter"></div>
+                <div class="code-area">
+                  <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+                  <textarea id="code-input" spellcheck="false" autocomplete="off"
+                            autocorrect="off" autocapitalize="off" wrap="off"
+                            placeholder="# write your Python here, then press Run"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="console" id="console">
+              <div class="console-head">
+                <span>run output</span>
+                <span class="console-status muted" id="console-status">no run yet</span>
+              </div>
+              <pre class="console-body" id="console-body">—</pre>
+            </div>
+
+            <div class="hint-ladder">
+              <div class="hint-head">
+                <span>hint ladder</span>
+                <button id="btn-hint" class="ghost-btn small">Ask for a hint ↑</button>
+              </div>
+              <div class="rungs" id="rungs"><!-- injected --></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<!-- Raw-trace modal -->
+<div class="modal-backdrop" id="trace-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Session trace <span class="muted" id="trace-count"></span></h2>
+      <button id="btn-trace-close" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body"><table class="trace-table" id="trace-table"></table></div>
+    <div class="modal-foot muted">The append-only log — the single source of truth every metric reads (proposal §4.10).</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>
