@@ -6,7 +6,7 @@ This is my MSc dissertation for the MSc Generative AI at the University of Exete
 
 [Live deployment](https://learnloopstudio.com) (sign-in required) · [Results report](docs/Results/RQ-Results.md) · [Dissertation source](docs/Report/main.tex)
 
-![Faithfulness of agent claims by role](docs/Results/figures/F8_faithfulness_by_role.png)
+![A recorded group session in the LearnLoop studio](docs/images/studio.png)
 
 ## The problem
 
@@ -23,6 +23,8 @@ Large language models now solve most introductory programming exercises outright
 
 ## How it works
 
+![How LearnLoop decides who speaks](docs/images/architecture.png)
+
 ```mermaid
 flowchart LR
     L["Learner turn<br/>chat, code run,<br/>challenge"] --> E["Eligibility<br/>rules in code"]
@@ -33,6 +35,8 @@ flowchart LR
     A --> T["Trace<br/>append-only,<br/>replayable"]
     R --> T
 ```
+
+<img src="docs/images/orchestrator.png" alt="The Orchestrator panel for one turn: Debugger 0.88 against Planner 0.53" width="380" align="right">
 
 - The Coordinator is not an agent. It is deterministic code that observes the group, assigns sub-goals and arbitrates turns.
 - Role separation: the Planner plans work that has not happened yet and does not see run evidence. The Critic, Debugger and Solver are given the executed-run evidence. The Motivator uses behavioural signals (idle time, failed runs, who has spoken) rather than guessing emotions from text.
@@ -60,6 +64,8 @@ Agent claims were labelled for faithfulness (is the claim supported by the evide
 **The architectural claims held.** At most one agent spoke in all 326 arbitrated turns. All 2,944 belief updates name whose model changed. All 181 grounded claims carry a real source id. All 15 sessions replay from the log with no model calls.
 
 **The hint ladder scales with difficulty.** The mean deepest rung reached was 1.25 on easy, 2.25 on medium and 3.43 on hard, and the ladder was driven to its final rung in 6 of 7 hard sessions. Over-reliance took the form of climbing the ladder to exhaustion rather than asking for the answer (3 requests) or copying code (1 click).
+
+<img src="docs/images/belief-updates.png" alt="Belief updates with before and after values, read from the trace" width="380" align="right">
 
 **Learners corrected the studio far more than predicted.** The analysis plan predicted zero to two corrections. There were 45, 41 of them spontaneous, and every one caused a logged belief update. The studio itself was badly calibrated (expected calibration error 0.300, overconfident in every bin).
 
