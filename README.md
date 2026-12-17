@@ -4,7 +4,7 @@ LearnLoop is a Socratic coding studio (it teaches by asking questions and giving
 
 This is my MSc dissertation for the MSc Generative AI at the University of Exeter (2025 to 2026), supervised by Solomon Oyelere.
 
-[Live deployment](https://learnloopstudio.com) (sign-in required) · [Results report](docs/Results/RQ-Results.md) · [Dissertation source](docs/Report/main.tex)
+[Live deployment](https://learnloopstudio.com) (sign-in required) · [Blog post](https://medium.com/@shivaniponturu/learnloop-teach-the-student-dont-solve-the-problem-c4564fcd5e88) · [Results report](docs/Results/RQ-Results.md) · [Dissertation source](docs/Report/main.tex)
 
 ![A recorded group session in the LearnLoop studio](docs/images/studio.png)
 
@@ -146,3 +146,4 @@ Claude Code (Anthropic's AI coding assistant) helped write the code. The tutor a
 - [docs/multi-agent-architecture.md](docs/multi-agent-architecture.md): A plain tour of the bid-and-arbitrate design
 - [STATE.md](STATE.md): Design decisions, bug log and per-session iteration log
 - [docs/Report/](docs/Report/): The dissertation (LaTeX, compiles on Overleaf)
+- Read the blog post at [LearnLoop: Teach the student, don't solve the problem](https://medium.com/@shivaniponturu/learnloop-teach-the-student-dont-solve-the-problem-c4564fcd5e88)
