@@ -1,0 +1,37 @@
+# Evidence file for P19
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P19 (group 7), took part in 1 session(s): G7-E6 [easy]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 31 (31 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 15
+  code runs triggered          : 8
+  hint requests                : 2
+  times they told the studio it was wrong : 3
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 47%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E6: 10 of 10 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • open question and I want your actual position with a percentage, not both sides. every bus in our fleet has the same governed top speed, so should max_speed be a class attribute instead of an instance attribute? pick a side, say how confident you are, and say what would change yo
+  • I am probably behind Jyothi on this. I have done lists and dictionaries and if else and that is mostly it. I have seen the word self in class but I could not tell you what it does. I would rather not own the part with the maths in it if there is any.
+  • I disagree with what the critic said earlier. it told us our solution is correct and then described a bug that breaks it in the same message. six passing tests do not make it correct when none of them create two vehicles and add a feature to one.
+  • before either of us writes anything, if the fleet holds 10000 vehicles, roughly how many passes does the report need to get both the average mileage and the fastest vehicle, and does giving every vehicle its own service log change that count?
+  • can you explain what an instance attribute actually is and how it is different from a normal variable? the description says each object holds its own values but I do not understand how the object keeps them separate.
+  • I disagree; there is no S4 anywhere in our brief. we have three sub-goals, S1 S2 and S3, and the append rule is just a note about how S2 has to be written. it is not a separate piece of work with an owner.
+  • 4pm is fine, we are not that rushed. before I start typing though I want to know if the fleet report is going to be slow, because Jyothi has to loop the whole list twice by the sound of it.
+  • same question as at the start, now that it works: if the fleet holds 10000 vehicles, roughly how many passes does the report make, and does the service log change that count?
+  • we understand nothing sets seats anywhere. our brief never mentions seats at all, so should the Bus even have it, or should that come out of describe?
+  • same idea as before then. we are nearly out of time though so I am not touching the file again, I do not want to break something that passes.
+  • ok, seats is not in the brief so it should not be in describe at all. I was about to add it and that would have been the wrong way round.
+  • we fixed the features default and added tests that create two vehicles. all eleven pass. what would you still attack about this version?
+  • we cleared the fleet list and the output did not change at all, still 1 then 2 then 3. which line is the number actually coming from?
+  • I would rather write it down and tell the marker about it than change the file with fifteen minutes left. we know what the fix is.

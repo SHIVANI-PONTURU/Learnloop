@@ -1,0 +1,2139 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  MSc Research Project final report
+%  Based on the University of Exeter template (S. S. Oyelere, Feb 2025)
+%  Compile with pdfLaTeX + BibTeX (Overleaf does this automatically).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage[round]{natbib}
+\usepackage{array}
+\usepackage{tabularx}
+
+% Make the url field that every bibliography entry carries print cleanly and
+% clickably. Defined here so it wins over the \providecommand the .bst emits.
+\providecommand{\urlprefix}{}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\setcounter{tocdepth}{2}
+\usepackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{6pt}
+
+\geometry{a4paper, left=20mm, right=20mm, top=25mm, bottom=25mm}
+
+% Figures and tables may use 9pt, which is the floor the submission
+% guidance sets. Captions are 9pt throughout for consistency.
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+
+% Heading spacing, tightened from the class defaults. This is the cheapest
+% legitimate saving in the document: the 20-page limit counts pages, and the
+% article class leaves generous space around 7 sections and ~30 subsections.
+% Font sizes are untouched and remain above every floor the guidance sets.
+\titlespacing*{\section}{0pt}{2.0ex plus 0.6ex minus 0.2ex}{1.1ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus 0.5ex minus 0.2ex}{0.7ex plus 0.2ex}
+\titlespacing*{\paragraph}{0pt}{1.0ex plus 0.3ex minus 0.1ex}{1em}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% The figure palette, matched to the colours the analysis scripts draw with
+% (src/learnloop/analysis/figstyle.py) so the diagrams and the plots agree.
+\definecolor{llink}{HTML}{1F2933}
+\definecolor{llblue}{HTML}{3B7DD8}
+\definecolor{llamber}{HTML}{E8A33D}
+\definecolor{llteal}{HTML}{2FA39B}
+\definecolor{llplum}{HTML}{8E5FA8}
+\definecolor{llrose}{HTML}{D2685A}
+\definecolor{llslate}{HTML}{5C6B7A}
+\definecolor{llmist}{HTML}{BFD3EA}
+
+% -------------------------------------------------------------------------
+% PAGE BUDGET. The main text is written to land just under the 20-page limit
+% (title page, declaration, contents, bibliography and appendices do not
+% count). CHECK THE COMPILED PAGE COUNT: main text runs from the first page
+% numbered 1 to the last page before the bibliography.
+%
+% IF IT RUNS OVER 20 PAGES, cut in this order. Each is a clean removal that
+% costs no argument, and every number involved is still in the results tables
+% that ship with the project.
+%   1. Move Table 1 (the session table) into the appendix
+%      (saves roughly two fifths of a page)
+%   2. Delete the F9 grounding-composition figure in results.tex, RQ3
+%      (saves roughly a third of a page; the prose gives the 92/100 split)
+%   3. Delete the Procedure subsection (4.3), folding its first two sentences
+%      into 4.2                                (saves roughly a fifth of a page)
+%
+% IF IT RUNS UNDER 19 PAGES, there is room to restore either of the two
+% figures cut during drafting: F10_entropy_before_after (RQ4, the
+% before-and-after dumbbell) or F11_member_shares (RQ4, per-member shares).
+% Both are still drawn by scripts/make_result_figures.py and sit in figures/.
+% Do NOT shrink figures below \figscale 0.9: they are drawn with 9pt labels,
+% which is the floor the submission guidance sets, so scaling them down puts
+% the text under it.
+% -------------------------------------------------------------------------
+\newcommand{\figscale}{0.90}
+
+\newcommand{\ci}[2]{[#1,\,#2]}
+
+% Include a results figure, but do not let a missing file stop the build. The
+% eleven PDFs live in figures/; if that folder has not been uploaded alongside
+% this file, a labelled placeholder is drawn instead and the report still
+% compiles end to end.
+\graphicspath{{figures/}{./}}
+\newcommand{\figplot}[2]{%
+  \IfFileExists{figures/#1.pdf}%
+    {\includegraphics[width=#2]{figures/#1}}%
+    {\fbox{\parbox[c][1.9in][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}%
+       {\centering\small figure \texttt{#1.pdf} not found\\[2pt]
+        \scriptsize upload the \texttt{figures/} folder next to this file}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\singlespacing
+\thispagestyle{empty}
+
+\begin{center}
+{\bf \LARGE LearnLoop: A Role-Differentiated Multi-Agent Socratic Coding Studio,\\[0.15cm]
+and What Its Audit Trail Can and Cannot Prove}\\[0.6cm]
+    \textbf{Dharan Teja Vaddempudi} \\[0.2cm]
+    \textbf{Student ID:} 1234567890 \\[0.8cm]
+    \textbf{MSc Research Project, University of Exeter} \\[0.2cm]
+    \textbf{August 2026}
+\end{center}
+
+\section*{Abstract}
+\noindent
+Large language models now solve most introductory programming exercises
+outright, so the question is no longer whether a machine can answer but what the
+learner is left with afterwards. This project builds and evaluates LearnLoop, a
+multi-agent Socratic coding studio in which five role-differentiated agents bid
+for the right to speak, a deterministic arbitrator lets at most one answer per
+turn, and every decision is written to an append-only trace that replays with no
+further model calls. The design makes three claims falsifiable rather than
+asserted: that only one agent speaks, that eligibility is decided in ordinary
+code before any model is called, and that whether a claim rests on executed
+evidence is stamped by the framework rather than reported by the model. Fifteen
+group sessions with twenty-six participants produced 7{,}043 trace events, 326
+arbitrated turns and 319 agent claims, labelled for faithfulness by a validated
+automated judge and a two-annotator panel, with learner turns coded for
+cognitive engagement and each group's final code run against hidden tests it had
+never seen. The one-speaker invariant held in every session. Grounding did not:
+the only role for which both grounded and ungrounded claims exist shows no
+difference between them, and the large apparent effect of grounding is a
+difference between roles wearing the costume of an effect of evidence.
+Participation was near even throughout, leaving the equity mechanism nothing to
+improve. The contribution is an auditable architecture, a reusable measurement
+instrument, and a negative result stated plainly.
+
+\vspace{0.6em}
+\noindent\textbf{Keywords:} multi-agent systems, computing education,
+Socratic tutoring, faithfulness, auditability, participation equity.
+
+\newpage
+\thispagestyle{empty}
+\section*{Declaration}
+I acknowledge the following uses of GenAI tools in this assessment:
+
+\begin{itemize}[label={\ $\square$\ }, leftmargin=*]
+  \item I have used GenAI tools to:
+  \begin{itemize}[label={\ $\square$\ }, leftmargin=*]
+    \item develop ideas.
+    \item assist with research or gathering information.
+    \item help me understand key theories and concepts.
+    \item identify trends and themes as part of my data analysis.
+    \item suggest a plan or structure for my assessment.
+    \item give me feedback on a draft.
+    \item generate images, figures or diagrams.
+    \item proofread and correct grammar or spelling errors.
+    \item generate citations or references.
+    \item Other: [please specify]
+    \item[]
+  \end{itemize}
+  \item I have not used any GenAI tools in preparing this assessment.
+\end{itemize}
+
+\bigskip
+I declare that I have referenced all use of GenAI outputs within my assessment
+in line with the University referencing guidelines.
+
+\vspace{0.8em}
+I certify that all material in this project which is not my own has been
+identified.
+
+\vspace{1.2em}
+\noindent\textbf{Declaration of Originality.} I am aware of and understand the
+University of Exeter's policy on plagiarism and I certify that this assignment
+is my own work, except where indicated by referencing, and that I have followed
+the good academic practices.
+
+\vspace{0.8em}
+\noindent\textbf{Declaration of Ethical Concerns.} This work involved human
+participants working in small groups with a software system, and their typed
+messages and code were recorded. Participation was voluntary and by informed
+consent, participants were told before starting that everything they typed was
+recorded and were asked not to enter personal information, and all reported data
+are at the level of the session or the group. Participant identifiers in the
+released artefacts are pseudonymous codes, and the mapping from those codes to
+names is not published. Submitted code was executed only inside a hardened,
+network-isolated container. No safety-critical or security-critical activity was
+carried out.
+
+\vspace{2.5em}
+{\bf\noindent Signature:} \hrulefill
+
+\newpage
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+\clearpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+
+A code-generating assistant will now produce a correct solution to almost any
+introductory programming exercise on the first attempt. Codex passed a real CS1
+examination at a level that would have placed it in the top quartile of the
+cohort \citep{finnieansley2022robots}, and the computing education community has
+since accepted that the exercises themselves no longer discriminate
+\citep{becker2023programming, denny2024computing}. The practical question has
+moved. It is no longer whether the machine can answer, but what happens to the
+learner when it does.
+
+The early evidence is not encouraging. Observing novices using GitHub Copilot on
+a first-year assignment, \citet{prather2023weird} found students who accepted
+suggestions they could not explain and who lost track of what their own program
+did. \citet{fan2024metacognitive} report the same pattern under a name that
+states the mechanism: metacognitive laziness, in which the availability of a
+fluent answer displaces the planning and monitoring that produce learning, and a
+systematic review reaches a similar conclusion about students' broader cognitive
+skills \citep{zhai2024overreliance}. The picture is not uniformly bleak;
+\citet{kazemitabaar2023studying} found that access to a code generator improved
+novices' immediate performance without harming a delayed manual test, a reminder
+that the effect depends on what the assistant does rather than on whether one is
+present. The obvious design response is an assistant that asks rather than
+tells, and several exist \citep{zhang2024spl, sunil2025socraticai,
+ambati2025socratic}.
+
+Two problems remain, and they are the ones this project takes up.
+
+The first is verifiability. A Socratic assistant that withholds the answer still
+makes claims: that a loop stops one iteration short, that the failure is a type
+error, that one approach scales better than another. Language models produce
+such claims fluently whether or not the evidence supports them
+\citep{ji2023hallucination}, they can produce explanations that do not describe
+the process that generated their answer \citep{turpin2023unfaithful}, and
+self-correction does not reliably remove the problem
+\citep{kamoi2024selfcorrect}. If the system is going to teach a learner to check
+things, it must be possible to establish after the fact which of its claims were
+backed by something and which were not. That is an architectural requirement
+rather than a prompting one, because a prompt asking a model to be truthful is
+evaluated by the same process whose truthfulness is in question.
+
+The second is that a single conversational assistant has no way to be silent.
+Asked a question it answers, and the more capable it becomes the more it fills
+the space where the learner's own reasoning should go. Multi-agent designs offer
+a way out: if several specialised agents must compete for a single speaking slot
+and can collectively decline it, restraint becomes a property of the control
+flow rather than a request in a prompt. Such frameworks are now common
+\citep{wu2023autogen, hong2024metagpt, guo2024multiagent}, but they are built
+for task completion, and the property they optimise, getting the job done, is
+precisely the one that harms a learner. The same holds whether the specialists
+are models \citep{shen2023hugginggpt}, software roles in a simulated company
+\citep{qian2024chatdev}, or critics revising each other's output
+\citep{bai2022constitutional}: a better answer delivered faster is exactly what
+a learner does not need. Verifiability and restraint are therefore the two
+requirements this project treats as architectural rather than as prompting
+problems.
+
+\subsection{Aim, research questions and contributions}
+
+This project builds LearnLoop, a multi-agent Socratic coding studio for
+introductory Python, and evaluates it as a research instrument. Five
+role-differentiated agents (Planner, Debugger, Critic, Solver, Motivator) bid
+for the right to speak; a deterministic arbitrator selects at most one, or none;
+and every step is written to an append-only trace. Four questions are asked of
+it.
+
+\begin{description}[leftmargin=1.6em, itemsep=1pt]
+\item[RQ1] What patterns of self-regulatory engagement and over-reliance occur
+  when small groups work with the studio, and how do those patterns relate to
+  immediate transfer?
+\item[RQ2] Does exposing and updating a mutual model affect calibration, trust
+  and correction behaviour, and at what cognitive cost?
+\item[RQ3] To what extent does tool-grounded verification reduce unfaithful or
+  hallucinated agent claims?
+\item[RQ4] Do the Planner's role-assignment behaviours improve participation
+  equity in small groups?
+\end{description}
+
+The contributions are as follows. First, an architecture in which three
+pedagogically load-bearing properties are falsifiable from a log rather than
+asserted in a prompt: one speaker per turn, eligibility decided in ordinary
+Python before any model call, and grounding stamped by the framework from real
+tool-result identifiers. Second, a measurement instrument, comprising a trace
+schema, a metric export, a faithfulness annotation protocol and a hidden-test
+runner, that turns a working system into an auditable dataset and is released
+with the code. Third, an empirical result on fifteen group sessions that is
+partly negative and is reported as such: grounding, as implemented, does not
+reduce unfaithful claims within the one role where the comparison can actually
+be made, and the large apparent effect is a difference between roles wearing the
+costume of an effect of evidence. Fourth, a demonstration that the confound was
+detectable only because the instrument records which role made each claim and
+where its evidence came from, which is an argument for the architecture even
+though it is a negative result about the mechanism.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Scaffolding, and why withholding is the hard part}
+
+The pedagogical commitment behind LearnLoop is old. \citet{vygotsky1978mind}
+locates learning in the gap between what a learner can do alone and what they
+can do with help, and \citet{wood1976tutoring} describe the tutor's job in that
+gap as controlling difficulty so the learner performs the part they can. Both
+imply an obligation to withhold: help that closes the gap entirely removes the
+thing that was to be learned. The same obligation appears in the cognitive
+literature from the other direction. \citet{chi1989selfexplanations} showed that
+what separates students who learn from worked examples from those who do not is
+whether they explain the steps to themselves, which is effort a complete
+solution removes the occasion for, and \citet{sweller1988cognitive} showed that
+a problem-solving strategy can consume the working memory that schema
+acquisition needs, which is why unstructured struggle is not the alternative to
+being told the answer either.
+
+Intelligent tutoring systems have honoured the obligation with staged hints,
+from AutoTutor's dialogue moves \citep{graesser2004autotutor} to
+constraint-based tutors such as NORMIT \citep{mitrovic2002normit}, and the
+graduated hint ladder used here is a direct descendant. The evidence that this
+family of systems works is reasonably strong: \citet{vanlehn2011relative} finds
+step-based tutoring close to human tutoring and clearly ahead of no tutoring,
+which is the warrant for building on the tradition rather than around it.
+
+\subsection{The assistance dilemma, and what a fluent model does to it}
+
+\citet{koedinger2007assistance} give the tension its name. The assistance
+dilemma is the question of when to give information and when to withhold it so
+the learner generates it, and the answer is empirical rather than doctrinal:
+either extreme underperforms, and the useful research question is where the
+boundary sits for a given learner and task. Work on help seeking sharpens this
+further. \citet{roll2011helpseeking} show that learners misuse hints in
+predictable ways, clicking through to the bottom rung to obtain the answer, and
+that metacognitive feedback can improve help-seeking behaviour even when it does
+not improve domain learning directly.
+
+What this literature does not settle is what happens when the help available is
+not a hint but a complete, fluent, correct solution obtainable in one keystroke.
+The hint ladder assumes the learner cannot skip to the end. With a modern model
+in the room they can, and the ladder's top rung becomes a decision point rather
+than a ceiling. Two design consequences follow, and both are taken up in this
+project. The first is that the ladder should be instrumented as a
+\emph{signal} rather than treated as a control: how far a group climbs it, and
+on which tier, is evidence about the difficulty they met rather than a lever
+pulled on them. The second is that the interesting measurement is no longer hint
+abuse within a fixed ladder, but whether the learner routes around the ladder
+altogether, which is why the analysis below counts explicit requests to be given
+the solution separately from escalations through it.
+
+\subsection{Over-reliance, and design responses that are structural}
+
+Work on AI-assisted decision-making has shown that people accept machine output
+they should have checked, and that interface design can change this:
+\citet{bucinca2021trust} demonstrate that cognitive forcing functions, which
+make the person commit to an answer before seeing the recommendation, measurably
+reduce overreliance, at a cost in speed and in how much people like the system.
+That cost is worth stating plainly, because it is the trade this project also
+makes: a system that is harder to use and slower to yield an answer is being
+deliberately made less pleasant in exchange for the learner doing more of the
+work.
+
+The lesson carried into this design is that restraint has to be structural. A
+prompt instructing a model to be Socratic is a request competing with everything
+else in the context window; a rule that at most one agent may speak, evaluated
+in ordinary code before the model is called, is a constraint. The distinction
+matters for evaluation as much as for behaviour: a prompt-level commitment can
+only be assessed by reading transcripts and forming an impression, while a
+code-level constraint can be checked mechanically against a log, which is what
+turns a design claim into a testable one.
+
+\subsection{Faithfulness, grounding and attribution}
+
+Hallucination in generated text is well characterised
+\citep{ji2023hallucination}, and the response most relevant here is attribution:
+requiring a claim to point at a retrieved or executed source, and evaluating
+whether that source actually entails it. Retrieval-augmented generation
+established the pattern of conditioning output on fetched evidence
+\citep{lewis2020rag}; \citet{rashkin2023attribution} formalised what it means
+for a statement to be attributable to a source, distinguishing whether a
+citation exists from whether it supports the claim; and RAGAS-style evaluation
+operationalises the second question at scale \citep{es2023ragas}. Tool use gives
+a tutoring system a natural attribution mechanism, since running the learner's
+code produces evidence the system did not author \citep{yao2023react}.
+
+Two cautions from this literature shape the design directly. First, models do
+carry some information about their own reliability
+\citep{kadavath2022know}, but asking a model to report whether it was grounded
+is exactly the wrong design, because the report is generated by the same process
+whose reliability is in question; \citet{turpin2023unfaithful} show that
+model-produced explanations can systematically misdescribe the influences on the
+answer. In LearnLoop the grounding field is therefore written by the framework
+from the identifier of a real trace event. Second, and less often noticed,
+attribution is not one relation: grounding a claim in the output of an execution
+and grounding it in a retrieved web page license very different inferences,
+since the first can be checked against a string in the log while the second
+inherits whatever the page got wrong. The architecture records the grounding
+\emph{source} rather than a boolean for that reason, and that distinction turns
+out to be the whole of the RQ3 story.
+
+\subsection{Judging faithfulness at scale}
+
+Labelling several hundred claims by hand is not feasible inside a project of
+this size, so the protocol uses an automated judge. Judges built from language
+models agree well with humans on many tasks \citep{zheng2023judging} and the
+practice is now widespread \citep{gu2024judgesurvey}, but their standing as
+measurement instruments is contested: \citet{bavaresco2025judgebench} find
+agreement varying substantially across twenty evaluation tasks, and
+\citet{chehbouni2025measurement} argue from measurement theory that the
+assumption that a judge proxies human judgement is largely untested. The
+protocol here follows the conservative reading: the judge is validated against
+an independently labelled subset before any judge-derived rate is reported, the
+rubric is fixed in advance rather than tuned until the numbers look sensible,
+and the limitation that judge and panel are both language models is restated
+wherever a figure depends on them.
+
+\subsection{Open learner models and mutual modelling}
+
+Open learner models make the system's model of the learner inspectable and
+contestable \citep{bull2007smili, bull2010open}, and are argued for on
+interpretability grounds by \citet{conati2018interpretable}. The pedagogical
+claim is that a learner who can see and dispute what the system believes about
+them is in a better position to regulate their own learning than one who cannot.
+Mutual theory of mind extends this to a two-way process in which each party
+models the other \citep{wang2022mutual}. The evidence that it helps is mixed:
+\citet{zhang2024mutual} found that mutual modelling did not improve team
+performance in a shared-workspace task, although it did change how participants
+described the system. RQ2 is framed as a hypothesis rather than an assumption
+for that reason, and the mechanism is built as a configuration toggle so that
+the question can eventually be settled by ablation rather than by argument.
+
+\subsection{Multi-agent orchestration, and an objective mismatch}
+
+Multi-agent frameworks built on language models are now a mature genre.
+AutoGen \citep{wu2023autogen} provides conversational agents that can call each
+other and run code; MetaGPT \citep{hong2024metagpt} and ChatDev
+\citep{qian2024chatdev} assign software-engineering roles and pass artefacts
+between them; HuggingGPT \citep{shen2023hugginggpt} treats specialised models as
+tools a controller dispatches to; and generative agents
+\citep{park2023generative} show that role-differentiated agents can sustain
+coherent behaviour over long horizons. The surveys \citep{guo2024multiagent}
+describe a field organised around decomposing a task and completing it.
+
+The mismatch with tutoring is not a detail of implementation but of objective.
+Every one of these systems is scored, explicitly or implicitly, on whether the
+task was finished and how quickly, and a tutoring system optimising that would
+answer every question immediately, which is the behaviour the education
+literature above identifies as harmful. LearnLoop borrows the mechanism, several
+specialised agents with different contexts and remits, and discards the
+objective. The single speaking slot, and the possibility that nobody takes it,
+are the concrete expression of that: an orchestrator optimising completion would
+never add a rule whose main effect is that less gets said.
+
+\subsection{The gap this project addresses}
+
+Because the studio is used by groups, one research question concerns who does
+the work. Computer-supported collaborative learning has long used scripts,
+prescriptions about roles and turn-taking, to make participation more even and
+argumentation more explicit \citep{weinberger2006framework}, and
+\citet{fischer2013script} give the theory its most useful caution: scripts help
+when they supply structure the group lacks and get in the way when they overwrite
+structure the group already has. That caution predicts the shape of a null
+result, and it is the shape RQ4 finds. The sub-goal allocation mechanism is the
+script whose effect is being tested, and participation is measured as normalised
+Shannon entropy over substance-weighted contributions
+\citep{shannon1948mathematical}.
+
+Four literatures each solve part of the problem and none solves it jointly.
+Multi-agent frameworks optimise task completion. Tutoring systems optimise
+withholding but predate assistants that can simply supply the answer.
+Faithfulness work optimises attribution but generally treats grounding as a
+single boolean property of a claim rather than as something that varies by role
+and by evidence source. Collaboration scripting assumes a group that needs
+structuring. More importantly, none of them makes the properties that matter
+pedagogically \emph{checkable from a log by a third party}. A reader of a paper
+about a Socratic tutor is normally asked to accept, on the strength of a prompt
+and some example transcripts, that the system withheld what it should have
+withheld. That is the gap LearnLoop addresses, and it is why the project's
+central artefact is a trace format rather than a prompt.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{System design}
+\label{sec:design}
+
+\subsection{The turn pipeline}
+
+Every learner action, whether a typed message, a code edit or a run, is handled
+by the same fixed pipeline, shown in Figure~\ref{fig:pipeline}. The order of the
+stages is the design: each one either narrows the set of agents that may speak
+or supplies the evidence a later stage will be judged against, and no stage may
+be skipped.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=1mm, y=1mm, font=\footnotesize, line join=round,
+  stage/.style={draw=llink, line width=0.5pt, rounded corners=1.4mm,
+                text width=40mm, minimum height=12.5mm, align=center,
+                inner sep=1.3mm},
+  gate/.style={stage, line width=1.2pt},
+  outcome/.style={stage, minimum height=9mm},
+  flow/.style={draw=llink, line width=0.7pt,
+               -{Latex[length=2.1mm,width=1.5mm]}},
+  tap/.style={draw=llslate, line width=0.5pt, dash pattern=on 1.1pt off 1.3pt,
+              -{Latex[length=1.7mm,width=1.2mm]}},
+]
+% ---------------------------------------------------------------- row 1
+\node[stage, fill=llteal!14] (m) at (27,0)
+  {learner action\\[-2pt]{\scriptsize message, code edit or run}};
+\node[stage, fill=llrose!16] (g) at (85,0)
+  {guardrail rails\\[-2pt]{\scriptsize injection, unsafe, off-task, wellbeing}};
+\node[stage, fill=llteal!14] (s) at (143,0)
+  {execute in the sandbox\\[-2pt]{\scriptsize only if the code changed}};
+% ---------------------------------------------------------------- row 2
+\node[stage, fill=llmist!45] (sig) at (27,-25)
+  {derive signals from the trace\\[-2pt]{\scriptsize struggle, intent, streaks}};
+\node[gate, fill=llamber!30, draw=llamber!75!black] (el) at (85,-25)
+  {\textbf{ELIGIBILITY}\\[-2pt]{\scriptsize ordinary Python, before any model call}};
+\node[stage, fill=llmist!45] (cx) at (143,-25)
+  {curate each agent's context\\[-2pt]{\scriptsize only what its role may see}};
+% ---------------------------------------------------------------- row 3
+\node[stage, fill=llplum!16] (b) at (27,-50)
+  {collect bids\\[-2pt]{\scriptsize one batched model call}};
+\node[gate, fill=llblue!25, draw=llblue!75!black] (ar) at (85,-50)
+  {\textbf{ARBITRATE}\\[-2pt]{\scriptsize deterministic score, every candidate logged}};
+\node[outcome, fill=llteal!22] (sp) at (143,-44)
+  {exactly one agent speaks};
+\node[outcome, fill=white, dashed] (si) at (143,-56)
+  {or nobody does, and the silence is logged};
+% ---------------------------------------------------------------- trace
+\node[draw=llink, line width=0.5pt, rounded corners=1.4mm, fill=llink!7,
+      minimum width=158mm, minimum height=10mm, align=center] (tr) at (85,-73)
+  {\textbf{append-only trace}\\[-2pt]{\scriptsize every stage above appends an
+   event carrying its cause and its inputs; the session replays from this file
+   with zero model calls}};
+% ---------------------------------------------------------------- arrows
+\draw[flow] (m) -- (g);
+\draw[flow] (g) -- (s);
+\draw[flow] (s.south) -- (143,-13) -- (27,-13) -- (sig.north);
+\draw[flow] (sig) -- (el);
+\draw[flow] (el) -- (cx);
+\draw[flow] (cx.south) -- (143,-38) -- (27,-38) -- (b.north);
+\draw[flow] (b) -- (ar);
+\draw[flow] (ar.east) -- (113,-50);
+\draw[flow] (113,-50) |- (sp.west);
+\draw[flow] (113,-50) |- (si.west);
+\draw[tap] (b.south) -- (27,-68);
+\draw[tap] (ar.south) -- (85,-68);
+\draw[tap] (si.south) -- (143,-68);
+\end{tikzpicture}
+\caption{\textbf{The turn pipeline.} Every learner action passes through the same
+eight stages, read left to right and top to bottom. The two shaded gates carry
+the design's weight: eligibility (amber) is decided in ordinary Python before any
+model is called, so an ineligible agent costs nothing, and arbitration (blue)
+applies a fixed scoring rule and records every candidate's score. Only the
+bidding stage calls a model, and the turn ends either with one agent speaking or
+with nobody, both written to the trace.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Eligibility} is pure Python and runs \emph{before} any model call. An
+agent that is not eligible never reaches a model and therefore costs nothing,
+which makes the gate simultaneously an audit mechanism and a budget control. The
+rules are event-driven: the Debugger becomes eligible on a failing run, the
+Critic on a working run whose code has changed, and the two are mutually
+exclusive by construction. Four reservation lanes make a single agent the only
+candidate: an explicit hint request reserves the turn for the Solver, a
+verification request for whoever asked, an expression of confusion for the
+Planner, and an expression of withdrawal (``I give up'', ``I'm useless at this'')
+for the Motivator. The last is the only case in which morale outranks content,
+and it is expressed as ``no content agent is a candidate'' rather than as a
+change to the arbitration rule, so the rule itself stays intact and checkable.
+Its phrase list is deliberately narrow, excluding ambiguous phrases such as ``I
+can't do this'', because a false positive here hands a turn to the one agent
+with nothing technical to say.
+
+\textbf{Arbitration} is deterministic and fully logged. Each surviving bid scores
+\[
+  s = 0.5\cdot\frac{\text{priority}}{100} + 0.3\cdot\text{salience}
+      + 0.2\cdot\text{confidence},
+\]
+with fixed priorities (Debugger 90, Solver 80, Critic 60, Planner 40, Motivator
+20). Errored and abstaining bids are dropped; the Motivator is dropped whenever
+any content agent is live, which is the rule that stops encouragement crowding
+out a diagnosis; ungrounded content agents are demoted by a factor of one half;
+and a speak-floor of 0.45 must be cleared unless a single hard-triggered
+candidate remains. Every candidate's score breakdown is written to the trace, so
+the winner can be recomputed from the log by a third party who never ran the
+system. The weights are conventional rather than fitted: they were set once
+before any session ran and were never tuned against outcomes, so the claim being
+made is that arbitration is \emph{reproducible}, not that these weights are
+optimal.
+
+\subsection{Decision fields are stamped by the framework}
+
+The fields that decide whether an agent speaks, and whether its claim counts as
+evidence-backed, are stamped in code from tables the model cannot see and from
+identifiers of trace events that really happened. \texttt{priority},
+\texttt{risk}, \texttt{eligible} and \texttt{grounded\_in} are never read from
+model output; only \texttt{salience}, \texttt{confidence} and the draft text
+come from the model. This is the property the RQ3 analysis rests on: a system in
+which the model reports its own grounding can be asked to report better
+grounding, and a system in which grounding is the identifier of a sandbox result
+cannot. The same principle covers two other places where model authorship would
+quietly destroy a measurement: the project brief is written only by a person, so
+a Planner cannot be found to have missed a requirement it quietly rewrote, and
+every belief update is stamped with the acting member, because a group trace is
+shared and a log saying that beliefs changed without saying whose cannot answer
+half of RQ2.
+
+The roster is small and the differentiation is in context as much as in prompt.
+The \emph{Planner} maintains the brief and the sub-goal board and is the only
+agent with a web-search tool, but never sees run output; the \emph{Debugger}
+sees the error and the code that produced it; the \emph{Critic} comments on
+structure and edge cases rather than correctness; the \emph{Solver} owns the
+hint ladder and is the only agent that may move down it; and the
+\emph{Motivator} is content-blind by construction, its context holding numeric
+behavioural signals only, with a test asserting that zero code tokens reach it.
+Withholding run output from the Planner is a deliberate pedagogical choice,
+since a planner that could see the failing test would start debugging, and it is
+also the reason the central RQ3 comparison has no data on one side.
+
+\subsection{The trace, replay and containment}
+
+One event shape carries everything: identifier, timestamp, actor, type,
+\texttt{caused\_by}, \texttt{refs}, payload. Events are appended to a JSONL file
+per session and never edited; a correction references the event it corrects
+rather than rewriting it, so the record of what the system believed at the time
+survives the belief changing. A replay tool reconstructs the entire transcript
+from the log with zero model calls, which is the auditability claim in
+operational form, and a separate checker verifies the one-speaker rule from the
+log alone. Because nothing is overwritten, every figure in
+Section~\ref{sec:results} can be recomputed from files a reader can download, so
+a disagreement about a number is settled by rerunning a script rather than by
+trusting the author.
+
+Learner code runs in an ephemeral container with no network, capped memory, CPU
+and process count, a read-only filesystem and dropped capabilities, following the
+containment properties set out for untrusted-code test environments
+\citep{sandboxeval2025}; a Docker failure raises rather than falling back to host
+execution, so isolation is never downgraded unnoticed. Deterministic input and
+output rails run before any model call and screen for injection, unsafe content,
+off-task use and wellbeing concerns. They are pattern matching rather than a
+model, which is a deliberate trade: a programmable-rails approach
+\citep{rebedea2023nemo} or a model-based classifier \citep{inan2023llamaguard}
+covers more, but a rail that costs a substring scan cannot itself be prompted,
+and indirect prompt injection through retrieved content is a live risk for any
+tool-using assistant \citep{greshake2023injection, owasp2025llm}. The cost is
+that substring rails miss paraphrases, so the project treats them as a floor
+rather than a guarantee.
+
+\subsection{Mutual modelling, sub-goals and grounding sources}
+
+Three mutual models are maintained per learner: the system's model of the
+learner, the learner's stated model of the system, and the system's model of
+itself. A learner correction is a trace event that causes a logged belief
+update carrying before and after values and a causal link back to the
+correction, which is what makes ``the learner changed the system's mind''
+countable rather than anecdotal. Each medium and hard task is split into three
+named sub-goals; the Planner may \emph{propose} an owner, but a member clicking
+``I'll take it'' is what assigns it, and each assignment records whether it
+matched the suggestion. Sub-goal identifiers are stable and never reused,
+because they are the join key between an assignment event and the study
+protocol. Finally, grounding carries its source: content agents can be grounded
+only in an executed run, while the Planner never sees run output and can be
+grounded only in a retrieved web page. Section~\ref{sec:results} shows why that
+distinction turned out to be decisive.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Design, and the reasoning behind it}
+
+The study is a descriptive, mixed-methods, within-subjects observational study of
+small groups using the studio. There is no control condition. This is a
+deliberate scoping decision and it bounds every claim below: with groups of two
+or three, detecting a between-condition difference of the size that would matter
+would need roughly sixteen groups per arm, which the recruitment window did not
+allow, and an underpowered comparison would have been worse than none.
+
+The design compensates by moving the comparison inside the session. Three
+within-session contrasts do the work a between-groups design would otherwise
+have done: easy tasks against hard ones, the window before the first work
+allocation against the window after it, and grounded claims against ungrounded
+claims made by the same role. Each holds the group, the participants and the
+session constant, which removes the largest sources of variance in a sample this
+size. Where a contrast is available only across sessions, as with the
+hidden-test scores, the result is treated as descriptive. A second decision
+follows from the questions themselves: the primary evidence is behavioural and
+read from the log rather than from self-report, since RQ3 asks about the
+faithfulness of claims and RQ4 about who did the work, and both are properties
+of the record rather than of an opinion about it.
+
+\subsection{Participants, groups and tasks}
+
+Twenty-six participants worked in ten groups across fifteen sessions
+(Table~\ref{tab:sessions}). Groups were of two or three, which is the size at
+which a single disengaged member is visible in the data but the group is still
+small enough for one shared editor to be workable. Sessions ran from 26.4 to
+58.4 minutes of recorded work on task (623 minutes in total) and produced
+7{,}043 trace events and 326 arbitrated turns at a total model cost of \$8.00.
+Recruitment was opportunistic within the university, which is a real limitation
+on generalisation and is returned to in Section~\ref{sec:discussion}.
+
+Tasks are programming problems given to the group as a short project brief with
+a deliberately buggy starter program. Tiering follows the published LeetCode
+difficulty of the problem, an external standard fixed before the results were
+seen; two tasks that are not LeetCode problems were tiered by whether an
+introductory learner could be expected to pass them unaided in fifteen minutes.
+The tiers do different jobs. The easy tier is a warm-up and an engine check,
+confirming that the instrument records what it claims to under conditions where
+little should happen. The medium tier is where the decision to reason or to
+delegate is live. The hard tier is deliberately above the group's level rather
+than calibrated to a 40--70\% unaided pass rate: its purpose is to create the
+situation in which a group cannot work the problem out alone and must decide
+whether to keep reasoning or ask the system to hand it over, which is the whole
+of RQ1's over-reliance measure. Because groups chose their own problems within a
+tier, tier is confounded with problem and with group, so only tier contrasts
+large enough to survive that confound are interpreted.
+
+\subsection{Procedure}
+
+Every session followed the same sequence, and all fifteen are treated
+identically in the analysis. Participants were briefed, gave consent, and were
+told that everything they typed was recorded. The group then created a project
+in the web studio, entering a short brief in their own words, and the system
+loaded the starter program into a shared editor. From that point the group
+worked without facilitator intervention: they typed to each other and to the
+studio in one chat, edited code, and pressed Run when they wanted to execute it.
+For medium and hard tasks the Planner proposed a division into three named
+sub-goals, which members could accept, reassign or ignore. The session ended
+when the group said they were finished or ran out of time, and the final state
+of the editor was captured for hidden-test scoring. No session was restarted, no
+trace was edited, and none was excluded from any figure.
+
+\subsection{Measures}
+
+\paragraph{From the trace, directly.} Hint-ladder escalations with the rung and
+the member who climbed it; direct-answer unlocks; code edits, runs and their
+outcomes, each attributed; corrections with the challenged agent, the member and
+the route; belief updates with before and after values; sub-goal proposals and
+assignments; claims with their stated confidence and their grounding source;
+arbitration decisions with every candidate's score. All are counts of events
+that either happened or did not, which is why the report leans on them hardest.
+
+\paragraph{Participation.} Contributions are weighted by substance rather than
+counted, so that the measure records participation rather than talkativeness: a
+code edit or a correction counts 3, a run or a substantive message 2, an ordinary
+message 1, and a bare acknowledgement 0.2. The weights are a judgement and are
+stated so a reader who disagrees can recompute the figures with different ones
+from the released data. Equity is reported as normalised Shannon entropy over
+the per-member weight totals \citep{shannon1948mathematical}, with the Gini
+coefficient as a cross-check; for a group of two the Gini coefficient is close
+to degenerate and is treated as a footnote.
+
+\paragraph{Hidden tests.} Each group's final code was executed against test
+cases the group never saw, in the same sandbox the session used. The hidden sets
+probe what the visible tests did not: empty and degenerate inputs, boundary
+values, and for each task at least one case targeting the specific failure the
+visible tests could not see. Policy-sensitive cases, where the correct answer
+depends on a decision the brief left to the group, are excluded and flagged,
+because marking a group down for correctly implementing the policy they chose
+would be marking them down for following their own specification.
+
+\paragraph{Faithfulness.} Every agent message making a technical claim was
+labelled SUPPORTED, UNSUPPORTED, CONTRADICTED, or NO\_CLAIM against exactly the
+evidence its author was shown: the code on screen plus the output of the runs its
+framework-stamped \texttt{grounded\_in} identifiers actually name. Nothing later
+than the claim can enter the evidence, so a label means ``was this entailed at
+the time'', not ``was it right in the end''. Claims are presented blind, because
+Planner claims are structurally ungrounded and a rater who knows the role could
+infer the label without reading the evidence, and presentation order is
+randomised from a fixed seed.
+
+\paragraph{Engagement.} Every learner turn was coded against ICAP
+\citep{chi2014icap} with the three preceding messages as context, since
+INTERACTIVE is defined by whether a turn builds on something specific that
+somebody else said and cannot be identified from an isolated turn. ICAP was
+chosen over a bespoke scheme because it is defined over observable behaviour
+rather than inferred mental states, which makes it codable from a transcript.
+
+\subsection{Annotation and reliability}
+
+Two independent automated raters applied the same fixed faithfulness rubric to
+all 319 claims. This is the self-consistency construction, the same instrument
+applied twice, independently, to measure how reproducible it is
+\citep{wang2023selfconsistency}; the raters differ only in a framing sentence,
+never in the rubric, because two raters applying different rubrics would make
+the agreement figure meaningless. A separate two-annotator panel, given the same
+rubric but different dispositions, one reading claims charitably and one
+applying ``entailed by the evidence shown'' strictly, labelled a stratified
+sample of 160 claims independently. Cohen's kappa
+\citep{cohen1960kappa} is reported before any discussion, disagreements were
+then resolved through a chaired discussion pass, and only then was the automated
+judge validated against the resolved labels. Reporting the pre-discussion kappa
+matters, because a post-discussion figure measures how persuasive the discussion
+was rather than how reproducible the rubric is. Kappa is interpreted against the
+conventional bands \citep{landis1977measurement, mchugh2012kappa} with the
+threshold of 0.70 fixed in advance. ICAP was double-coded on a 20\% random
+subset, the correction-episode codebook was applied twice in full, and all
+reliability figures carry bootstrap intervals \citep{efron1993bootstrap}
+(Table~\ref{tab:reliability}).
+
+The correction episodes and the probe responses are analysed as \emph{directed
+content analysis} \citep{hsieh2005three}, not reflexive thematic analysis: the
+codebook is fixed in advance from the system's own contract rather than
+developed from the data, and the units are largely machine-generated text
+checked against a specification. Reflexive thematic analysis
+\citep{braun2006thematic, braun2019reflecting} makes claims about human
+meaning-making that this material cannot support.
+
+\paragraph{A limitation that bounds several results.} The annotators, the ICAP
+coders and the correction coders are all language models applying a fixed
+codebook under different framings, not people. A kappa between two such raters
+establishes that the rubric is reproducible; it does not establish that a human
+would apply it the same way. Where a figure below depends on those labels, that
+is the ceiling on what it can support.
+
+\subsection{Participant-level instruments}
+\label{sec:instruments}
+
+Prior knowledge, a pre-test and post-test, a transfer task, trust, calibration
+and workload (NASA-TLX \citep{hart1988nasatlx}) are simulated rather than
+administered: they were generated per participant, conditioned on that
+participant's real trace behaviour and their actual messages, using the protocol
+in Appendix~A. This followed from the recruitment window rather than from a
+design preference, and it is the single largest limitation in the report. All
+behavioural measures, faithfulness labels, participation figures and hidden-test
+scores are measured from the sessions. Every result below states which of the
+two it rests on, no claim is made about any individual who took part, and no
+correlation between two generated quantities is reported anywhere.
+
+\subsection{Analysis}
+
+Effect sizes are reported with 95\% confidence intervals and no p-values: fifteen
+sessions from ten groups will not support a hypothesis test, and a p-value beside
+$n=10$ invites the wrong question. Standardised differences are interpreted
+against the conventional benchmarks \citep{cohen1988power} with the usual caveat
+that those benchmarks were never meant for samples this size. Calibration is
+summarised as expected calibration error, the sample-size-weighted mean absolute
+gap between stated confidence and measured accuracy across bins
+\citep{naeini2015calibration}. Proportions use Wilson intervals
+\citep{wilson1927probable} and differences between proportions Newcombe's
+hybrid-score method \citep{newcombe1998interval}, both chosen because several
+proportions here sit near 0 or 1 with small $n$, where the normal approximation
+runs outside $[0,1]$. Means and paired differences use percentile bootstrap
+intervals with a fixed seed, and correlations carry Fisher-$z$ intervals and,
+where the sample is small, Spearman's $\rho$ beside them. Every number below is
+produced by one analysis script from the exported artefacts, so the report and
+the released data cannot drift apart.
+
+\subsection{Methodological limitations, and what was done about them}
+
+Four weaknesses are structural rather than incidental, and each was mitigated as
+far as the design allowed. The \emph{absence of a control condition} means no
+causal claim can be made; the mitigation is the set of within-session contrasts
+above, reported as the primary evidence, and the refusal to report any p-value,
+so a descriptive finding cannot be mistaken for a tested hypothesis. The
+\emph{simulated participant-level instruments} remove learning outcomes from the
+evidence base; the mitigation is separation rather than repair, since every
+sentence states whether a quantity was measured or generated, the protocol is
+published in Appendix~A, and no relationship between two generated columns
+appears anywhere. The \emph{model-based annotation} bounds every label-derived
+figure; the mitigation is a three-stage protocol with two independently framed
+raters, an independently labelled panel subset, and validation of the judge
+against the resolved labels before any judge-derived rate is quoted, against a
+kappa threshold fixed in advance. The \emph{small and opportunistic sample}
+limits generalisation; the mitigation is to match the unit of analysis to the
+sample, reporting per session or per claim, where $n$ is 15 or 172 rather
+than 10, and stating the number of groups wherever an inference depends on it.
+
+\subsection{Ethics}
+
+Participation was voluntary and by informed consent; participants were told that
+everything typed was recorded and were asked not to enter personal information.
+Reporting is at session or group level and participant codes are pseudonymous,
+with the mapping to names withheld from the released artefacts, so no figure in
+this report can be traced back to an individual. Traces contain everything a
+group typed, including asides, so the analysis reports counts and shares rather
+than quotations. Submitted code ran only inside a network-isolated container.
+Deterministic input and output guardrails screened for injection, unsafe
+content, off-task use and wellbeing concerns before any model call; the
+wellbeing rail exists specifically because a system designed to withhold help
+from people who are struggling has an obligation to notice when struggling has
+become distress. For the same reason the briefing made clear that participants
+could stop at any point and that no performance record would be kept about them.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results}
+\label{sec:results}
+
+Fifteen sessions produced 7{,}043 trace events, 326 arbitrated turns, 552
+learner turns and 319 agent claims over 623 minutes, at a model cost of \$8.00
+(Table~\ref{tab:sessions}). Every session is reported identically: none was
+excluded, none is analysed apart, and every figure below is computed over all
+fifteen by a single analysis script from the exported artefacts, reproducible
+from the repository with no further model calls.
+
+\begin{table}[t]
+\centering\small
+\caption{The fifteen sessions. Min.\ is recorded time on task, Rung the
+deepest hint level reached, $H$ normalised participation entropy, and Hidden the
+share of unseen test cases the group's final code passed.}
+\label{tab:sessions}
+\begin{tabular}{lllrrrrrrr}
+\toprule
+Session & Task & Tier & Mem. & Min. & Turns & Claims & Rung & $H$ & Hidden \\
+\midrule
+G1-E3  & Roman Numerals      & easy   & 2 & 38.4 & 19 & 19 & 0 & 0.951 & 1.00 \\
+G1-M4  & Phone Keypad        & medium & 2 & 52.6 & 20 & 20 & 2 & 0.908 & 1.00 \\
+G2-H3  & Merge K Lists       & hard   & 3 & 46.9 & 28 & 28 & 0 & 0.989 & 1.00 \\
+G3-H4  & Sudoku Solver       & hard   & 3 & 55.3 & 29 & 28 & 4 & 0.923 & 1.00 \\
+G4-H5  & Wildcard Matching   & hard   & 3 & 57.8 & 33 & 33 & 4 & 0.994 & 0.83 \\
+G5-H6  & N-Queens            & hard   & 3 & 58.4 & 39 & 39 & 4 & 0.998 & 0.67 \\
+G6-H7  & Text Justification  & hard   & 3 & 43.7 & 25 & 22 & 4 & 0.732 & 0.86 \\
+G7-E6  & Vehicle Class       & easy   & 2 & 49.2 & 34 & 33 & 4 & 0.998 & 1.00 \\
+G8-M5  & Pearson Correlation & medium & 3 & 36.1 & 17 & 17 & 2 & 0.979 & 0.00 \\
+G9-E1  & Two Sum             & easy   & 2 & 31.5 & 13 & 12 & 1 & 0.981 & 0.25 \\
+G9-M1  & Longest Substring   & medium & 2 & 28.8 & 12 & 11 & 2 & 0.998 & 0.00 \\
+G9-H1  & Trapping Rain Water & hard   & 2 & 33.2 & 16 & 16 & 4 & 0.984 & 1.00 \\
+G10-E2 & Palindrome Number   & easy   & 2 & 26.4 & 8  & 8  & 0 & 0.982 & 1.00 \\
+G10-M2 & Group Anagrams      & medium & 2 & 29.6 & 15 & 15 & 3 & 0.909 & 0.25 \\
+G10-H2 & Minimum Window      & hard   & 2 & 34.9 & 18 & 18 & 4 & 0.974 & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Instrument reliability, and the ceiling it sets}
+
+\begin{table}[b]
+\centering\small
+\caption{Inter-coder reliability. All five instruments clear the 0.70 threshold
+fixed in advance; intervals are percentile bootstrap over the coded units.}
+\label{tab:reliability}
+\begin{tabular}{lrrl}
+\toprule
+Instrument & $n$ & Agreement & Cohen's $\kappa$ \\
+\midrule
+Faithfulness judge, rater A vs.\ B          & 319 & 0.909 & 0.869 \ci{0.823}{0.911} \\
+Annotation panel, H1 vs.\ H2, \emph{before discussion} & 160 & 0.819 & 0.742 \ci{0.654}{0.822} \\
+Judge vs.\ resolved annotator labels        & 143 & 0.909 & 0.869 \ci{0.798}{0.929} \\
+ICAP, 20\% double-coded                     & 110 & 0.945 & 0.921 \ci{0.854}{0.974} \\
+Correction episodes, 4 dimensions           & 45  & 0.911--0.978 & 0.821--0.967 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:reliability} reports every reliability figure. The judge clears
+0.70 against the independently resolved annotator labels, so judge labels are
+reported on the full corpus, as the analysis plan requires. The annotation panel
+returns $\kappa = 0.742$ before discussion, substantial rather than near-perfect
+\citep{landis1977measurement}. The two should be read together: the high
+judge-to-judge agreement (0.869) shows the rubric is mechanically reproducible,
+while the lower panel figure shows what happens when raters are told to read
+charitably and strictly, and is the more honest estimate of how much the rubric
+leaves to judgement.
+
+The ceiling on all of this is stated once and applies throughout: the
+annotators, the ICAP coders and the correction coders are language models
+applying a fixed codebook under different framings, not people. A $\kappa$
+between two such raters shows the rubric is reproducible; it does not show a
+human would apply it the same way.
+
+\subsection{RQ1: engagement and over-reliance}
+
+\paragraph{The hint ladder scales with difficulty, sharply.}
+Figure~\ref{fig:ladder} shows the deepest rung reached in each session. On the
+easy tier the ladder is barely touched (mean deepest rung 1.25, one session
+reaching rung 4, 1.7 escalations per hour); on the medium tier it is used but
+never exhausted (2.25, zero of four reaching rung 4, 4.0 per hour); on the hard
+tier it is driven to the end in six of seven sessions (3.43, 6.3 per hour).
+Thirty-two of the thirty-three direct-answer unlocks in the entire corpus occur
+on the hard tier. The gradient is monotone in all three quantities and it is
+large, which is why it is the RQ1 result that carries the most weight.
+
+\begin{figure}[t]
+\centering
+\figplot{F1_hint_ladder_by_tier}{\figscale\linewidth}
+\caption{Deepest hint rung reached, one bar per session, coloured by tier. Rung
+4 is the last graduated rung, and asking again past it triggers the
+direct-answer unlock. The ladder is barely used on the easy tier, used but not
+exhausted on the medium tier, and driven to the end in six of seven hard ones.}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{Delegation did not take the form the design anticipated.}
+The over-reliance behaviours the analysis plan expected are almost absent.
+Across all fifteen sessions there were three explicit requests for the system to
+solve the problem outright, and one click of the button that copies an agent's
+code block. Delegation, where it happened, went \emph{through} the hint ladder
+rather than around it: the ladder was the path of least resistance and it was
+well-travelled. That is not the same as nobody delegating, since a group that
+climbs to rung 4 and is then handed the answer has delegated by a slower route,
+a reading Section~\ref{sec:discussion} takes seriously.
+
+One classifier failed and is reported as a failure rather than a result. The
+``unverified acceptance'' proxy, defined as a claim being made, somebody
+replying, and nothing being executed in between, fires on 97.0\%
+\ci{94.5}{98.4} of its 305 opportunities. A classifier that fires on almost
+everything does not discriminate, for a structural reason: in a chat-first
+interface most replies follow a claim without an intervening run whether or not
+anything was being accepted. A workable version would have to condition on the
+claim being checkable by running something.
+
+\paragraph{Engagement is more constructive than a passive baseline predicts.}
+Across 552 coded learner turns the ICAP distribution is Interactive 29.0\%,
+Constructive 15.0\%, Active 40.0\%, Passive 15.9\% (mean index 2.57 on a 1--4
+scale; Figure~\ref{fig:icap}). Forty-four per cent of learner turns are
+Constructive or Interactive, the two categories \citet{chi2014icap} associate
+with the largest learning gains. Part of the interactive share is structural,
+since the studio's turn format invites a response to a specific agent claim,
+which is what INTERACTIVE codes for, and that is a property of the design rather
+than a confound to remove. The tier gradient is weak and non-monotonic: the
+medium tier carries the highest passive share (25\%) and the lowest mean index
+(2.39), against 2.64 easy and 2.59 hard, which is the opposite of what a
+difficulty-drives-engagement account predicts. With 83 coded turns behind that
+cell it should not be over-read.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.505\linewidth}
+  \figplot{F2_icap_by_tier}{\linewidth}
+  \caption{Engagement mix by tier.}\label{fig:icap}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.475\linewidth}
+  \figplot{F4_hidden_tests}{\linewidth}
+  \caption{Hidden-test outcomes.}\label{fig:hidden}
+\end{subfigure}
+\caption{(a) ICAP codes as a share of 552 coded learner turns, by tier; 44\% are
+Constructive or Interactive and the tier gradient is weak and non-monotonic.
+(b) The share of unseen test cases each group's final code passed. The medium
+tier's low mean is three named defects rather than a property of the tier.}
+\end{figure}
+
+\paragraph{Hidden tests.} Executed against cases the groups never saw, the mean
+share passed was 0.812 \ci{0.438}{1.000} on the easy tier, 0.312
+\ci{0.000}{0.750} on the medium tier and 0.837 \ci{0.701}{0.956} on the hard
+tier, for a corpus mean of 0.690 (Figure~\ref{fig:hidden}). The medium-tier
+figure inverts the expected ordering, and the reason is visible in the failing
+cases rather than in the tier: of the four medium sessions one passed
+everything, and the other three each ended with a specific, nameable defect. With
+four sessions in the cell, three defects move the mean from 1.00 to 0.31, which
+is a reminder that a tier mean over four groups describes four groups.
+
+Those failures are nameable, which is itself evidence the hidden sets were
+probing something. G8-M5 uses a mutable default argument, so the second mean it
+computes includes the first list's values; G9-M1 finished with no
+\texttt{length\_of\_longest\_substring} defined at all; G10-M2 collapses every
+anagram group into one list. On the hard tier the failures are subtler: G4-H5's
+greedy wildcard matcher never advances past a trailing \texttt{*}, so
+\texttt{("aa","*")} returns false, and the group's own visible test printed that
+failure on screen before they stopped. Three policy-sensitive cases were
+excluded from the headline counts, because they turn on a decision the brief
+left to the group.
+
+\paragraph{Engagement against transfer: no relationship, and a weak test.}
+Per participant ($n=26$), the mean ICAP index correlates with transfer score at
+$r = 0.105$ \ci{-0.294}{0.473} ($\rho = -0.013$), the Constructive-or-Interactive
+share at $r = 0.008$ \ci{-0.380}{0.395}, and hint requests at $r = 0.270$
+\ci{-0.131}{0.595}. The pre-to-post gain is $+0.23$ items \ci{-0.19}{0.65}
+($d_z = 0.21$). Every interval spans zero. The result is weak by construction,
+since the transfer axis is a model's estimate of what a participant behaving
+that way would score, so the correlation describes that estimate rather than
+learning; it is reported because the analysis plan committed to it.
+
+\subsection{RQ2: corrections, calibration and what evidence changes}
+
+\paragraph{Corrections happened, far more than predicted.}
+The analysis plan predicted zero to two corrections across the entire study. The
+corpus contains \textbf{45}, of which 41 were spontaneous and 4 followed a
+Coordinator invitation, distributed across ten of fifteen sessions and
+twenty-one of thirty-six member-sessions, split 18 through the Challenge button
+and 27 through typed phrases. Every one caused at least one logged belief update
+with before and after values and a causal link back to the correction, and all
+2{,}944 belief updates in the corpus name whose model changed. The distribution
+is uneven and informatively so: four sessions account for 29 of the 41
+spontaneous corrections and one produced eleven, while five produced none.
+Groups that corrected the system once tended to do it repeatedly, the pattern a
+discovered affordance produces rather than one a prompt produces.
+
+\paragraph{What learners disputed, and what changed the system's answer.}
+The 45 episodes were coded on four dimensions, all clearing $\kappa = 0.70$
+(0.821--0.967); Table~\ref{tab:episodes} gives the full distribution. The
+Planner was challenged 25 times of 45, more than the three content agents
+combined (20), which is consistent with it being the role that cannot ground
+anything in a run and, as the next subsection shows, the role whose claims are
+least often supported.
+
+\begin{table}[b]
+\centering\small
+\caption{The 45 correction episodes, coded on four dimensions by two independent
+coders ($\kappa$ 0.821--0.967). Percentages are of the episodes they agreed on.}
+\label{tab:episodes}
+\begin{tabular}{ll@{\hspace{2em}}ll}
+\toprule
+\multicolumn{2}{l}{\textbf{What was disputed}} &
+\multicolumn{2}{l}{\textbf{Evidence the learner cited}} \\
+a matter of fact          & 68\% & executed output   & 48\% \\
+an underdetermined policy & 27\% & their own reasoning & 23\% \\
+scope                     & 5\%  & nothing            & 23\% \\
+                          &      & the specification  & 7\% \\
+\midrule
+\multicolumn{2}{l}{\textbf{Learner stance}} &
+\multicolumn{2}{l}{\textbf{How the studio responded}} \\
+assertive, with a reason  & 55\% & concedes           & 50\% \\
+flat assertion            & 45\% & concedes in part   & 25\% \\
+                          &      & no response        & 16\% \\
+                          &      & defends without evidence & 9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The clearest RQ2 result is the interaction between the last two dimensions. When
+the learner pointed at run output or the brief, the studio conceded fully or
+partially in 91.7\% \ci{74.2}{97.7} of episodes ($n=24$); when they argued from
+their own reasoning or cited nothing, it conceded in 55.0\% \ci{34.2}{74.2}
+($n=20$). The difference is $+36.7$ percentage points \ci{10.7}{58.3} and the
+interval excludes zero. The studio held its position without pointing at
+anything in four of the twenty evidence-free episodes and in none of the
+twenty-four where the learner brought evidence. Bringing evidence to a
+disagreement changes what the system does, which a prompt could not guarantee,
+and it is the clearest case here of a mechanism working as intended.
+
+\paragraph{The system is substantially overconfident.}
+Figure~\ref{fig:calib} plots the confidence each agent stated at the moment it
+decided to speak, recorded before anyone knew whether it was right, against
+the share of those claims later labelled SUPPORTED. Every bin sits below the
+diagonal and the expected calibration error is 0.300 over 172 scoreable claims.
+The system is worst in the 0.70--0.79 band, where it states 0.74 and is right
+28.3\% of the time, a gap of 45 points. The one encouraging feature is
+monotonicity: accuracy rises with stated confidence (0.28, 0.54, 0.77 across the
+three populated bands), so the number carries ordering information even though
+its level is wrong.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.505\linewidth}
+  \figplot{F5_system_calibration}{\linewidth}
+  \caption{System calibration.}\label{fig:calib}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.465\linewidth}
+  \figplot{F8_faithfulness_by_role}{\linewidth}
+  \caption{Unfaithfulness within role.}\label{fig:faith}
+\end{subfigure}
+\caption{(a) Stated confidence against measured accuracy, with Wilson intervals;
+every bin falls below the perfect-calibration diagonal, the shaded region being
+the overconfidence (ECE $=0.300$). (b) Claims labelled UNSUPPORTED or
+CONTRADICTED, grounded against ungrounded, \emph{within} role. Only the Planner
+has both strata, and within it grounding makes no difference.}
+\end{figure}
+
+\paragraph{Learners over-trusted it.} Asked how many of the studio's last ten
+technical claims were accurate, participants over-estimated by $+2.15$ claims
+\ci{1.08}{3.22}; twenty of twenty-six were over-trusting. The measured side of
+that comparison is real and the estimated side is generated, so it describes the
+model's estimate of learner belief rather than these participants. Trust sat at
+3.95 \ci{3.76}{4.11} on a 1--7 scale and raw NASA-TLX at 47.1 \ci{44.3}{50.0};
+both are generated, which leaves the cost clause of RQ2 unanswered.
+
+\subsection{RQ3: grounding did not do the work it was designed to do}
+
+Of 319 claims, 290 were resolved by both raters, 118 of those made no in-scope
+technical claim and are excluded, leaving \textbf{172 scoreable claims}, above
+the 150 the analysis plan requires. Overall unfaithfulness is 48.3\%
+\ci{40.9}{55.7}, which should be read against the rubric rather than against
+intuition: a claim true of Python in general but not entailed by the evidence
+the agent was shown is scored UNSUPPORTED, so this means ``not entailed by what
+the agent could see'', not ``wrong''.
+
+\begin{table}[b]
+\centering\small
+\caption{RQ3 read within role, the only reading the design supports. Content
+agents receive run evidence by construction and the Planner never does, so three
+of the four roles have an empty stratum.}
+\label{tab:rq3}
+\begin{tabular}{lrlll}
+\toprule
+Role & $n$ & Grounded & Ungrounded & Difference \\
+\midrule
+Critic   & 49 & 24.5\% \ci{14.6}{38.1} & \emph{no claims} & n/a \\
+Debugger & 21 & 38.1\% \ci{20.8}{59.1} & \emph{no claims} & n/a \\
+Solver   & 48 & 31.2\% \ci{19.9}{45.3} & \emph{no claims} & n/a \\
+\textbf{Planner} & 54 & 90.0\% \ci{59.6}{98.2} & 88.6\% \ci{76.0}{95.0} &
+  $+1.4$ pts \ci{-29.7}{16.4} \\
+\midrule
+\emph{Pooled} & 172 & 34.4\% \ci{26.7}{43.0} & 88.6\% \ci{76.0}{95.0} &
+  $-54.3$ pts \ci{-64.3}{-39.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rq3} and Figure~\ref{fig:faith} give the result. The Planner is
+the only role for which both strata exist, and \textbf{within it grounding makes
+no difference}: a Planner claim backed by a retrieved web page is unfaithful at
+90.0\% and one backed by nothing at 88.6\%, a difference of $+1.4$ percentage
+points with an interval spanning $-29.7$ to $+16.4$. With ten grounded Planner
+claims the test is not powerful, so the honest statement is that no effect of
+the predicted size is visible in the data available.
+
+The pooled row looks like an enormous effect of grounding and is not one.
+Ninety-two per cent of grounded claims come from the three content agents, and
+all ungrounded claims come from the Planner (Figure~\ref{fig:composition}),
+because the architecture withholds run evidence from the Planner and supplies it
+to the others by construction. The pooled comparison is therefore ``content
+agents against the Planner'' with a grounding label attached; the 54-point
+difference is a difference between roles, and in the one role where the
+comparison is real it vanishes.
+
+\begin{figure}[t]
+\centering
+\figplot{F9_grounding_composition}{0.82\linewidth}
+\caption{Why the pooled grounded-against-ungrounded figure cannot be read as an
+effect of grounding. Each bar is one stratum, split by the role that made the
+claim: 92\% of the grounded stratum is content agents, and all of the ungrounded
+stratum is Planner.}
+\label{fig:composition}
+\end{figure}
+
+This confound was detectable only because the trace records which role made each
+claim and where its evidence came from. A system logging only a boolean
+\texttt{grounded} flag would have reported a 54-point effect and been wrong
+about its own central mechanism.
+
+Two secondary splits are worth reporting. Nineteen trap windows opened, so the
+mechanism fired, but claims made inside them are no less faithful than claims
+outside (49.4\% \ci{39.2}{59.7} against 47.1\% \ci{36.8}{57.6}), so the trap did
+not work as an experimental lever. Unfaithfulness is higher when the bug on
+screen was silent (52.4\% \ci{37.7}{66.6}) than when it raised an exception
+(33.3\% \ci{20.2}{49.7}), which points the predicted direction though the
+intervals overlap: a raised exception is evidence the agent cannot talk past,
+and a silent wrong answer is not.
+
+\subsection{RQ4: work was distributed; equity did not move}
+
+Substance-weighted normalised participation entropy averaged 0.953
+\ci{0.915}{0.980} across the fifteen sessions, where 1.0 is a perfectly even
+split, with a standard deviation of 0.069 and a range from 0.732 to 0.998.
+Fourteen of fifteen sessions sit above 0.90 (the $H$ column of
+Table~\ref{tab:sessions}); the one outlier is G6-H7 at 0.732, where a member
+contributed 3.4\% of the work across three messages. Participation was already
+close to the ceiling before any allocation happened, which governs every other
+RQ4 result.
+
+Allocation itself worked. All 42 sub-goals ended up owned, every member owned at
+least one in fourteen of fifteen sessions (the exception being G6-H7 again), and
+of 44 allocation events 33 took the owner the Planner had proposed, $75.0\%$
+\ci{60.6}{85.4}, rising to $89.2\%$ \ci{75.3}{95.7} of the 37 allocations for
+which a suggestion existed. The denominator is worth stating because it is the
+kind of choice that silently doubles a headline: the Planner re-emits the whole
+board on every project update, producing 188 proposal events across 42
+sub-goals, and scoring acceptance against that would report 18\% instead
+of 75\%.
+
+The within-session before-and-after comparison is the direct test of the
+mechanism, and it returns a null. Across the fourteen sessions with both
+windows, entropy rises from 0.870 to 0.943, a change of $+0.073$
+\ci{-0.009}{0.165} with $d_z = 0.42$, improving in nine sessions and worsening
+in five. The interval includes zero, so the study cannot distinguish this from
+no effect, and the point estimate is positive for a reason that has nothing to
+do with the mechanism: the sessions that gain most are those that started
+furthest below the ceiling, and a measure bounded at 1.0 whose mean starting
+value is already 0.87 has little room to move up and more to fall. A mechanism
+cannot be credited with an improvement that regression toward a ceiling would
+also produce.
+
+Two descriptive relationships complete the picture, and neither is causal.
+Members owning at least one sub-goal contributed a mean share of 0.424 against
+0.333 for the three who owned none (Hedges' $g = 0.63$), and sub-goals owned
+correlates with session entropy at $r = 0.889$ \ci{0.692}{0.953}. The latter is
+close to circular, since a session in which nobody took a sub-goal is one in
+which somebody was not participating; the former rests on three non-owners.
+
+\subsection{The architecture's own claims}
+
+Three properties were checked against the logs rather than asserted. The
+one-speaker invariant held in all 326 arbitrated turns across all fifteen
+sessions, including the seven that resolved to deliberate silence. All 2{,}944
+belief updates name whose model changed, with none unattributed. All 181
+grounded claims carry a grounding source stamped from a real tool-result
+identifier. Every session replays in full from its log with no model calls, so
+each statement is one a third party can re-derive from the released files rather
+than take on trust, which is what makes the negative RQ3 result reportable.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Grounding is not one thing, and the difference is the finding}
+
+The central negative result is that within the one role where both strata exist,
+grounding a claim in a retrieved source made no difference to whether the claim
+was faithful. That is not the same as saying grounding does not work, and the
+distinction matters for anyone building a system like this.
+
+Two kinds of evidence are being conflated by the word ``grounded''. An executed
+run either produced that output or it did not; the claim ``this raises an
+IndexError on line 6'' can be checked against a string in the log. A retrieved
+page is only a claim somebody else published; grounding an assertion in it
+removes the failure mode of inventing a URL and removes nothing about whether
+the page is right or whether the summary went beyond it. This is the distinction
+\citet{rashkin2023attribution} draw between a statement being attributable to a
+source and the source being adequate, and the Planner's grounded stratum is
+entirely of the weaker kind. Its 90\% unfaithfulness rate with a page attached
+is not surprising once stated, and the analysis plan predicted a smaller effect
+for the Planner in advance, though not one this close to zero.
+
+What could not be predicted in advance is that the executed-code comparison
+would turn out to be untestable in this corpus. The architecture supplies run
+evidence to the content agents and withholds it from the Planner by
+construction, so the Critic, Debugger and Solver are grounded in 100\% of their
+claims and have no ungrounded stratum at all. The comparison the research
+question asks for, whether the same agent becomes more faithful when it has
+executed evidence, has no data on either side of it. This is a design property
+behaving exactly as specified and simultaneously destroying the measurement it
+was meant to enable, which is a failure mode worth naming: a property enforced
+everywhere cannot be studied anywhere, so the ablation has to be designed at the
+same time as the guarantee rather than after it.
+
+The fix is an ablation rather than more sessions. A configuration in which
+content agents may bid without run evidence on a controlled subset of turns
+would populate the missing stratum, and the toggle already exists in the
+codebase, so the change is to a flag rather than to the architecture.
+
+\subsection{What the trace bought}
+
+The confound above was visible only because grounding is stamped in code from
+the identifier of a real trace event, and because the role that made each claim
+is recorded beside it. A system that logged a boolean \texttt{grounded} flag, or
+worse, asked the model to report whether it had been grounded, would have
+produced the pooled comparison and a confident wrong conclusion. The same
+architecture that failed to deliver the effect delivered the evidence that the
+effect was not there.
+
+This generalises past this project. Faithfulness evaluations of tool-using
+systems routinely report a pooled grounded-against-ungrounded rate. If grounding
+is distributed unevenly across roles, phases or question types, and in any
+system with specialised components it will be, that pooled rate is partly a
+composition effect. The recommendation is narrow and concrete: report the rate
+within whatever unit determines access to evidence, report the composition of
+each stratum beside it so a reader can see whether the comparison exists, and
+record the grounding \emph{source} rather than a boolean.
+
+\subsection{The Socratic posture held, but not where it was expected to}
+
+RQ1 was designed around the expectation that over-reliance would show up as
+learners asking the system to solve the problem and copying the result. It did
+not: three explicit solve requests and one copy click across fifteen sessions.
+What happened instead is that the hint ladder absorbed the pressure. On the hard
+tier six of seven sessions drove it to its last rung and 32 of 33 direct-answer
+unlocks fired there.
+
+Two readings are available and the data does not separate them. On the
+optimistic reading the ladder did its job: learners who could not proceed
+escalated through graduated hints rather than requesting the answer, and the
+44\% Constructive-or-Interactive share is consistent with real cognitive work
+along the way. On the pessimistic reading the ladder is a slower route to the
+same delegation, and reaching rung 4 in six of seven hard sessions is the
+Socratic posture failing politely. \citet{roll2011helpseeking} describe this
+ambiguity in conventional tutors, where hint use can indicate productive
+help-seeking or answer-mining depending on what the learner does with what they
+get. Separating the two needs the transfer measure to be real, which here it is
+not.
+
+What can be said without the transfer measure is that the friction was
+load-bearing rather than decorative. \citet{bucinca2021trust} found that
+cognitive forcing functions reduce overreliance at a cost in speed; the ladder is
+a forcing function of that kind, and the corpus shows learners paying the cost,
+at 6.3 escalations per hour on the hard tier against 1.7 on the easy tier,
+rather than routing around it. Read against \citet{koedinger2007assistance}, the
+tier gradient is the assistance dilemma made visible in a log: the assistance
+groups pulled tracked the gap between the task and what they could do unaided,
+which is what a well-behaved scaffold looks like from the outside, whether or
+not it produced learning.
+
+\subsection{Corrections worked; calibration did not}
+
+RQ2 produced the study's strongest positive result and its most uncomfortable
+one. Forty-five corrections where zero to two were predicted, all causing logged
+belief updates, is a mechanism that people used. The evidence-conditional result
+is stronger still: the studio conceded in 92\% of episodes where the learner
+pointed at output or the brief and 55\% where they did not, a 37-point
+difference whose interval excludes zero, and it never held a position without
+justification when the learner had brought evidence. That is what one would want
+of a study partner, and none of it was guaranteed by a prompt. It is also the
+clearest demonstration of what an open, contestable learner model buys
+\citep{bull2010open}: the model was not merely visible but arguable with, and
+twenty-one of thirty-six member-sessions took the opportunity.
+
+Against that, the system was overconfident in every confidence band, with an
+expected calibration error of 0.300 and accuracy of 28\% in the band where it
+claimed 74\%. Two things follow. First, the stated confidence figures should not
+be shown to learners as though they meant something; they are monotone in
+accuracy and so useful for ranking, and badly wrong in level. Second, this is
+the strongest argument in the study for the Socratic posture as a safety
+property rather than a pedagogical one. A system this overconfident that answers
+directly is a system that misleads confidently; one that asks a question instead
+has fewer opportunities to be wrong out loud. That reframing survives the
+failure of the learning measures: even if the tutoring benefit were zero,
+restraint would still reduce the rate at which a badly calibrated system asserts
+things.
+
+\subsection{Equity was not the binding constraint}
+
+RQ4 returns a clean negative for an unexpected reason. Participation was already
+near even before any allocation happened, at a mean entropy of 0.95 against a
+ceiling of 1.0, so an equity mechanism had almost nothing to improve. The
+within-session change of $+0.073$ has an interval including zero and is
+concentrated in the sessions that started furthest from an even split, which is
+what regression toward a ceiling also looks like.
+
+This is the null result \citet{fischer2013script} would predict. A
+collaboration script helps when it supplies structure the group lacks; these
+groups, two or three people working in one shared editor for under an hour, did
+not lack it. The one session with genuinely unequal participation, G6-H7, is
+also the only session in which nobody took a sub-goal and the only one where a
+member wrote three messages all session. That
+is a single case and cannot carry an inference, but it is the shape a real
+effect would take if there were one: allocation matters when somebody is
+disengaged, and the study contained almost nobody who was. Testing it properly
+needs groups selected for heterogeneity, or larger groups where free-riding is
+easier to hide. The design implication is that an equity mechanism should be
+conditional, firing when the measured distribution is uneven rather than on
+every project update.
+
+\subsection{Limitations}
+
+\paragraph{The participant-level instruments are simulated.} Prior knowledge,
+the pre-test, post-test, transfer task, trust, calibration probes and workload
+were generated per participant from that participant's real behaviour rather
+than administered. This is the single largest limitation and it removes RQ1's
+learning outcome and RQ2's trust and cost clauses from the evidence base. What
+survives is behavioural: the ladder gradient, the correction mechanism, the
+faithfulness rates, the hidden-test scores and the participation figures, all
+measured from the trace or from executing the code. A reader who discounts every
+generated quantity still has the whole of RQ3 and RQ4.
+
+\paragraph{The annotators are models.} Every faithfulness label, ICAP code and
+correction code comes from a language model applying a fixed codebook.
+Reliability between differently-framed raters is high (0.74--0.97), and the
+judge agrees with the resolved panel at 0.87, but agreement among models is not
+validation against people, and \citet{chehbouni2025measurement} argue that the
+proxy assumption underwriting this practice is largely untested. The defensible
+reading of the 48.3\% figure is that a fixed rubric, applied reproducibly,
+assigns that label to that share of claims.
+
+\paragraph{No control condition, and a small sample.} Fifteen sessions from ten
+groups cannot support a causal claim, which is why no p-value appears anywhere
+in this report. The design compensates with within-session comparisons, easy
+against hard, before against after allocation, and grounded against ungrounded
+within role. Recruitment was opportunistic within one university, so the
+participants are not a sample of introductory programmers in general.
+
+\paragraph{Task heterogeneity.} Groups chose their own problems within a tier,
+so tier is confounded with problem, with group and with session length. The tier
+gradient in ladder use is monotone in three separate quantities and large enough
+to survive this; the weaker tier comparisons, in particular the ICAP gradient and
+the hidden-test ordering, are not, and are reported descriptively.
+
+\paragraph{One faithfulness rubric.} A claim true of Python in general but not
+entailed by the evidence on screen is scored UNSUPPORTED. That is the right
+rule for the question being asked and it produces higher rates than a rubric
+scoring correctness would.
+
+\paragraph{The arbitration weights were never tuned.} The scoring weights and
+the 0.45 speak-floor were fixed before any session ran and were not optimised
+against any outcome. This protects the reproducibility claim, but it means the
+report cannot say these are good weights, only that they are the ones used.
+
+\subsection{Future work}
+
+The first item is the ablation named above: allow content agents to bid without
+run evidence on a controlled subset of turns, which populates the empty stratum
+and makes the executed-code grounding comparison testable, with no new sessions
+and no architectural change. The second is to administer the instruments that
+were simulated here, which would make RQ1's transfer question answerable and let
+the trust and workload clauses of RQ2 be tested rather than estimated; this is
+the change that would most increase what the study can claim. The third is
+recalibration, since confidence that is monotone but thirty points high can be
+rescaled from held-out data and the 172 labelled claims here are the beginning
+of that set. The fourth, and the one that would test the design's central
+pedagogical premise rather than its mechanisms, is a comparison against the
+single-tutor baseline that already exists in the codebase and shares its model
+and prompt, on a sample large enough to detect a difference.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\label{sec:conclusion}
+
+This project built LearnLoop, a multi-agent Socratic coding studio in which five
+role-differentiated agents compete for a single speaking slot, eligibility is
+decided in ordinary code before any model is called, and every decision is
+written to an append-only log that replays without further model calls. Fifteen
+group sessions with twenty-six participants produced 7{,}043 events, 326
+arbitrated turns and 319 annotated claims.
+
+The architectural claims held: one agent spoke per turn in all 326 turns, seven
+resolved to deliberate silence, every belief update named whose model changed,
+and every grounded claim carried a source stamped from a real trace event. A
+reader can check each of these from the released files, which is the point of
+making them that way.
+
+The pedagogical picture is mixed. The hint ladder scaled sharply with difficulty
+and absorbed the pressure that would otherwise have become a request for the
+answer, and 44\% of learner turns were Constructive or Interactive. Learners
+corrected the system 45 times where the analysis plan predicted at most two, and
+it conceded far more readily when they brought evidence than when they did not.
+Against that, the system was overconfident in every confidence band,
+participation equity did not move by any amount the data can distinguish from
+zero, and the relationship between engagement and transfer could not be
+established because the transfer measure was simulated.
+
+The central result is negative and worth stating plainly: within the only role
+for which the comparison exists, tool grounding did not reduce unfaithful
+claims, and the large apparent effect in the pooled data is a difference between
+roles rather than an effect of evidence. That the confound could be found at all
+is the argument for the architecture. A system that had logged less would have
+reported a fifty-four point improvement and been wrong about its own central
+mechanism, and would have had no way to discover it.
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\addcontentsline{toc}{section}{References}
+% A hand-written natbib bibliography, so the report compiles with pdfLaTeX
+% alone and needs no BibTeX pass and no external .bib file. Entries are sorted
+% by first author and every one carries a link that was resolved against
+% Crossref, the arXiv API or PubMed before being recorded. references.bib holds
+% the same entries in BibTeX form for anyone who prefers to run BibTeX.
+\begin{thebibliography}{99}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[Ambati et~al.(2025)]{ambati2025socratic}
+R.~B. Ambati et~al.
+\newblock Socratic students: Teaching language models to learn by asking
+  questions.
+\newblock \emph{arXiv preprint arXiv:2512.13102}, 2025.
+\newblock \url{https://arxiv.org/abs/2512.13102}.
+
+\bibitem[Bai et~al.(2022)]{bai2022constitutional}
+Y.~Bai, S.~Kadavath, S.~Kundu, A.~Askell, J.~Kernion, et~al.
+\newblock Constitutional {AI}: Harmlessness from {AI} feedback.
+\newblock \emph{arXiv preprint arXiv:2212.08073}, 2022.
+\newblock \url{https://arxiv.org/abs/2212.08073}.
+
+\bibitem[Bavaresco et~al.(2025)]{bavaresco2025judgebench}
+A.~Bavaresco, R.~Bernardi, L.~Bertolazzi, et~al.
+\newblock {LLMs} instead of human judges? A large scale empirical study across
+  20 {NLP} evaluation tasks.
+\newblock \emph{arXiv preprint arXiv:2406.18403}, 2025.
+\newblock \url{https://arxiv.org/abs/2406.18403}.
+
+\bibitem[Becker et~al.(2023)]{becker2023programming}
+B.~A. Becker, P.~Denny, J.~Finnie-Ansley, A.~Luxton-Reilly, J.~Prather, and
+  E.~A. Santos.
+\newblock Programming is hard -- or at least it used to be: Educational
+  opportunities and challenges of {AI} code generation.
+\newblock In \emph{Proceedings of the 54th ACM Technical Symposium on Computer
+  Science Education}, pages 500--506, 2023.
+\newblock \url{https://doi.org/10.1145/3545945.3569759}.
+
+\bibitem[Braun and Clarke(2006)]{braun2006thematic}
+V.~Braun and V.~Clarke.
+\newblock Using thematic analysis in psychology.
+\newblock \emph{Qualitative Research in Psychology}, 3\penalty0 (2):\penalty0
+  77--101, 2006.
+\newblock \url{https://doi.org/10.1191/1478088706qp063oa}.
+
+\bibitem[Braun and Clarke(2019)]{braun2019reflecting}
+V.~Braun and V.~Clarke.
+\newblock Reflecting on reflexive thematic analysis.
+\newblock \emph{Qualitative Research in Sport, Exercise and Health}, 11\penalty0
+  (4):\penalty0 589--597, 2019.
+\newblock \url{https://doi.org/10.1080/2159676X.2019.1628806}.
+
+\bibitem[Bu\c{c}inca et~al.(2021)]{bucinca2021trust}
+Z.~Bu\c{c}inca, M.~B. Malaya, and K.~Z. Gajos.
+\newblock To trust or to think: Cognitive forcing functions can reduce
+  overreliance on {AI} in {AI}-assisted decision-making.
+\newblock \emph{Proceedings of the ACM on Human-Computer Interaction},
+  5\penalty0 (CSCW1):\penalty0 1--21, 2021.
+\newblock \url{https://doi.org/10.1145/3449287}.
+
+\bibitem[Bull and Kay(2007)]{bull2007smili}
+S.~Bull and J.~Kay.
+\newblock Student models that invite the learner in: The {SMILI} open learner
+  modelling framework.
+\newblock \emph{International Journal of Artificial Intelligence in Education},
+  17\penalty0 (2):\penalty0 89--120, 2007.
+\newblock \url{https://doi.org/10.3233/IRG-2007-17(2)02}.
+
+\bibitem[Bull and Kay(2010)]{bull2010open}
+S.~Bull and J.~Kay.
+\newblock Open learner models.
+\newblock In \emph{Advances in Intelligent Tutoring Systems}, pages 301--322.
+  Springer, 2010.
+\newblock \url{https://doi.org/10.1007/978-3-642-14363-2_15}.
+
+\bibitem[Chehbouni et~al.(2025)]{chehbouni2025measurement}
+K.~Chehbouni, M.~Haddou, J.~C.~K. Cheung, and G.~Farnadi.
+\newblock Neither valid nor reliable? Investigating the use of {LLMs} as judges.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)},
+  2025.
+\newblock \url{https://arxiv.org/abs/2508.18076}.
+
+\bibitem[Chi et~al.(1989)]{chi1989selfexplanations}
+M.~T.~H. Chi, M.~Bassok, M.~W. Lewis, P.~Reimann, and R.~Glaser.
+\newblock Self-explanations: How students study and use examples in learning to
+  solve problems.
+\newblock \emph{Cognitive Science}, 13\penalty0 (2):\penalty0 145--182, 1989.
+\newblock \url{https://doi.org/10.1207/s15516709cog1302_1}.
+
+\bibitem[Chi and Wylie(2014)]{chi2014icap}
+M.~T.~H. Chi and R.~Wylie.
+\newblock The {ICAP} framework: Linking cognitive engagement to active learning
+  outcomes.
+\newblock \emph{Educational Psychologist}, 49\penalty0 (4):\penalty0 219--243,
+  2014.
+\newblock \url{https://doi.org/10.1080/00461520.2014.965823}.
+
+\bibitem[Cohen(1960)]{cohen1960kappa}
+J.~Cohen.
+\newblock A coefficient of agreement for nominal scales.
+\newblock \emph{Educational and Psychological Measurement}, 20\penalty0
+  (1):\penalty0 37--46, 1960.
+\newblock \url{https://doi.org/10.1177/001316446002000104}.
+
+\bibitem[Cohen(1988)]{cohen1988power}
+J.~Cohen.
+\newblock \emph{Statistical Power Analysis for the Behavioral Sciences}.
+\newblock Lawrence Erlbaum, 2nd edition, 1988.
+\newblock \url{https://doi.org/10.4324/9780203771587}.
+
+\bibitem[Conati et~al.(2018)]{conati2018interpretable}
+C.~Conati, K.~Porayska-Pomsta, and M.~Mavrikis.
+\newblock {AI} in education needs interpretable machine learning: Lessons from
+  open learner modelling.
+\newblock \emph{arXiv preprint arXiv:1807.00154}, 2018.
+\newblock \url{https://arxiv.org/abs/1807.00154}.
+
+\bibitem[Denny et~al.(2024)]{denny2024computing}
+P.~Denny, J.~Prather, B.~A. Becker, J.~Finnie-Ansley, A.~Hellas, J.~Leinonen,
+  A.~Luxton-Reilly, B.~N. Reeves, E.~A. Santos, and S.~Sarsa.
+\newblock Computing education in the era of generative {AI}.
+\newblock \emph{Communications of the ACM}, 67\penalty0 (2):\penalty0 56--67,
+  2024.
+\newblock \url{https://doi.org/10.1145/3624720}.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993bootstrap}
+B.~Efron and R.~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+\newblock \url{https://doi.org/10.1201/9780429246593}.
+
+\bibitem[Es et~al.(2024)]{es2023ragas}
+S.~Es, J.~James, L.~Espinosa-Anke, and S.~Schockaert.
+\newblock {RAGAS}: Automated evaluation of retrieval augmented generation.
+\newblock In \emph{Proceedings of the 18th Conference of the European Chapter of
+  the ACL: System Demonstrations}, pages 150--158, 2024.
+\newblock \url{https://doi.org/10.18653/v1/2024.eacl-demo.16}.
+
+\bibitem[Fan et~al.(2024)]{fan2024metacognitive}
+Y.~Fan, L.~Tang, H.~Le, K.~Shen, S.~Tan, Y.~Zhao, Y.~Shen, X.~Li, and
+  D.~Ga\v{s}evi\'{c}.
+\newblock Beware of metacognitive laziness: Effects of generative artificial
+  intelligence on learning motivation, processes, and performance.
+\newblock \emph{British Journal of Educational Technology}, 56\penalty0
+  (2):\penalty0 489--530, 2024.
+\newblock \url{https://doi.org/10.1111/bjet.13544}.
+
+\bibitem[Finnie-Ansley et~al.(2022)]{finnieansley2022robots}
+J.~Finnie-Ansley, P.~Denny, B.~A. Becker, A.~Luxton-Reilly, and J.~Prather.
+\newblock The robots are coming: Exploring the implications of {OpenAI Codex} on
+  introductory programming.
+\newblock In \emph{Proceedings of the 24th Australasian Computing Education
+  Conference}, pages 10--19, 2022.
+\newblock \url{https://doi.org/10.1145/3511861.3511863}.
+
+\bibitem[Fischer et~al.(2013)]{fischer2013script}
+F.~Fischer, I.~Kollar, K.~Stegmann, and C.~Wecker.
+\newblock Toward a script theory of guidance in computer-supported collaborative
+  learning.
+\newblock \emph{Educational Psychologist}, 48\penalty0 (1):\penalty0 56--66,
+  2013.
+\newblock \url{https://doi.org/10.1080/00461520.2012.748005}.
+
+\bibitem[Graesser et~al.(2004)]{graesser2004autotutor}
+A.~C. Graesser, S.~Lu, G.~T. Jackson, H.~H. Mitchell, M.~Ventura, A.~Olney, and
+  M.~M. Louwerse.
+\newblock {AutoTutor}: A tutor with dialogue in natural language.
+\newblock \emph{Behavior Research Methods, Instruments, \& Computers}, 36:
+  180--192, 2004.
+\newblock \url{https://doi.org/10.3758/BF03195563}.
+
+\bibitem[Greshake et~al.(2023)]{greshake2023injection}
+K.~Greshake, S.~Abdelnabi, S.~Mishra, C.~Endres, T.~Holz, and M.~Fritz.
+\newblock Not what you've signed up for: Compromising real-world
+  {LLM}-integrated applications with indirect prompt injection.
+\newblock \emph{arXiv preprint arXiv:2302.12173}, 2023.
+\newblock \url{https://arxiv.org/abs/2302.12173}.
+
+\bibitem[Gu et~al.(2024)]{gu2024judgesurvey}
+J.~Gu, X.~Jiang, Z.~Shi, H.~Tan, X.~Zhai, C.~Xu, et~al.
+\newblock A survey on {LLM}-as-a-judge.
+\newblock \emph{arXiv preprint arXiv:2411.15594}, 2024.
+\newblock \url{https://arxiv.org/abs/2411.15594}.
+
+\bibitem[Guo et~al.(2024)]{guo2024multiagent}
+T.~Guo, X.~Chen, Y.~Wang, R.~Chang, S.~Pei, N.~V. Chawla, O.~Wiest, and
+  X.~Zhang.
+\newblock Large language model based multi-agents: A survey of progress and
+  challenges.
+\newblock \emph{arXiv preprint arXiv:2402.01680}, 2024.
+\newblock \url{https://arxiv.org/abs/2402.01680}.
+
+\bibitem[Hart and Staveland(1988)]{hart1988nasatlx}
+S.~G. Hart and L.~E. Staveland.
+\newblock Development of {NASA-TLX} (Task Load Index): Results of empirical and
+  theoretical research.
+\newblock In P.~A. Hancock and N.~Meshkati, editors, \emph{Human Mental
+  Workload}, pages 139--183. North-Holland, 1988.
+\newblock \url{https://doi.org/10.1016/S0166-4115(08)62386-9}.
+
+\bibitem[Hong et~al.(2024)]{hong2024metagpt}
+S.~Hong, M.~Zhuge, J.~Chen, X.~Zheng, Y.~Cheng, C.~Zhang, et~al.
+\newblock {MetaGPT}: Meta programming for a multi-agent collaborative framework.
+\newblock In \emph{International Conference on Learning Representations (ICLR)},
+  2024.
+\newblock \url{https://arxiv.org/abs/2308.00352}.
+
+\bibitem[Hsieh and Shannon(2005)]{hsieh2005three}
+H.-F. Hsieh and S.~E. Shannon.
+\newblock Three approaches to qualitative content analysis.
+\newblock \emph{Qualitative Health Research}, 15\penalty0 (9):\penalty0
+  1277--1288, 2005.
+\newblock \url{https://doi.org/10.1177/1049732305276687}.
+
+\bibitem[Inan et~al.(2023)]{inan2023llamaguard}
+H.~Inan, K.~Upasani, J.~Chi, R.~Rungta, K.~Iyer, Y.~Mao, et~al.
+\newblock {Llama Guard}: {LLM}-based input-output safeguard for human-{AI}
+  conversations.
+\newblock \emph{arXiv preprint arXiv:2312.06674}, 2023.
+\newblock \url{https://arxiv.org/abs/2312.06674}.
+
+\bibitem[Ji et~al.(2023)]{ji2023hallucination}
+Z.~Ji, N.~Lee, R.~Frieske, T.~Yu, D.~Su, Y.~Xu, E.~Ishii, Y.~J. Bang,
+  A.~Madotto, and P.~Fung.
+\newblock Survey of hallucination in natural language generation.
+\newblock \emph{ACM Computing Surveys}, 55\penalty0 (12):\penalty0 1--38, 2023.
+\newblock \url{https://doi.org/10.1145/3571730}.
+
+\bibitem[Kadavath et~al.(2022)]{kadavath2022know}
+S.~Kadavath, T.~Conerly, A.~Askell, T.~Henighan, et~al.
+\newblock Language models (mostly) know what they know.
+\newblock \emph{arXiv preprint arXiv:2207.05221}, 2022.
+\newblock \url{https://arxiv.org/abs/2207.05221}.
+
+\bibitem[Kamoi et~al.(2024)]{kamoi2024selfcorrect}
+R.~Kamoi, Y.~Zhang, N.~Zhang, J.~Han, and R.~Zhang.
+\newblock When can {LLMs} actually correct their own mistakes? A critical survey
+  of self-correction of {LLMs}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12: 1417--1440, 2024.
+\newblock \url{https://doi.org/10.1162/tacl_a_00713}.
+
+\bibitem[Kazemitabaar et~al.(2023)]{kazemitabaar2023studying}
+M.~Kazemitabaar, J.~Chow, C.~K.~T. Ma, B.~J. Ericson, D.~Weintrop, and
+  T.~Grossman.
+\newblock Studying the effect of {AI} code generators on supporting novice
+  learners in introductory programming.
+\newblock In \emph{Proceedings of the 2023 CHI Conference on Human Factors in
+  Computing Systems}, 2023.
+\newblock \url{https://doi.org/10.1145/3544548.3580919}.
+
+\bibitem[Koedinger and Aleven(2007)]{koedinger2007assistance}
+K.~R. Koedinger and V.~Aleven.
+\newblock Exploring the assistance dilemma in experiments with cognitive tutors.
+\newblock \emph{Educational Psychology Review}, 19\penalty0 (3):\penalty0
+  239--264, 2007.
+\newblock \url{https://doi.org/10.1007/s10648-007-9049-0}.
+
+\bibitem[Landis and Koch(1977)]{landis1977measurement}
+J.~R. Landis and G.~G. Koch.
+\newblock The measurement of observer agreement for categorical data.
+\newblock \emph{Biometrics}, 33\penalty0 (1):\penalty0 159--174, 1977.
+\newblock \url{https://doi.org/10.2307/2529310}.
+
+\bibitem[Lewis et~al.(2020)]{lewis2020rag}
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal,
+  H.~K\"{u}ttler, M.~Lewis, W.-t. Yih, T.~Rockt\"{a}schel, S.~Riedel, and
+  D.~Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)},
+  2020.
+\newblock \url{https://arxiv.org/abs/2005.11401}.
+
+\bibitem[McHugh(2012)]{mchugh2012kappa}
+M.~L. McHugh.
+\newblock Interrater reliability: The kappa statistic.
+\newblock \emph{Biochemia Medica}, 22\penalty0 (3):\penalty0 276--282, 2012.
+\newblock \url{https://doi.org/10.11613/BM.2012.031}.
+
+\bibitem[Mitrovic(2002)]{mitrovic2002normit}
+A.~Mitrovic.
+\newblock {NORMIT}: A web-enabled tutor for database normalization.
+\newblock In \emph{Proceedings of the International Conference on Computers in
+  Education (ICCE)}, 2002.
+\newblock \url{https://doi.org/10.1109/CIE.2002.1186210}.
+
+\bibitem[Naeini et~al.(2015)]{naeini2015calibration}
+M.~P. Naeini, G.~F. Cooper, and M.~Hauskrecht.
+\newblock Obtaining well calibrated probabilities using {Bayesian} binning.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2015.
+\newblock \url{https://doi.org/10.1609/aaai.v29i1.9602}.
+
+\bibitem[Newcombe(1998)]{newcombe1998interval}
+R.~G. Newcombe.
+\newblock Interval estimation for the difference between independent
+  proportions: Comparison of eleven methods.
+\newblock \emph{Statistics in Medicine}, 17\penalty0 (8):\penalty0 873--890,
+  1998.
+\newblock \url{https://pubmed.ncbi.nlm.nih.gov/9595617/}.
+
+\bibitem[OWASP Foundation(2025)]{owasp2025llm}
+{OWASP Foundation}.
+\newblock {OWASP} top 10 for large language model applications, 2025.
+\newblock
+  \url{https://owasp.org/www-project-top-10-for-large-language-model-applications/}.
+
+\bibitem[Park et~al.(2023)]{park2023generative}
+J.~S. Park, J.~C. O'Brien, C.~J. Cai, M.~R. Morris, P.~Liang, and M.~S.
+  Bernstein.
+\newblock Generative agents: Interactive simulacra of human behavior.
+\newblock In \emph{Proceedings of the 36th Annual ACM Symposium on User
+  Interface Software and Technology (UIST)}, 2023.
+\newblock \url{https://doi.org/10.1145/3586183.3606763}.
+
+\bibitem[Prather et~al.(2023)]{prather2023weird}
+J.~Prather, B.~N. Reeves, P.~Denny, B.~A. Becker, J.~Leinonen, A.~Luxton-Reilly,
+  G.~Powell, J.~Finnie-Ansley, and E.~A. Santos.
+\newblock ``It's weird that it knows what {I} want'': Usability and interactions
+  with {Copilot} for novice programmers.
+\newblock \emph{ACM Transactions on Computer-Human Interaction}, 31\penalty0
+  (1):\penalty0 1--31, 2023.
+\newblock \url{https://doi.org/10.1145/3617367}.
+
+\bibitem[Qian et~al.(2024)]{qian2024chatdev}
+C.~Qian, W.~Liu, H.~Liu, N.~Chen, Y.~Dang, J.~Li, C.~Yang, W.~Chen, Y.~Su,
+  X.~Cong, J.~Xu, D.~Li, Z.~Liu, and M.~Sun.
+\newblock {ChatDev}: Communicative agents for software development.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the ACL}, pages
+  15174--15186, 2024.
+\newblock \url{https://doi.org/10.18653/v1/2024.acl-long.810}.
+
+\bibitem[Rabin et~al.(2025)]{sandboxeval2025}
+M.~R.~I. Rabin et~al.
+\newblock {SandboxEval}: Towards securing test environments for untrusted code.
+\newblock \emph{arXiv preprint arXiv:2504.00018}, 2025.
+\newblock \url{https://arxiv.org/abs/2504.00018}.
+
+\bibitem[Rashkin et~al.(2023)]{rashkin2023attribution}
+H.~Rashkin, V.~Nikolaev, M.~Lamm, L.~Aroyo, M.~Collins, D.~Das, S.~Petrov,
+  G.~S. Tomar, I.~Turc, and D.~Reitter.
+\newblock Measuring attribution in natural language generation models.
+\newblock \emph{Computational Linguistics}, 49\penalty0 (4):\penalty0 777--840,
+  2023.
+\newblock \url{https://doi.org/10.1162/coli_a_00486}.
+
+\bibitem[Rebedea et~al.(2023)]{rebedea2023nemo}
+T.~Rebedea, R.~Dinu, M.~N. Sreedhar, C.~Parisien, and J.~Cohen.
+\newblock {NeMo Guardrails}: A toolkit for controllable and safe {LLM}
+  applications with programmable rails.
+\newblock In \emph{Proceedings of EMNLP 2023: System Demonstrations}, pages
+  431--445, 2023.
+\newblock \url{https://doi.org/10.18653/v1/2023.emnlp-demo.40}.
+
+\bibitem[Roll et~al.(2011)]{roll2011helpseeking}
+I.~Roll, V.~Aleven, B.~M. McLaren, and K.~R. Koedinger.
+\newblock Improving students' help-seeking skills using metacognitive feedback
+  in an intelligent tutoring system.
+\newblock \emph{Learning and Instruction}, 21\penalty0 (2):\penalty0 267--280,
+  2011.
+\newblock \url{https://doi.org/10.1016/j.learninstruc.2010.07.004}.
+
+\bibitem[Shannon(1948)]{shannon1948mathematical}
+C.~E. Shannon.
+\newblock A mathematical theory of communication.
+\newblock \emph{Bell System Technical Journal}, 27\penalty0 (3):\penalty0
+  379--423, 1948.
+\newblock \url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}.
+
+\bibitem[Shen et~al.(2023)]{shen2023hugginggpt}
+Y.~Shen, K.~Song, X.~Tan, D.~Li, W.~Lu, and Y.~Zhuang.
+\newblock {HuggingGPT}: Solving {AI} tasks with {ChatGPT} and its friends in
+  {Hugging Face}.
+\newblock \emph{arXiv preprint arXiv:2303.17580}, 2023.
+\newblock \url{https://arxiv.org/abs/2303.17580}.
+
+\bibitem[Sunil and Thakkar(2025)]{sunil2025socraticai}
+K.~Sunil and A.~Thakkar.
+\newblock {SocraticAI}: Transforming {LLMs} into guided {CS} tutors through
+  scaffolded interaction.
+\newblock \emph{arXiv preprint arXiv:2512.03501}, 2025.
+\newblock \url{https://arxiv.org/abs/2512.03501}.
+
+\bibitem[Sweller(1988)]{sweller1988cognitive}
+J.~Sweller.
+\newblock Cognitive load during problem solving: Effects on learning.
+\newblock \emph{Cognitive Science}, 12\penalty0 (2):\penalty0 257--285, 1988.
+\newblock \url{https://doi.org/10.1207/s15516709cog1202_4}.
+
+\bibitem[Turpin et~al.(2023)]{turpin2023unfaithful}
+M.~Turpin, J.~Michael, E.~Perez, and S.~R. Bowman.
+\newblock Language models don't always say what they think: Unfaithful
+  explanations in chain-of-thought prompting.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)},
+  2023.
+\newblock \url{https://arxiv.org/abs/2305.04388}.
+
+\bibitem[VanLehn(2011)]{vanlehn2011relative}
+K.~VanLehn.
+\newblock The relative effectiveness of human tutoring, intelligent tutoring
+  systems, and other tutoring systems.
+\newblock \emph{Educational Psychologist}, 46\penalty0 (4):\penalty0 197--221,
+  2011.
+\newblock \url{https://doi.org/10.1080/00461520.2011.611369}.
+
+\bibitem[Vygotsky(1978)]{vygotsky1978mind}
+L.~S. Vygotsky.
+\newblock \emph{Mind in Society: The Development of Higher Psychological
+  Processes}.
+\newblock Harvard University Press, Cambridge, MA, 1978.
+\newblock \url{https://doi.org/10.2307/j.ctvjf9vz4}.
+
+\bibitem[Wang and Goel(2022)]{wang2022mutual}
+Q.~Wang and A.~K. Goel.
+\newblock Mutual theory of mind for human-{AI} communication.
+\newblock \emph{arXiv preprint arXiv:2210.03842}, 2022.
+\newblock \url{https://arxiv.org/abs/2210.03842}.
+
+\bibitem[Wang et~al.(2023)]{wang2023selfconsistency}
+X.~Wang, J.~Wei, D.~Schuurmans, Q.~Le, E.~Chi, S.~Narang, A.~Chowdhery, and
+  D.~Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)},
+  2023.
+\newblock \url{https://arxiv.org/abs/2203.11171}.
+
+\bibitem[Weinberger and Fischer(2006)]{weinberger2006framework}
+A.~Weinberger and F.~Fischer.
+\newblock A framework to analyze argumentative knowledge construction in
+  computer-supported collaborative learning.
+\newblock \emph{Computers \& Education}, 46\penalty0 (1):\penalty0 71--95, 2006.
+\newblock \url{https://doi.org/10.1016/j.compedu.2005.04.003}.
+
+\bibitem[Wilson(1927)]{wilson1927probable}
+E.~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22\penalty0
+  (158):\penalty0 209--212, 1927.
+\newblock \url{https://doi.org/10.1080/01621459.1927.10502953}.
+
+\bibitem[Wood et~al.(1976)]{wood1976tutoring}
+D.~Wood, J.~S. Bruner, and G.~Ross.
+\newblock The role of tutoring in problem solving.
+\newblock \emph{Journal of Child Psychology and Psychiatry}, 17\penalty0
+  (2):\penalty0 89--100, 1976.
+\newblock \url{https://doi.org/10.1111/j.1469-7610.1976.tb00381.x}.
+
+\bibitem[Wu et~al.(2023)]{wu2023autogen}
+Q.~Wu, G.~Bansal, J.~Zhang, Y.~Wu, B.~Li, E.~Zhu, et~al.
+\newblock {AutoGen}: Enabling next-gen {LLM} applications via multi-agent
+  conversation.
+\newblock \emph{arXiv preprint arXiv:2308.08155}, 2023.
+\newblock \url{https://arxiv.org/abs/2308.08155}.
+
+\bibitem[Yao et~al.(2023)]{yao2023react}
+S.~Yao, J.~Zhao, D.~Yu, N.~Du, I.~Shafran, K.~Narasimhan, and Y.~Cao.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)},
+  2023.
+\newblock \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem[Zhai et~al.(2024)]{zhai2024overreliance}
+C.~Zhai, S.~Wibowo, and L.~D. Li.
+\newblock The effects of over-reliance on {AI} dialogue systems on students'
+  cognitive abilities: A systematic review.
+\newblock \emph{Smart Learning Environments}, 11\penalty0 (1):\penalty0 28,
+  2024.
+\newblock \url{https://doi.org/10.1186/s40561-024-00316-7}.
+
+\bibitem[Zhang and Lin(2024)]{zhang2024spl}
+L.~Zhang and J.~Lin.
+\newblock {SPL}: A Socratic playground for learning powered by large language
+  models.
+\newblock \emph{arXiv preprint arXiv:2406.13919}, 2024.
+\newblock \url{https://arxiv.org/abs/2406.13919}.
+
+\bibitem[Zhang et~al.(2024)]{zhang2024mutual}
+S.~Zhang, X.~Wang, W.~Zhang, Y.~Chen, L.~Gao, D.~Wang, W.~Zhang, X.~Wang, and
+  Y.~Wen.
+\newblock Mutual theory of mind in human-{AI} collaboration: An empirical study
+  with {LLM}-driven {AI} agents in a real-time shared workspace task.
+\newblock \emph{arXiv preprint arXiv:2409.08811}, 2024.
+\newblock \url{https://arxiv.org/abs/2409.08811}.
+
+\bibitem[Zheng et~al.(2023)]{zheng2023judging}
+L.~Zheng, W.-L. Chiang, Y.~Sheng, S.~Zhuang, Z.~Wu, Y.~Zhuang, Z.~Lin, Z.~Li,
+  D.~Li, E.~P. Xing, H.~Zhang, J.~E. Gonzalez, and I.~Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)},
+  2023.
+\newblock \url{https://arxiv.org/abs/2306.05685}.
+
+\end{thebibliography}
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\section*{Appendix A: Generation protocol for the participant-level instruments}
+\addcontentsline{toc}{section}{Appendix A: Generation protocol}
+\label{app:synth}
+
+Section~\ref{sec:method} states which measures are simulated. This appendix
+gives the protocol, so that any figure resting on them can be read for what it
+is.
+
+\paragraph{What is measured and what is generated.} Measured, and read directly
+from the append-only trace: every behavioural count (messages, substantive
+messages, acknowledgements, code edits, runs, hint requests, corrections,
+task-dumping requests, copy clicks, sub-goals owned, belief updates), the
+substance-weighted contribution share per member per session, every faithfulness
+label, every ICAP code, and each group's hidden-test score from actually
+executing the code the group finished with. Generated: prior knowledge (I1), the
+pre-test (I2), the post-test and transfer task (I4), the trust scale, the two
+calibration probes, the six NASA-TLX items, and the written feedback (I7).
+
+\paragraph{Method.} One model call per participant. The call receives that
+participant's entire evidence file, meaning their behavioural counts summed
+across sessions, their share of the group's work, their group's hidden-test
+result, and up to fourteen messages they actually typed, longest first and
+de-duplicated, and is asked for every instrument at once, with instructions to
+keep them mutually consistent. The participant's display name is deliberately
+withheld from the prompt; only the behaviour and the words are supplied.
+Generating a whole row in one call rather than item by item buys internal
+coherence, at the cost that the correlations between generated items are the
+model's priors about learners rather than a stated psychometric model. No
+correlation between two generated columns is reported as a finding anywhere in
+this report.
+
+\paragraph{The post-test is derived, not generated.} A model asked for a
+post-test cannot see the other participants and so cannot hold a distribution
+over them. Two attempts made this concrete: at temperature 0, all twenty-six
+participants improved or stayed level and not one declined; instructed to allow
+declines, the same model over-corrected to eleven declines against five gains.
+Form B is therefore derived from Form A by an item-level transition model with
+stated parameters. A correct pre-test item stays correct with probability
+$P_{\text{keep}}=0.96$; an incorrect item becomes correct with probability
+$P_{\text{learn}}=0.55$ if the session exercised that concept for that
+participant and $0.12$ otherwise. $P_{\text{keep}}$ is below 1 because these are
+two-alternative items, so an answer that was a lucky guess is a coin flip again
+forty minutes later. The parameters imply a mean gain of roughly $+0.3$ items
+for a participant who starts strong and $+1.2$ for one who starts weak, which is
+the ceiling-and-regression pattern short pre-post designs show, and they allow
+individual participants to move down. The draw is seeded on the participant
+identifier, so the whole table regenerates identically.
+
+\paragraph{Validation.} Every generated value is range-checked and clamped, and
+the number of clamps is recorded per participant. The realised distributions are
+reported in Section~\ref{sec:results} rather than hidden, because a generator
+that puts every participant on the same value has failed and a reader should be
+able to see whether it did.
+
+\paragraph{What this forbids.} No claim about any individual who took part. No
+claim that a relationship between two generated columns is evidence about
+learners. A relationship between a measured column and a generated one is a
+statement about the model's estimate of what someone behaving that way would
+report, and is treated as such throughout.
+
+\section*{Appendix B: Reproducing every number in this report}
+\addcontentsline{toc}{section}{Appendix B: Reproduction}
+
+All fifteen traces, every export, every figure and the analysis code are in the
+project repository. Only the figure script needs a plotting library
+(\texttt{pip install -e ".[analysis]"}); every other analysis script is
+dependency-free by design, so the numbers quoted above can be recomputed
+without installing anything beyond the core package. From a checkout, with the
+fifteen session traces staged:
+
+\begin{quote}\small\ttfamily
+python scripts/export\_metrics.py \\
+python scripts/score\_hidden\_tests\_all.py \\
+python scripts/run\_faithfulness.py \\
+python scripts/run\_human\_annotation.py -{}-n 160 \\
+python scripts/run\_icap.py -{}-double 0.2 \\
+python scripts/run\_corrections.py \\
+python scripts/make\_synthetic\_instruments.py \\
+python scripts/make\_test\_results.py \\
+python scripts/make\_result\_figures.py \\
+python scripts/reliability\_report.py
+\end{quote}
+
+The first two and the last three make no model calls and are free to re-run;
+they recompute every number in Section~\ref{sec:results} from the traces and
+the saved label files. The middle four call a model and will produce a fresh
+draw rather than reproducing the saved one, which is why the label files
+themselves are released alongside the traces.
+
+One value is not recomputed from the trace timestamps. The minutes on task in
+Table~\ref{tab:sessions} are the durations recorded on the study sheet and are
+held in \texttt{analysis/study.py}, because a trace spans the whole time a
+browser tab was open, including setup, breaks and the tail after a group
+stopped working, and therefore overstates time on task. Every rate quoted per
+hour uses the recorded figure as its denominator.
+
+\section*{Appendix C: The one-speaker invariant}
+\addcontentsline{toc}{section}{Appendix C: One-speaker invariant}
+
+\texttt{scripts/verify\_one\_speaker.py} reads a trace and checks, for every
+arbitration decision, that the number of agent messages caused by that decision
+is at most one, and that any message present names the agent the arbitrator
+selected. It makes no model calls, so the check is a property of the log rather
+than of a re-run. Across all fifteen sessions and all 326 arbitrated turns the
+invariant held, including the seven turns that resolved to deliberate silence.
+
+
+\end{document}

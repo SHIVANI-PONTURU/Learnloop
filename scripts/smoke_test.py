@@ -1,14 +1,4 @@
-"""Phase 0 smoke test: prove the Bedrock fallback chain is reachable.
-
-Run:
-    python scripts/smoke_test.py
-
-Requires AWS credentials with Bedrock model access (env vars or ~/.aws/credentials)
-and a region that serves the models. Makes one cheap call and prints the resolved
-model, token usage, and reply. If the primary (Opus 4.8) errors, the provider
-automatically falls back to Sonnet 4.6 — the "Resolved model" line tells you which
-one actually answered.
-"""
+"""Phase 0 smoke test: prove the Bedrock fallback chain is reachable."""
 from __future__ import annotations
 
 from learnloop.config import get_settings

@@ -1,0 +1,37 @@
+# Evidence file for P10
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P10 (group 4), took part in 1 session(s): G4-H5 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 17 (17 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 8
+  code runs triggered          : 11
+  hint requests                : 2
+  times they told the studio it was wrong : 1
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 39%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H5: 10 of 12 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • do not think that answer was right. You walked through abc against a single star yourself and you got False at the end of your own working, and then you said it was still wrong, and then you gave it to us anyway. We ran it and we got False for that test, exactly like your own wor
+  • I think I can try writing this part since it is my sub-goal. The two things that change are the pattern position and the string position. When there is a mismatch I want to send the pattern position back to just after the star, and move the string position on by one. I will put i
+  • I think it is the abc against abd test. There is no star anywhere in abd, so star_j never got a value. The letters a and b matched and then c and d did not, so it went to the else branch with nothing save
+  • We changed star_j to zero and now the code never finishes and prints nothing. We think it might be going back to the same place each time. Which values are supposed to change when it goes back?
+  • Six of our tests pass and one does not. Which other inputs do you think this version would still get wrong? We want to know what else is broken before we look at the branch again.
+  • I think I get the first part. We can use minus one to mean there was no star yet, because there is no position minus one in a pattern. I will put that in.
+  • I do not know what to believe here. We have been told a few different things and I have lost track of which version we are even talking about.
+  • So I think the fix is easy. We just start star_j at 0 instead of None. Then the plus one still works and it will not crash
+  • Maybe when there is no star it should just skip that character and carry on with the rest. Then it would not get stuck.
+  • I think I still want to try it, just to see what it does. If it is wrong then at least we will see how it is wrong.
+  • I can see that the loop stops but I do not understand what we are supposed to do about it.
+  • I do not want to guess again. Every time we guess we break something that was working.
+  • Okay, I will wait for the pattern rules before making the main matching logic.
+  • I understand basic loops and lists, but recursion is not very familiar to me

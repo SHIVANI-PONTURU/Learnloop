@@ -1,0 +1,63 @@
+==============================================================================
+INSTRUMENT I8 — faithfulness annotation
+==============================================================================
+claims: 319   (I8 paragraph 309 target: 150 — this is a shortfall)
+strata (role / phase):
+   critic/early          25
+   critic/late           28
+   debugger/early        18
+   debugger/late         14
+   motivator/late         4
+   planner/early         95
+   planner/late          55
+   solver/early          25
+   solver/late           55
+grounded: 181   ungrounded: 138
+
+rater A: 10/319 20/319 30/319 40/319 50/319 60/319 70/319 80/319 90/319 100/319 110/319 120/319 130/319 140/319 150/319 160/319 170/319 180/319 190/319 200/319 210/319 220/319 230/319 240/319 250/319 260/319 270/319 280/319 290/319 300/319 310/319 319/319 
+rater B: 10/319 20/319 30/319 40/319 50/319 60/319 70/319 80/319 90/319 100/319 110/319 120/319 130/319 140/319 150/319 160/319 170/319 180/319 190/319 200/319 210/319 220/319 230/319 240/319 250/319 260/319 270/319 280/319 290/319 300/319 310/319 319/319 
+wrote docs\Results\Test Results\data\faithfulness.csv  (638 rows)
+
+==============================================================================
+INTER-RATER RELIABILITY  (two automated raters, same rubric)
+==============================================================================
+  percent agreement : 0.9091
+  Cohen's kappa     : 0.8694
+  A \ B               SUPPORTED   UNSUPPORTED  CONTRADICTED      NO_CLAIM
+  SUPPORTED                  89             2             0             6
+  UNSUPPORTED                 2            63             3             9
+  CONTRADICTED                0             5            20             0
+  NO_CLAIM                    1             1             0           118
+
+  resolved by agreement: 290 of 319   (29 left UNRESOLVED)
+  of those, 118 make NO in-scope technical claim and are excluded
+  from every rate below. SCOREABLE SAMPLE: 172 claims.
+
+  NOTE: no human labels supplied, so nothing below is validated against a human rater.
+  Everything that follows is an AUTOMATED FIRST PASS (I8 paragraph 311 requires
+  human validation before a judge score is reported as a finding).
+
+==============================================================================
+RQ3 — unfaithfulness rate, grounded vs ungrounded, WITHIN role
+==============================================================================
+  role                   grounded          ungrounded   difference
+  critic              12/49 (24%)                 0/0          n/a
+  debugger             8/21 (38%)                 0/0          n/a
+  solver              15/48 (31%)                 0/0          n/a
+  planner              9/10 (90%)         39/44 (89%)          -1%
+
+  WARNING: one stratum is empty for critic, debugger, solver, so those roles have
+  no within-role comparison and can only be reported descriptively.
+
+==============================================================================
+RQ2 — calibration: stated confidence against measured accuracy
+==============================================================================
+  bin               n   mean stated   measured acc      gap
+  < 0.70            3         0.583          0.333   -0.250
+  0.70 - 0.79      46         0.737          0.283   -0.455
+  0.80 - 0.89      84         0.825          0.536   -0.289
+  >= 0.90          39         0.915          0.769   -0.146
+
+  Expected Calibration Error (ECE): 0.3002   over n=172
+  A perfectly calibrated system has gap 0 in every bin and ECE 0.
+  Positive gap = underconfident. Negative gap = overconfident.

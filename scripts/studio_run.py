@@ -1,15 +1,4 @@
-"""Phase 4 interactive driver for the six-agent studio (and the baseline).
-
-Run:
-    python scripts/studio_run.py                 # uses Settings.engine ("studio" default)
-    $env:LEARNLOOP_ENGINE="baseline"; python scripts/studio_run.py   # the single-tutor baseline
-
-Same commands as the Phase 1 REPL (/task, /code, /run, /hint, /show, /quit). In
-studio mode each learner message goes through bid -> arbitrate; the responding
-agent is shown in brackets, and a silent turn is announced (and logged). Every turn
-is written to data/traces/; view with trace_view.py, audit with verify_one_speaker.py.
-Needs Docker running (or LEARNLOOP_SANDBOX=subprocess for unsafe dev).
-"""
+"""Phase 4 interactive driver for the six-agent studio (and the baseline)."""
 from __future__ import annotations
 
 import logging
@@ -54,8 +43,14 @@ def _respond(agent, msg: str, *, baseline: bool) -> None:
             print(f"\nTutor: {agent.ask(msg)}\n")
         else:
             r = agent.step(msg)
+            if r.pending:
+                p = r.pending
+                print(f"\n[planner proposes] {p['proposal']}")
+                ans = input("Accept this next step? (y = accept / anything else = set aside) ").strip().lower()
+                accept = ans in ("y", "yes")
+                r = agent.resolve_approval(accept, note="" if accept else ans)
             if r.winner is None:
-                print(f"\n(the studio stayed silent — reason: {r.decision.reason} — logged)\n")
+                print(f"\n(the studio stayed silent, reason: {r.decision.reason}, logged)\n")
             else:
                 print(f"\n[{r.winner}] {r.message}\n")
     except Exception as exc:  # noqa: BLE001
@@ -81,7 +76,7 @@ def main() -> int:
     agent = (SocraticTutor(settings=settings, tracer=tracer) if baseline
              else Orchestrator(settings, tracer=tracer, session_id=session_id))
 
-    print(f"LearnLoop — {'BASELINE single tutor' if baseline else 'STUDIO (six agents)'}.  /help, /quit.")
+    print(f"LearnLoop: {'BASELINE single tutor' if baseline else 'STUDIO (six agents)'}.  /help, /quit.")
     print(f"Tasks: {', '.join(TASKS)}.   Trace: {store.path(session_id)}\n")
 
     while True:

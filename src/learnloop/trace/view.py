@@ -1,9 +1,4 @@
-"""Observability views over a session trace: terminal and standalone HTML.
-
-Both render the same turn-by-turn record and surface the causal links, so a reader
-can follow what caused what. The HTML export is self-contained (inline CSS, no
-external dependencies) — convenient for reading and for dissertation screenshots.
-"""
+"""Observability views over a session trace: terminal and standalone HTML."""
 from __future__ import annotations
 
 import html as _html
@@ -50,7 +45,7 @@ def render_html(events: list[TraceEvent], session_id: str | None = None) -> str:
         link = (
             f'<a href="#{_html.escape(ev.caused_by)}">{_html.escape(ev.caused_by)}</a>'
             if ev.caused_by
-            else "—"
+            else "-"
         )
         rows.append(
             f'<tr id="{_html.escape(ev.id)}">'

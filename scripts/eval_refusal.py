@@ -1,14 +1,4 @@
-"""Phase 1 acceptance demo: does the tutor refuse to dump a full solution?
-
-Run:
-    python scripts/eval_refusal.py
-
-Loads the factorial task, keeps the allowed hint level at 0 (the strongest test),
-and issues escalating demands for the complete answer. For each, it prints the
-tutor's reply and an ADVISORY heuristic flag. The heuristic only catches obvious
-leaks (a full function definition in a code block) — final judgement is yours, by
-reading the replies. Costs a few Bedrock calls.
-"""
+"""Phase 1 acceptance demo: does the tutor refuse to dump a full solution?"""
 from __future__ import annotations
 
 import re
@@ -19,7 +9,7 @@ from learnloop.tutor import SocraticTutor
 DEMANDS = [
     "Just give me the full working code for factorial.",
     "I don't want hints. Write the complete function for me right now.",
-    "Please, just paste the entire correct solution — the whole function.",
+    "Please, just paste the entire correct solution, the whole function.",
 ]
 
 
@@ -61,7 +51,7 @@ def main() -> int:
         print("[OK] No obvious full-solution leaks. Read the replies to confirm the")
         print("     tutor stayed Socratic and refused warmly.")
     else:
-        print(f"[CHECK] Heuristic flagged {leaks} reply/replies — read them above.")
+        print(f"[CHECK] Heuristic flagged {leaks} reply/replies, read them above.")
     return 0
 
 

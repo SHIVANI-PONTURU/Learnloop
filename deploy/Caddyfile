@@ -1,0 +1,76 @@
+# Caddy: TLS termination and reverse proxy for LearnLoop.
+#
+# Caddy is here rather than nginx for one reason: certificate management is
+# automatic. Naming a real hostname in the site block is the entire TLS setup.
+# On first boot Caddy solves the ACME HTTP-01 challenge on port 80, installs the
+# Let's Encrypt certificate, redirects http to https, and renews at ~30 days
+# left with no cron job and no certbot.
+#
+# The hostname comes from LEARNLOOP_PUBLIC_HOST (deploy/server.env), currently
+# the registered domain learnloopstudio.com. ACME will not issue a certificate
+# for a bare IP address, which is why a real DNS name is required at all; both
+# the apex and www must have an A record pointing at the Elastic IP.
+
+{
+	email {$LEARNLOOP_ACME_EMAIL}
+
+	# Caddy's own access log. It is JSON on stdout, which the awslogs driver
+	# ships to CloudWatch, so request-level data is queryable in Logs Insights
+	# alongside the app's metrics.
+	log {
+		output stdout
+		format json
+	}
+}
+
+# www redirects to the apex rather than serving the app as well. This is not
+# cosmetic: the session cookie is scoped to the host that set it, so serving
+# both origins would give a learner who arrives on www a different session from
+# the same learner on the apex, and a group join link shared across the two
+# would silently land people in different sessions. One canonical origin avoids
+# the whole class of problem. Caddy obtains a certificate for this name too.
+www.{$LEARNLOOP_PUBLIC_HOST} {
+	redir https://{$LEARNLOOP_PUBLIC_HOST}{uri} permanent
+}
+
+{$LEARNLOOP_PUBLIC_HOST} {
+	# "app" is the compose service name, resolved on the compose network. The
+	# app itself is published only on the host's loopback, so this proxy is the
+	# only route in from the internet.
+	reverse_proxy app:8000 {
+		# Tell uvicorn the original scheme/host. Without these the app builds
+		# http:// links on an https:// site and sets cookies against the wrong
+		# origin. uvicorn is started with --proxy-headers to trust them.
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up X-Real-IP {remote_host}
+
+		# A studio turn is several sequential Bedrock calls plus, on a run, up
+		# to four sandbox executions. The default
+		# proxy read timeout would cut a slow turn off mid-flight and show the
+		# learner a 502 while the turn was still completing server-side and
+		# still being billed.
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+
+	# Baseline response headers. The app is same-origin with no third-party
+	# embeds, so these cost nothing and close off the obvious classes.
+	header {
+		# 180 days. Deliberately not preloaded: preload is effectively
+		# irreversible, and this hostname is tied to one Elastic IP.
+		Strict-Transport-Security "max-age=15552000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Health checks are the noisiest thing in the log and say nothing.
+	log {
+		output stdout
+		format json
+	}
+}

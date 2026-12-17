@@ -1,12 +1,4 @@
-"""The single trace-event structure.
-
-Every event in LearnLoop — a learner message, a tool call and its result, a hint
-escalation, and (in later phases) a bid, an arbitration decision, a correction, a
-belief update, a guardrail trigger — shares this one shape: an id, a timestamp, the
-actor, a type, a payload, and a causal link (``caused_by``) to the event that
-caused it. The log is append-only; corrections are never edits, they are new events
-that reference what they correct (``refs``).
-"""
+"""The single trace-event structure."""
 from __future__ import annotations
 
 import json

@@ -1,9 +1,4 @@
-"""Phase 0 tests: config defaults + the Bedrock fallback chain wiring.
-
-These run without network/credentials. They assert the *declared* code defaults
-(via model_fields) so a local .env override doesn't break them, and they build the
-fallback chain from an explicit Settings so it's independent of the environment.
-"""
+"""Phase 0 tests: config defaults + the Bedrock fallback chain wiring."""
 import pytest
 
 from learnloop.config import Settings
@@ -27,7 +22,6 @@ def test_unknown_provider_raises():
 
 
 def test_fallback_chain_is_primary_then_fallback():
-    # Explicit Settings so the chain is independent of any local .env override.
     from learnloop.llm.bedrock_provider import BedrockProvider
 
     s = Settings(

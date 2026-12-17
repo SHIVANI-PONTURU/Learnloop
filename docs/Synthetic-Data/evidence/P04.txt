@@ -1,0 +1,37 @@
+# Evidence file for P04
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P04 (group 2), took part in 1 session(s): G2-H3 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 18 (17 substantive, 1 bare acknowledgements, the rest ordinary)
+  code edits made              : 4
+  code runs triggered          : 1
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 26%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H3: 9 of 9 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • For lists1, I think the first round would merge the first two lists together: [1,4,5] and [1,3,4] That would give: [1,1,3,4,4,5] Then the third list: [2,6] would stay by itself for that round because there is no partner.
+  • In the current approach, I think nodes from the first list get processed again every time we merge another list into the result. So if there are many lists, those early nodes could be touched quite a lot.
+  • I have heard of divide and conquer before, but not for linked lists. Does it work like merge sort where we merge pairs and keep reducing the number of lists?
+  • I think we can start with one merged list and keep merging the next list into it until we finish all k lists.
+  • I have used loops and dictionaries before but not many linked list problems. I can try the k lists part.
+  • The loop looks complete now. We attach, move the chosen list pointer, then move the result pointer.
+  • I used the guard for the empty input and then repeatedly merged into a result variable.
+  • I think I am happy to leave it here. The current version works and passes the tests.
+  • Once the two-list version works, I can use it repeatedly for the k lists version.
+  • If lists is empty, I think lists[0] will crash because there is no first element.
+  • That makes sense. Otherwise the next node gets attached to the same place again.
+  • Yes, lists1 is [[1,4,5],[1,3,4],[2,6]]. Those are arrays, not ListNode objects.
+  • The structure looks right to me, but I am not sure if current moves anywhere.
+  • That helps, but I was thinking more about lists with very different sizes.

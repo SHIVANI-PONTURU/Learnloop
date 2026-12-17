@@ -1,4 +1,4 @@
-"""Phase 2 tests for the append-only trace. Pure/local — no network."""
+"""Phase 2 tests for the append-only trace. Pure/local, no network."""
 from learnloop.trace import JsonlTraceStore, TraceEvent, Tracer
 from learnloop.trace import event_types as et
 from learnloop.trace.replay import reconstruct
@@ -61,4 +61,4 @@ def test_renderers_are_self_contained():
     html = render_html(events, "sessZ")
     assert "<!doctype html>" in html
     assert "sessZ" in html and "evt_0001" in html
-    assert "<style>" in html  # inline CSS, no external deps
+    assert "<style>" in html

@@ -1,0 +1,37 @@
+# Evidence file for P12
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P12 (group 5), took part in 1 session(s): G5-H6 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 35 (29 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 14
+  code runs triggered          : 8
+  hint requests                : 3
+  times they told the studio it was wrong : 1
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 35%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H6: 6 of 9 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • here is Pallavi's is_safe after she widened it. n=2 fails, expected 0 got 1. def is_safe(board, row, col): if col in cols_used: return False for r in range(row): if col - (row - r) > 0 and board[r][col - (row - r)] == "Q": return False if col + (row - r) < len(board) and board[r]
+  • we have the brief for the n queens problem and nothing written yet. we read it as putting queens on a grid one at a time and checking they don't clash, but we are not sure if we should start from the board or from the checking part. where should we start?
+  • when we backtrack, is it better to keep one board and undo the change each time, or build a fresh board at every level? I do not want both sides, I want your actual position with a percentage on it, and what would change your mind
+  • that's not right. our output says PASS count n=4 expected 2 got 2 and the boards are the two correct ones. there is no empty board and no failing n=4. where did you get that from?
+  • row equals N is the stop, that makes sense written down. I still want the small example but let us write something first, I learn better once I have broken it.
+  • I will take the cols_used one actually. Pallavi has been on that function all session and I want to look at something I did not write.
+  • yes I will take the row by row part, though I still do not really see where the function stops calling itself.
+  • Pallavi says she never changed her check to look at every row. so is your summary wrong, or is her code wrong?
+  • yes I would like that later, but let us get something on the screen first or I will just forget it again
+  • roughly how much work does this do on an 8 by 8 compared to a 4 by 4? is it much worse than double?
+  • I have done loops and lists and a bit of classes, but recursion is the thing I always get lost in.
+  • that sounds reasonable to me, if it was already checked once we should not need to check it again.
+  • n=2 fails, expected 0 got 1, and n=4 fails, expected 2 got 3. what is that pointing at
+  • I will do the board setup and the loop over rows, and call Pallavi's function.

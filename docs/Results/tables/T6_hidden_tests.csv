@@ -1,0 +1,16 @@
+session,passed,total,score,tier,task
+G1-E3,7,7,1.0,easy,E3
+G1-M4,6,6,1.0,medium,M4
+G2-H3,9,9,1.0,hard,H3
+G3-H4,4,4,1.0,hard,H4
+G4-H5,10,12,0.8333,hard,H5
+G5-H6,6,9,0.6667,hard,H6
+G6-H7,6,7,0.8571,hard,H7
+G7-E6,10,10,1.0,easy,E6
+G8-M5,0,6,0.0,medium,M5
+G9-E1,1,4,0.25,easy,E1
+G9-M1,0,5,0.0,medium,M1
+G9-H1,7,7,1.0,hard,H1
+G10-E2,5,5,1.0,easy,E2
+G10-M2,1,4,0.25,medium,M2
+G10-H2,2,4,0.5,hard,H2

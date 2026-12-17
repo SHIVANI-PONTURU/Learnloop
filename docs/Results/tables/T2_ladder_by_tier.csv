@@ -1,0 +1,4 @@
+tier,n,max_rung_mean,escalations_total,escalations_per_hour,unlocks_total,sessions_reaching_rung_4
+easy,4,1.25,5,1.6957026713124272,1,1
+hard,7,3.4285714285714284,32,6.2619135012828195,32,6
+medium,4,2.25,9,3.963304073008053,0,0

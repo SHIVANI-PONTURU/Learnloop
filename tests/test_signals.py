@@ -5,7 +5,7 @@ from learnloop.orchestration.signals import BehaviouralSignals, derive_signals, 
 from learnloop.orchestration.state import TurnState
 
 
-class _E:  # stub TraceEvent
+class _E:
     def __init__(self, t, p):
         self.type, self.payload = t, p
 
@@ -26,7 +26,6 @@ def test_same_error_streak_means_stuck():
 
 
 def test_changing_errors_are_not_struggle():
-    # Fast red/green iteration: error changes each run -> progress, not distress.
     sig = derive_signals([_fail("NameError: x"), _fail("TypeError: y"), _fail("ValueError: z")])
     assert sig.same_error_signature_streak == 1
     assert sig.sustained_struggle is False
@@ -51,7 +50,7 @@ def test_solver_gate_opens_only_when_earned():
                 motivator_on_cooldown=False)
     closed = TurnState(turn_index=0, hint_level=0, explicit_request="solve",
                        signals=BehaviouralSignals(), **base)
-    assert closed.solver_gate_open is False  # turn 0, no effort
+    assert closed.solver_gate_open is False
     earned = TurnState(turn_index=4, hint_level=3, explicit_request="hint",
                        signals=BehaviouralSignals(runs_this_session=3, turns_since_progress=2), **base)
     assert earned.solver_gate_open is True

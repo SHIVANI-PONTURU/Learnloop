@@ -1,11 +1,4 @@
-"""View a LearnLoop session trace (turn-by-turn) from the append-only log.
-
-Usage:
-    python scripts/trace_view.py                       # list saved sessions
-    python scripts/trace_view.py <session_id>          # render turn-by-turn (terminal)
-    python scripts/trace_view.py <session_id> --html   # write a standalone HTML view
-    python scripts/trace_view.py <session_id> --html out.html
-"""
+"""View a LearnLoop session trace (turn-by-turn) from the append-only log."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +10,7 @@ from learnloop.trace.view import render_html, render_terminal
 
 
 def main() -> int:
-    try:  # trace summaries may contain non-cp1252 chars from model output
+    try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
@@ -43,7 +36,7 @@ def main() -> int:
         for sid in sessions:
             events = store.load(sid)
             task = next(
-                (e.payload.get("title") for e in events if e.type == et.TASK_LOADED), "—"
+                (e.payload.get("title") for e in events if e.type == et.TASK_LOADED), "-"
             )
             print(f"  {sid}  ({len(events)} events, task: {task})")
         return 0

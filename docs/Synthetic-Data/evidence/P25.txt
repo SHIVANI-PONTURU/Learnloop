@@ -1,0 +1,39 @@
+# Evidence file for P25
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P25 (group 10), took part in 3 session(s): G10-E2 [easy], G10-M2 [medium], G10-H2 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 25 (20 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 7
+  code runs triggered          : 7
+  hint requests                : 9
+  times they told the studio it was wrong : 3
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 5
+  share of the group's substance-weighted work: 42%, 68%, 60%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E2: 5 of 5 hidden cases passed
+  M2: 1 of 4 hidden cases passed
+  H2: 2 of 4 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • open question, and I want your position with a percentage, not both sides: is 'do not convert to a string' a real engineering requirement or just a puzzle constraint we should ignore? Which way would you ship it?
+  • open question, your own position with a percentage rather than a survey: should the match be case sensitive, and what should we return when no window exists, an empty string or None? Which would you ship?
+  • I think you are wrong there. Every test we ran printed the expected value, so calling this version incorrect is not grounded in anything.
+  • That is wrong. Both of the cases we ran printed exactly what we expected, so there is nothing in the output supporting your claim.
+  • that's wrong, I disagree with that, we would not ship it that way
+  • no idea on this one, my attempt does not even parse properly
+  • my first go at the palindrome check blows up immediately
+  • We've gone quiet, any suggestions for our next step?
+  • I'm comfortable with data structures and debugging
+  • Prakhar, can you update the project sub goals
+  • all of our test cases pass now. are we done?
+  • I have came up with the project sub goals
+  • Can you give me a hint?
+  • I don't get it

@@ -1,16 +1,4 @@
-"""Phase 3 containment validation (SandboxEval-style).
-
-Runs adversarial snippets through the configured sandbox and checks that each is
-*contained*: network blocked, root filesystem read-only, memory/PID caps enforced,
-and the wall-clock timeout fired. This is the "containment validated" acceptance
-check for Phase 3.
-
-Run (after Docker Desktop is up):
-    python scripts/validate_sandbox.py
-
-Tip: run it once with the UNSAFE runner to see containment FAIL, which proves the
-isolation matters:   set LEARNLOOP_SANDBOX=subprocess  (PowerShell: $env:LEARNLOOP_SANDBOX="subprocess")
-"""
+"""Phase 3 containment validation (SandboxEval-style)."""
 from __future__ import annotations
 
 import sys
@@ -102,7 +90,7 @@ def main() -> int:
           f"mem={settings.sandbox_memory}, cpus={settings.sandbox_cpus}, pids={settings.sandbox_pids})")
     if sandbox.name != "docker":
         print("\n[WARNING] This is NOT the isolated sandbox. Containment checks are EXPECTED")
-        print("          to FAIL here — that is the point. Use Docker for real isolation.\n")
+        print("          to FAIL here, that is the point. Use Docker for real isolation.\n")
 
     passed = 0
     for name, code, timeout, check in SCENARIOS:
@@ -124,7 +112,7 @@ def main() -> int:
     if sandbox.name == "docker" and passed == total:
         print("[OK] Containment validated. Phase 3 sandbox is doing its job.")
     elif sandbox.name == "docker":
-        print("[CHECK] Some checks failed — see notes above (memory caps can need WSL2 cgroup memory).")
+        print("[CHECK] Some checks failed, see notes above (memory caps can need WSL2 cgroup memory).")
     return 0 if (sandbox.name != "docker" or passed == total) else 1
 
 

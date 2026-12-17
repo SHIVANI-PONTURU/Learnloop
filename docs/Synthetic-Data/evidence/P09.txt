@@ -1,0 +1,37 @@
+# Evidence file for P09
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P09 (group 4), took part in 1 session(s): G4-H5 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 23 (20 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 4
+  code runs triggered          : 2
+  hint requests                : 1
+  times they told the studio it was wrong : 2
+  requests that the studio just solve it  : 1
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 30%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H5: 10 of 12 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • Earlier you said star_j was empty and that was the reason for the crash. Now you are saying minus one was already in the original code. That is not what happened. We started with None, then Soumya put zero, and she only changed it to minus one a few minutes ago. I own the testing
+  • I disagree, because earlier we were told that going back to the star and moving the string position on by one was the whole fallback. We did exactly that and it broke twice, once with a crash and once by never finishing. So it was not the whole thing.
+  • I added one more test where a normal letter does not match, abc against abd. I think that one should print False. I think abc against a*c should print True and abc against * should print True as well. But it seems like run has failed
+  • We added one to i in the star branch like it sounded like we should, and the star test is still wrong and now one that used to pass has broken. Which of our changes caused that second one to break?
+  • We have been asked the same question three times now and we still do not know the answer. Can you just give us the code for this part? We have been on it a while.
+  • I am going to put it in exactly as it was given and run it before we change anything. If we start editing it we will not know whether the answer worked or not.
+  • It only checks whether the two strings are exactly equal. If they are different, it returns False. So it does not know that ? can represent a character yet.
+  • I think all seven will be right this time. abc abd should be False because there is no star to fall back on, and the two star ones should both be True.
+  • I will start preparing some simple tests while Varsha works on the pattern rules. We can keep the tests inside the Python file for now
+  • I have done basic Python programs before, but I am not very comfortable with algorithms. I know loops and strings.
+  • We have been going round this for a long time. I would rather see it written down and then work out why it works.
+  • Could we not just change the last line to check j as well as i? Something like both of them reaching the end.
+  • That is what I was afraid of. We have not fixed the one we wanted and we have broken one that was fine.
+  • We never tested an empty string on either side. That is a gap in our tests, not just in the code.

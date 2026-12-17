@@ -1,0 +1,33 @@
+# Evidence file for P22
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P22 (group 8), took part in 1 session(s): G8-M5 [medium]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 10 (7 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 0
+  code runs triggered          : 0
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 24%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  M5: 0 of 6 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • Can you point us to two things worth reading on covariance and correlation? Something with the actual formula written out, because none of us has done this by hand before and I want to see it properly rather than just from a chat message.
+  • I've got the covariance piece. I understand it's a loop but I don't understand what the loop is actually adding up. What is the thing you calculate for each student, before you combine them all?
+  • so covariance is the raw number and r is the tidied up version of the same thing
+  • same, this is the easy part, the covariance one is where it'll break
+  • can you explain us the concepts first so we can do further
+  • the second link is easier to read than the first one
+  • fine by me, I'll take the covariance one then
+  • so what are we doing
+  • mee too
+  • hiii

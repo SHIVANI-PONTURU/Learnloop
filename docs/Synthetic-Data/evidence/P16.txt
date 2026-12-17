@@ -1,0 +1,34 @@
+# Evidence file for P16
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P16 (group 6), took part in 1 session(s): G6-H7 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 12 (9 substantive, 1 bare acknowledgements, the rest ordinary)
+  code edits made              : 4
+  code runs triggered          : 3
+  hint requests                : 2
+  times they told the studio it was wrong : 3
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 0
+  share of the group's substance-weighted work: 41%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H7: 6 of 7 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • the run ends with AssertionError, visible tests are wrong 2 of 3. test 2 comes out as five lines and the last one is everything else wedo with no space before do, and test 3 gives ef gh when we wanted ef gh . those look like two separate faults to us. which line of the code is ea
+  • also I disagree with what you said about the minus one. you said the problem is when cur is empty it becomes minus one, but test 2 was breaking in the middle of the text, not at the start. it is short by one space on every line, not just the first.
+  • and my check was wrong by one, I was doing minus one on the spaces for no reason. I think that is why test 2 was giving 5 lines instead of 6.
+  • I think we are done. it took us a while but it is working.
+  • can you explain as the project and what we have to do?
+  • ok I see it now, I was only counting the letters.
+  • Guide us on how to start the coding
+  • I am fine with basic python only
+  • Can you give me a hint?
+  • I am stuck there
+  • Sure

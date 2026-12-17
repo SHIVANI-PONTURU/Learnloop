@@ -1,9 +1,4 @@
-"""LLM provider factory.
-
-``get_llm()`` returns the provider selected in settings. Keeping construction
-behind a factory means the rest of LearnLoop never imports a vendor SDK directly,
-and the Opus-4.8 → Sonnet-4.6 fallback chain lives in one place.
-"""
+"""LLM provider factory."""
 from __future__ import annotations
 
 from ..config import Settings, get_settings

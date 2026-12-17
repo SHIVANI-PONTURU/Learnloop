@@ -1,0 +1,34 @@
+# Evidence file for P20
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P20 (group 8), took part in 1 session(s): G8-M5 [medium]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 12 (11 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 0
+  code runs triggered          : 0
+  hint requests                : 2
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 34%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  M5: 0 of 6 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • Before we write anything, can you explain in plain terms what covariance and correlation are actually measuring? I sort of know correlation means two things go up together but I don't know what covariance is on its own or why you need both of them when one seems to already answer
+  • I've ended up with the correlation and the strength label instead of the covariance. What does that piece actually need to do, and what does it need from the other two before it can work at all?
+  • Before we write anything — if the tutor had ten thousand students instead of ten, roughly how many operations would this take, and would it be fast or would we have to worry about it?
+  • I'd rather do the r part than the covariance, the covariance one sounds like it's just the same loop again
+  • we haven't decided yet, can we work out what the thing is even measuring before we split it up
+  • I'll leave the zero thing until there's something to run it on, I can't picture it yet
+  • ok so speed isn't the thing to worry about, it's getting the maths right
+  • Ohhh, okay, I still need to learn the brush up my concepts
+  • I'll say five out of six, there's usually one
+  • Can you give me a hint?
+  • Hello guys

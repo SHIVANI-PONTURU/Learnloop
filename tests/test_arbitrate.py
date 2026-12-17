@@ -9,7 +9,6 @@ def _b(agent, **kw):
 
 
 def test_motivator_not_mute_when_sole_and_strong():
-    # The adversarial-found bug: risk='high' once made the Motivator mathematically mute.
     m = _b("motivator", salience=1.0, confidence=1.0, draft="Want to take a short break?", tags=("sustained_struggle",))
     assert arbitrate([m]).winner == "motivator"
 
@@ -33,8 +32,22 @@ def test_sole_hard_event_candidate_bypasses_the_floor():
     assert arbitrate([p]).winner == "planner"
 
 
+def test_all_floored_best_hard_candidate_speaks():
+    c = _b("critic", salience=0.1, confidence=0.1, draft="hmm", tags=("code_ok",))
+    p = _b("planner", salience=0.2, confidence=0.2, draft="Where shall we start?", tags=("turn0", "hard"))
+    dec = arbitrate([c, p])
+    assert dec.winner == "planner"
+
+
+def test_all_floored_with_no_hard_candidate_is_still_silence():
+    a = _b("critic", salience=0.1, confidence=0.1, draft="hmm", grounded_in=("e1",), tags=("code_ok",))
+    b = _b("planner", salience=0.1, confidence=0.1, draft="plan?", tags=("planning",))
+    dec = arbitrate([a, b])
+    assert dec.winner is None and dec.reason == "below_speak_floor"
+
+
 def test_ungrounded_content_agent_is_demoted():
-    ug = _b("debugger", salience=0.5, confidence=0.5, draft="x")  # no grounded_in
+    ug = _b("debugger", salience=0.5, confidence=0.5, draft="x")
     cand = next(c for c in arbitrate([ug]).candidates if c.agent == "debugger")
     assert cand.reason == "ungrounded_demoted"
 
@@ -54,7 +67,6 @@ def test_full_candidate_table_is_logged():
 
 
 def test_deterministic_tie_break_favours_priority():
-    # Equal everything -> higher-priority agent wins (debugger 90 > critic 60).
     a = _b("debugger", salience=0.5, confidence=0.5, draft="d?", grounded_in=("e1",))
     b = _b("critic", salience=0.5, confidence=0.5, draft="c?", grounded_in=("e1",))
     assert arbitrate([b, a]).winner == "debugger"

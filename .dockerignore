@@ -1,0 +1,39 @@
+# Keep the build context small: it is uploaded to the remote Docker daemon over
+# SSH on every deploy, so anything listed here is time saved on each redeploy.
+
+# Secrets. The server gets its own .env, written once out of band; baking this
+# one into an image layer would put credentials in the image history.
+.env
+*.local
+
+# Research artefacts and the local database. These live on the server's volume,
+# and shipping the laptop's copies would overwrite real session data.
+data/
+
+# Version control and Python build noise
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Docs are not needed at runtime (~250 KB of markdown, mostly test_questions.md)
+*.md
+!README.md
+*.docx
+
+# Editor / OS noise
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

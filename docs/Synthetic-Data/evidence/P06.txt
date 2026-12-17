@@ -1,0 +1,37 @@
+# Evidence file for P06
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P06 (group 3), took part in 1 session(s): G3-H4 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 22 (21 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 10
+  code runs triggered          : 10
+  hint requests                : 5
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 53%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H4: 4 of 4 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • When a branch succeeds, it returns True immediately so the solved digits remain on the board. When all 9 candidates fail, it reaches the end of the loop, resets the cell back to ".", and returns False to backtrack. Does this complete our sub-goal for S3?
+  • Manideep (P3): Okay, so if solve_sudoku(board) is True, we just return True. And if it's not, we put the dot back. I moved the dot reset line down after the for loop finishes trying all numbers. That way it erases it after trying everything
+  • Wait, I was reading online that Python lists are passed by reference, so modifying board directly in recursion is unsafe! I decided to fix our code by making a copy of board inside solve_sudoku so we don't mess up the original grid.
+  • I tried writing the solver function for S3 by combining everyone's code, but when I run it, Python just throws a massive error screen about maximum recursion depth. I don't get why it keeps calling itself forever.
+  • Wait! If solve_sudoku(board) returns True, it hits return True immediately inside the loop! So it stops execution right there and never reaches the board[row][col] = "." line at the bottom!
+  • No, because we pass the copy down! That way we don't even need the board[row][col] = "." reset line at all. It's way cleaner and doesn't destroy the original board! Look, I updated it.
+  • Wait, why did Board 2 return False? Did my recursive solver hit a bug again, or is there something wrong with how the board is structured?
+  • I don't know, this recursion stuff is giving me a headache. I just put it inside the if check like the solver said. Let's just run it.
+  • Oh! I erased it before even calling the function! Okay, so I moved the reset line inside the if block after calling solve_sudoku
+  • Oh! If the starting board itself breaks the rules, then is_valid will reject candidates right from the start!
+  • can you give me some links or documentation on how backtracking and recursive search work for grid problems?
+  • What dots? If a number is valid, I put it in the board and call solve_sudoku again. I am totally lost.
+  • I want to read up on how backtracking works before trying S3, otherwise I'm going to get stuck
+  • Yeah, isn't that what we want? Try all numbers first, then clean up. Let's just test it

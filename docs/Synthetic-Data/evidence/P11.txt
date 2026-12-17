@@ -1,0 +1,37 @@
+# Evidence file for P11
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P11 (group 4), took part in 1 session(s): G4-H5 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 24 (21 substantive, 1 bare acknowledgements, the rest ordinary)
+  code edits made              : 3
+  code runs triggered          : 3
+  hint requests                : 2
+  times they told the studio it was wrong : 2
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 31%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H5: 10 of 12 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • I do not think that explanation was right. You said the fallback only makes sense if there was a real star, but the crash we got first had nothing to do with falling back. It crashed because the variable was empty, and that would have happened whatever the branch did. Those feel 
+  • When the loop sees *, I think the first thing should be to move the pattern position forward, because we can try treating * as matching nothing first. Then we can remember where the * was in case we need to come back to it.
+  • Yeah, For *, I think we have two choices. We can move the pattern position forward and leave the string position where it is, or we can move the string position forward and keep the pattern position on *
+  • If * matches zero characters, I think we should move past the * in the pattern but not move in s. If it matches one character, we should move in s but maybe keep the * so it can match more characters.
+  • Six of our tests are right now but abc against a single star is still coming out False. We think the problem is in the star branch. Which part is deciding that answer? We do not want the fix yet.
+  • I think if we get a mismatch, we should go back to the * position and try again with the string position moved forward. I am not sure exactly how to write that yet.
+  • j becomes 1 after the star branch runs, and the pattern only has one character in it, so the while loop stops straight away. i is still 0 because nothing moved it.
+  • I think it should just return False there. If there was never a star then there is nothing to go back to, so the match has failed and we should stop.
+  • So if everything left is a star then it should still be a match. I think I understand the idea but I do not know how to write the checking part.
+  • I am not sure. Maybe we need to remember the * position, but I don't really know what else we need to save. I think I am guessing now
+  • It sounds like i is supposed to move in the star branch after all. I will try adding one to i there and see what happens.
+  • Maybe when we see *, we should not move both positions immediately. But I am not sure what code change to make
+  • Okay, I will stop there and let Soumya do the loop. I will keep working on the rules for empty strings.
+  • That sounds okay to me. Zero is a position in the pattern so the addition will work.

@@ -1,6 +1,4 @@
-"""Phase 4: end-to-end studio turn with a STUB LLM + STUB sandbox — no Bedrock,
-no Docker. Verifies the trace contract and the one-speaker invariant for a real turn.
-"""
+"""Phase 4: end-to-end studio turn with a STUB LLM + STUB sandbox, no Bedrock, no Docker."""
 from learnloop.config import Settings
 from learnloop.domain.tasks import FACTORIAL
 from learnloop.execution.runner import ExecutionResult
@@ -30,13 +28,13 @@ class StubLLM:
 class StubSandbox:
     name = "stub"
 
-    def run(self, code, *, timeout_s=None):
+    def run(self, code, *, timeout_s=None, language="python"):
         return ExecutionResult(stdout="", stderr="AssertionError: factorial(0) -> 0, expected 1",
                                returncode=1, timed_out=False, duration_s=0.01)
 
 
 def test_studio_turn_selects_one_speaker_and_logs_everything(tmp_path):
-    settings = Settings(traces_dir=tmp_path)  # engine defaults to "studio"
+    settings = Settings(traces_dir=tmp_path, costs_dir=tmp_path / "costs", models_dir=tmp_path / "models")
     store = JsonlTraceStore(tmp_path)
     tracer = Tracer("sessSmoke", store)
     stub = StubLLM(_STUB_BIDS)
@@ -44,39 +42,55 @@ def test_studio_turn_selects_one_speaker_and_logs_everything(tmp_path):
                         tracer=tracer, session_id="sessSmoke")
 
     orch.set_task(FACTORIAL)
-    orch.run_code()                       # failing -> Debugger eligible; turn 0 -> Planner eligible
+    orch.run_code()
     result = orch.step("I ran it; where should I look?")
 
     assert result.winner == "debugger"
     assert result.message
 
     events = store.load("sessSmoke")
-    assert sum(1 for e in events if e.type == et.BID) == 2                 # debugger + planner bid
+    assert sum(1 for e in events if e.type == et.BID) == 2
     assert sum(1 for e in events if e.type == et.ARBITRATION_DECISION) == 1
     assert sum(1 for e in events if e.type == et.TUTOR_MESSAGE) == 1
 
-    # the winning debugger bid was grounded by the framework (real tool_result id)
     dbg_bid = next(e for e in events if e.type == et.BID and e.payload["agent"] == "debugger")
-    assert dbg_bid.payload["grounded_in"]          # non-empty, stamped from the run
+    assert dbg_bid.payload["grounded_in"]
     assert dbg_bid.payload["risk"] == "low" and dbg_bid.payload["priority"] == 90
+
+    dec = next(e for e in events if e.type == et.ARBITRATION_DECISION)
+    lat = dec.payload.get("latency_ms")
+    assert lat is not None and {"total", "bid", "overhead"} <= set(lat)
+    assert lat["total"] >= lat["bid"] >= 0
 
     ok, problems = check_one_speaker(events)
     assert ok, problems
 
 
 def test_editing_code_without_rerun_clears_stale_grounding(tmp_path):
-    # Regression for the high-severity stale-evidence bug: after editing code but NOT
-    # re-running, the previous run's result/evidence must be dropped so no content
-    # agent is shown (or grounded in) output that doesn't match the shown code.
-    settings = Settings(traces_dir=tmp_path)
+    settings = Settings(traces_dir=tmp_path, costs_dir=tmp_path / "costs", models_dir=tmp_path / "models")
     tracer = Tracer("sessStale", JsonlTraceStore(tmp_path))
     stub = StubLLM(_STUB_BIDS)
     orch = Orchestrator(settings, llm=stub, bid_llm=stub, sandbox=StubSandbox(),
                         tracer=tracer, session_id="sessStale")
     orch.set_task(FACTORIAL)
-    orch.run_code()                       # produces a (failing) result + evidence
+    orch.run_code()
     assert orch.last_result is not None and orch._last_evidence
 
-    orch.set_code("def factorial(n):\n    return 1\n")   # edit, NO re-run
-    assert orch.last_result is None       # stale result dropped
-    assert orch._last_evidence == ()      # stale evidence dropped
+    orch.set_code("def factorial(n):\n    return 1\n")
+    assert orch.last_result is None
+    assert orch._last_evidence == ()
+
+
+def test_resending_identical_code_is_a_noop(tmp_path):
+    settings = Settings(traces_dir=tmp_path, costs_dir=tmp_path / "costs", models_dir=tmp_path / "models")
+    tracer = Tracer("sessSame", JsonlTraceStore(tmp_path))
+    stub = StubLLM(_STUB_BIDS)
+    orch = Orchestrator(settings, llm=stub, bid_llm=stub, sandbox=StubSandbox(),
+                        tracer=tracer, session_id="sessSame")
+    orch.set_task(FACTORIAL)
+    orch.run_code()
+    orch._code_changed = False
+    orch.set_code(FACTORIAL.starter_code)
+    assert orch._code_changed is False
+    assert orch.last_result is not None
+    assert orch._last_evidence

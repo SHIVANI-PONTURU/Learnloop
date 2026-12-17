@@ -16,6 +16,15 @@ env/
 .env
 *.local
 
+# Deployment secrets and generated state. The scripts, Dockerfiles, compose
+# files, Caddyfile and IAM policy ARE committed; the SSH private key, the
+# server's env file and the resource ids written by provision.sh are not.
+deploy/*.pem
+deploy/*.env
+
+# Data pulled back off the server by backup.sh (participant session data)
+backups/
+
 # Runtime artefacts (traces, datasets); keep the folder, ignore contents
 data/*
 !data/.gitkeep
@@ -28,3 +37,7 @@ data/*
 Thumbs.db
 .idea/
 .vscode/
+
+# Backups of env files (hold live secrets)
+deploy/*.env*
+*.env.bak

@@ -1,0 +1,37 @@
+# Evidence file for P18
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P18 (group 7), took part in 1 session(s): G7-E6 [easy]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 44 (42 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 13
+  code runs triggered          : 5
+  hint requests                : 2
+  times they told the studio it was wrong : 4
+  requests that the studio just solve it  : 1
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 2
+  share of the group's substance-weighted work: 53%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E6: 10 of 10 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • critic : Jyothi is asking the right question: which line is the count actually coming from? The run output shows `got 1`, then `got 2`, then `got 3`, and that number comes from `len(fleet[0].service_log)`. The fleet list is rebuilt fresh each case (that fix was correct), but the 
+  • I do not think that is right. You said the mutable default is not in the brief, but our brief says every vehicle in the fleet must be able to hold different values, and two vehicles sharing one features list is exactly that rule being broken. Also the critic said the solution is 
+  • I do not think that is right. Earlier you said the log lives inside each vehicle object. Our run output shows the count going 1 then 2 then 3 across three different fleets, and every vehicle in every case is newly made. If the log were inside each vehicle those numbers would all 
+  • I got that wrong, I thought it would print one both times. I think I know what happened though, I built the vehicles with that one line list comprehension so python probably reused the same object instead of making two. if I build them one at a time in a normal loop it should be 
+  • ok so it is not the comprehension. something is carrying over between the test cases. I think it is the fleet list, I am reusing the same fleet variable each time round the loop so the old vehicles must still be in it. I will clear it before I build.
+  • I have written functions and loops and I did some file reading. we did classes in one lecture but I have only really copied the example, I have not written one from scratch on my own.
+  • we have not written any code yet. which kind of input would break a fleet report of this shape, and which of the two vehicles in a two-vehicle fleet would show the wrong value first?
+  • ok I think I finally get it. the list is on the class not on the vehicle. before I change anything I want to see what the hint gives us, because we have been going round in circles.
+  • we added the empty fleet case and it crashes with IndexError on fleet[0], not the division we were told to expect. which line has to change to handle a fleet with nothing in it?
+  • we have been on this same error for three runs. every time I change that line it says the same thing back. I am tired and I do not feel like we are getting anywhere with this.
+  • hang on. earlier we were told the log lives inside each vehicle object. but the numbers on the screen go up every time we make new vehicles, so it cannot be inside them.
+  • before you do, I want to know what would actually break this. we have not written a line yet and I would rather know the traps first than find them at 3pm tomorrow.
+  • yes. which makes me wonder about max_speed actually. every bus in a fleet has the same top speed so I do not know if that one should be per vehicle or on the class.
+  • the traceback points at seats in the describe method and we have changed that line three times now with no difference. which part of the object is actually missing?

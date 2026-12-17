@@ -1,0 +1,26 @@
+# Evidence file for P17
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P17 (group 6), took part in 1 session(s): G6-H7 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 3 (1 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 0
+  code runs triggered          : 0
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 0
+  share of the group's substance-weighted work: 3%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H7: 6 of 7 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • Actually Anu, can you take my subgoal. I am not comfortable with it
+  • Yes go ahead
+  • same

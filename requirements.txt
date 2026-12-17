@@ -9,12 +9,20 @@ pydantic-settings>=2.1
 python-dotenv>=1.0
 pytest>=7.4
 
-# --- Web UI (optional; the studio front-end) ---
-#   pip install -e ".[web]"   ->  installs the two lines below
+# --- Web UI (optional; the studio front-end + auth/db/mail platform) ---
+#   pip install -e ".[web]"   ->  installs the lines below
 fastapi>=0.110
 uvicorn[standard]>=0.27
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+
+# --- Results pipeline (optional) ---
+#   pip install -e ".[analysis]"
+# Needed ONLY by scripts/make_result_figures.py. Every other analysis script is
+# dependency-free by design, so the numbers quoted in the write-up can be
+# recomputed without installing anything beyond the core.
+matplotlib>=3.8
 
 # --- Arriving in later phases (roadmap; install when reached) ---
 # Phase 1+ : langgraph, langchain-core, langchain-aws (Bedrock-backed)
 # Phase 3  : docker            (sandboxed code execution)
-# Phase 8  : pandas            (metric export / analysis pipeline)

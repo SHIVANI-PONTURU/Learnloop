@@ -1,17 +1,4 @@
-"""Rule-based arbitration: bids -> exactly one winner, or first-class silence.
-
-Deterministic, no LLM, and FULLY logged: every candidate's score breakdown and the
-reason it won/lost is recorded, so any speaker selection is reconstructable from the
-trace. (An LLM-arbitration variant can later swap in behind this same signature.)
-
-Design notes baked in from the adversarial review:
-- ``risk`` is NOT subtracted from the score (that made the Motivator mathematically
-  mute). Safety comes from (a) eligibility, (b) the hard 'content beats morale' drop,
-  (c) the cooldown. ``risk`` only breaks ties.
-- A single live candidate triggered by a HARD event (a real failing test, turn 0) is
-  never floored to silence — the learner always gets a response when one is owed.
-- Content agents with no grounding evidence are demoted (x0.5), not dropped.
-"""
+"""Rule-based arbitration: bids -> exactly one winner, or first-class silence."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -92,7 +79,6 @@ def arbitrate(
         elif not b.wants_to_speak:
             candidates.append(Candidate(b.agent, 0.0, "abstained", True, breakdown))
         elif b.agent == "motivator" and content_live:
-            # Hard safety guarantee: morale never outranks a live content agent.
             candidates.append(Candidate(b.agent, 0.0, "content_over_morale", True, breakdown))
         else:
             score = _base_score(b)
@@ -115,11 +101,10 @@ def arbitrate(
     best = max(live, key=sort_key)
 
     if best.score < speak_threshold:
-        # Exception: a single live candidate triggered by a hard event still speaks.
-        sole_hard = len(live) == 1 and "hard" in by_agent[live[0].agent].tags
-        if not sole_hard:
+        hard = [c for c in live if "hard" in by_agent[c.agent].tags]
+        if not hard:
             return _decision(turn, None, "below_speak_floor", candidates, speak_threshold, eligible, llm_calls_this_turn)
-        best = live[0]
+        best = max(hard, key=sort_key)
 
     return _decision(turn, best.agent, "selected", candidates, speak_threshold, eligible, llm_calls_this_turn)
 

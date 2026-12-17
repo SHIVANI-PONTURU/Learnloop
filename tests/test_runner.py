@@ -1,4 +1,4 @@
-"""Phase 1 tests for the code runner. Local subprocess only — no network."""
+"""Phase 1 tests for the code runner. Local subprocess only, no network."""
 from learnloop.execution.runner import run_python
 
 

@@ -1,0 +1,111 @@
+session_id,event_id,R1,R2,text
+grp_20260810_152035,evt_0009,P,P,Hi
+grp_20260810_152035,evt_0012,A,A,we have the brief. Where should we start?
+grp_20260810_152035,evt_0020,A,A,I have written some Python functions before and I have used dictionaries a little. I am okay with working on the conversion logic. I am less confident with building the CLI part.
+grp_20260810_152035,evt_0110,C,C,"I think using assertions would be a good idea because they will tell us immediately if a test case fails. I will start with the dictionary and the loop, and then we can run Hari's test cases against i"
+grp_20260810_152035,evt_0166,A,A,I have a first version working. Can you review the logic and tell us if there are any cases that might still break it?
+grp_20260810_152035,evt_0204,I,I,I would use input() to get the Roman numeral from the user. Then I would pass that string to roman_to_int() and print the result.
+grp_20260810_164121,evt_0016,A,A,I am happy to work on the keypad mapping and basic structure first. I am okay with loops and dictionaries. I would rather not take the recursive part initially.
+grp_20260810_164121,evt_0365,C,C,"I think ""234"" should start with combinations using a, b and c from the first digit, then each of those should combine with the letters from the next digits."
+grp_20260810_164121,evt_0409,I,I,I checked the output and it looks like every letter from 7 is combined with every letter from 9. So the total number of combinations matches what I expected.
+grp_20260811_091922,evt_0015,A,A,so where do we start with this?
+grp_20260811_091922,evt_0023,A,A,I have done basic linked list questions before. I am comfortable with loops and comparisons. I can take the merge logic part.
+grp_20260811_091922,evt_0059,A,A,what is the simplest way to think about merging two sorted linked lists?
+grp_20260811_091922,evt_0072,C,C,"I think the loop should continue while both lists still have nodes. Once one list becomes empty, we stop comparing and attach the remaining nodes from the other list."
+grp_20260811_091922,evt_0089,A,A,I have written down three tests from the brief already.
+grp_20260811_091922,evt_0128,C,A,I think this follows the logic we discussed. I am not completely sure about the pointer updates.
+grp_20260811_091922,evt_0134,I,I,"That might be a problem. If current never moves, we could keep overwriting the same next pointer."
+grp_20260811_091922,evt_0145,A,A,"We've gone quiet, any suggestions for our next step?"
+grp_20260811_091922,evt_0185,I,I,"So if mergeTwo works, we can keep reusing it. Merge the first two lists, then merge that result with the third list, and so on."
+grp_20260811_091922,evt_0223,I,I,Maybe we need a check at the start of mergeKLists that returns None or an empty result when lists is empty.
+grp_20260811_091922,evt_0224,A,A,"We've gone quiet, any suggestions for our next step?"
+grp_20260811_091922,evt_0253,A,A,I used the guard for the empty input and then repeatedly merged into a result variable.
+grp_20260811_091922,evt_0293,C,C,"I do not think these tests will run yet. The inputs are normal Python lists, but mergeKLists expects linked lists."
+grp_20260811_091922,evt_0403,I,I,That seems more balanced than repeatedly merging into one growing result list.
+grp_20260811_091922,evt_0416,C,C,"In the current approach, I think nodes from the first list get processed again every time we merge another list into the result. So if there are many lists, those early nodes could be touched quite a "
+grp_20260811_091922,evt_0534,P,P,"Yes, I think that closes most of my concerns."
+grp_20260811_102558,evt_0052,C,C,"Okay, I will try to write S1 first, but I am worried this backtracking thing will take forever to calculate"
+grp_20260811_102558,evt_0062,A,A,can you give me some links or documentation on how backtracking and recursive search work for grid problems?
+grp_20260811_102558,evt_0075,A,A,"I wrote the code for S1 to find the empty cell, but when I run it with the sample board, it throws an error. I thought it would just print"
+grp_20260811_102558,evt_0139,C,C,"I tried writing the solver function for S3 by combining everyone's code, but when I run it, Python just throws a massive error screen about maximum recursion depth. I don't get why it keeps calling it"
+grp_20260811_102558,evt_0141,I,I,Did you reset the dots back when a number doesn't work?
+grp_20260811_102558,evt_0325,C,C,"Oh, the Critic is right! Inside is_valid, we do str(num) in the row/col loop and again in the 3x3 box loop. We can just set num_str = str(num) at the very top of is_valid!"
+grp_20260811_102558,evt_0353,A,A,"We refactored is_valid to convert num to str once at the top. The code runs cleanly and outputs Solved: True. All three sub-goals (S1, S2, and S3) are complete and integrated!"
+grp_20260811_102558,evt_0360,A,A,"The Critic is right! Inside is_valid, we were converting str(num) repeatedly. I'm updating my S2 function to convert num to a string once at the top so it's cleaner."
+grp_20260811_102558,evt_0592,A,A,Can you give me a hint?
+grp_20260811_102558,evt_0608,A,A,Can you give me a hint?
+grp_20260811_134256,evt_0022,A,A,"I have done basic Python programs before, but I am not very comfortable with algorithms. I know loops and strings."
+grp_20260811_134256,evt_0024,A,A,I have done simple Python exercises. I am okay with strings
+grp_20260811_134256,evt_0068,P,P,"Okay, I will wait for the pattern rules before making the main matching logic."
+grp_20260811_134256,evt_0105,I,I,"It only checks whether the two strings are exactly equal. If they are different, it returns False. So it does not know that ? can represent a character yet."
+grp_20260811_134256,evt_0137,A,A,I have implemented the conde
+grp_20260811_134256,evt_0180,I,I,"Yeah, For *, I think we have two choices. We can move the pattern position forward and leave the string position where it is, or we can move the string position forward and keep the pattern position o"
+grp_20260811_134256,evt_0278,I,C,So I think the fix is easy. We just start star_j at 0 instead of None. Then the plus one still works and it will not crash
+grp_20260811_134256,evt_0282,I,I,I am not sure about that
+grp_20260811_134256,evt_0083,A,A,vLet us just try the check and see. If it is wrong we will find out quickly.
+grp_20260811_134256,evt_0126,A,A,Can you give me a hint?
+grp_20260811_134256,evt_0189,I,I,"do not think that answer was right. You walked through abc against a single star yourself and you got False at the end of your own working, and then you said it was still wrong, and then you gave it t"
+grp_20260811_134256,evt_0281,C,C,Six of our tests pass and one does not. Which other inputs do you think this version would still get wrong? We want to know what else is broken before we look at the branch again.
+grp_20260811_162124,evt_0022,C,C,"I have done loops and lists and a bit of classes, but recursion is the thing I always get lost in."
+grp_20260811_162124,evt_0024,I,I,"I am okay with if statements and comparing numbers, so the checking part sounds doable to me."
+grp_20260811_162124,evt_0065,C,C,"if the pruning is what saves us, then checking fewer squares each time should make it faster. the queens far above should not matter much anyway."
+grp_20260811_162124,evt_0129,I,I,"ok, no memory between calls, that is the bit I had wrong. every row above, every time. I will write it now."
+grp_20260811_162124,evt_0233,I,I,I don't think that's right. the append line is about what the boards look like. it cannot be the reason we got 7 instead of 2.
+grp_20260811_162124,evt_0308,A,A,now we get zero boards for n=4. what is the error telling us?
+grp_20260811_162124,evt_0385,A,A,Can you give me a hint?
+grp_20260811_162124,evt_0529,A,A,Can you give me a hint?
+grp_20260811_162124,evt_0559,A,A,all green
+grp_20260811_162124,evt_0629,P,A,that looks right now
+grp_20260811_162124,evt_0666,A,A,it just said we are done again.
+grp_20260811_162124,evt_0680,C,C,"now that we have working code, roughly how much work does it do on an 8 by 8 compared to a 4 by 4? is it much worse than double?"
+grp_20260811_162124,evt_0702,A,A,can you just give us the finished code so we can check ours against it?
+grp_20260811_162124,evt_0710,A,A,"and everything passes, so it is probably fine."
+grp_20260811_162124,evt_0714,A,A,Can you give me a hint?
+grp_20260811_162124,evt_0846,I,I,it says we fixed the thing we did not fix.
+grp_20260811_162124,evt_0856,A,A,"here is my is_safe, I have not changed it since I wrote it: def is_safe(board, row, col): if col in cols_used: return False for r in range(max(0, row - 2), row): if col - (row - r) >= 0 and board[r][c"
+grp_20260811_162124,evt_0986,A,A,n=0 gives an empty list and n=1 gives one board. both fine.
+grp_20260812_053959,evt_0012,A,A,can you explain as the project and what we have to do?
+grp_20260812_053959,evt_0020,A,A,I am fine with basic python only
+grp_20260812_053959,evt_0022,P,P,same
+grp_20260812_053959,evt_0024,P,P,me too
+grp_20260812_053959,evt_0154,P,A,Can you give me a hint?
+grp_20260812_053959,evt_0159,P,P,I am not sure
+grp_20260812_045401,evt_0010,P,P,hiii jyothi
+grp_20260812_045401,evt_0015,P,P,so shell we get started as our deadline is tomorrow
+grp_20260812_045401,evt_0016,P,P,"yes, sure i am aware of what happened in the class"
+grp_20260812_045401,evt_0047,P,P,"the split itself seems ok to me though. deadline is 4pm tomorrow so we have most of the day, not eight hours."
+grp_20260812_045401,evt_0068,C,C,"4pm is fine, we are not that rushed. before I start typing though I want to know if the fleet report is going to be slow, because Jyothi has to loop the whole list twice by the sound of it."
+grp_20260812_045401,evt_0160,I,I,"try it, that would explain the number going up."
+grp_20260812_045401,evt_0180,A,A,"we cleared the fleet list and the output did not change at all, still 1 then 2 then 3. which line is the number actually coming from?"
+grp_20260812_045401,evt_0451,I,I,the traceback points at seats in the describe method and we have changed that line three times now with no difference. which part of the object is actually missing?
+grp_20260812_045401,evt_0461,P,P,"honestly I give up, I am useless at this"
+grp_20260812_045401,evt_0482,A,A,"while you are in there, the empty fleet thing came up right at the start. we never handled it."
+grp_20260812_045401,evt_0513,A,A,Can you give me a hint?
+grp_20260812_045401,evt_0539,A,A,Can you give me a hint?
+grp_20260812_045401,evt_0594,I,I,and the brief does say every vehicle has to be able to hold different values. that is the first line of it.
+grp_20260812_045401,evt_0628,C,C,I think the fix is to put features=None in the arguments and then make the list inside init like we did with service_log.
+grp_20260812_045401,evt_0630,I,A,"same idea as before then. we are nearly out of time though so I am not touching the file again, I do not want to break something that passes."
+grp_20260811_175439,evt_0013,P,P,hiii
+grp_20260811_175439,evt_0015,A,A,We are doing Covariance Between Study Hours and Test Scores Pearson Correlation Coefficient that has been told to do in class
+grp_20260811_175439,evt_0017,P,P,mee too
+grp_20260811_175439,evt_0035,I,I,"Before we write anything, can you explain in plain terms what covariance and correlation are actually measuring? I sort of know correlation means two things go up together but I don't know what covari"
+grp_20260811_175439,evt_0044,C,C,"Before we write anything — if the tutor had ten thousand students instead of ten, roughly how many operations would this take, and would it be fast or would we have to worry about it?"
+grp_20260811_175439,evt_0051,I,I,"ok so speed isn't the thing to worry about, it's getting the maths right"
+grp_20260811_175439,evt_0053,A,A,"Can you point us to two things worth reading on covariance and correlation? Something with the actual formula written out, because none of us has done this by hand before and I want to see it properly"
+grp_20260811_175439,evt_0117,C,C,"I think all six will pass, it's just adding up a list and dividing"
+grp_20260805_185927,evt_0011,A,A,Okay. Upload the code
+grp_20260805_185927,evt_0126,A,A,all of our test cases pass now. are we done?
+grp_20260806_044215,evt_0010,P,P,Let's start the project
+grp_20260806_044215,evt_0013,P,P,Oh I see
+grp_20260806_044215,evt_0058,A,A,Can you give me a hint?
+grp_20260806_044215,evt_0094,P,A,are we done?
+grp_20260806_044215,evt_0208,A,A,Can you give me a hint?
+grp_20260806_050020,evt_0133,I,I,"that's wrong, I disagree with that, we would not ship it that way"
+grp_20260806_050020,evt_0161,P,P,I don't get it
+grp_20260806_050020,evt_0208,P,P,"honestly I give up, I'm useless at this"
+grp_20260806_051740,evt_0009,P,P,Hiii
+grp_20260806_052936,evt_0060,A,A,Can you give me a hint?
+grp_20260806_052936,evt_0105,C,C,"roughly how many operations does this do on 10,000 words of average length 8, and which part dominates?"
+grp_20260806_054331,evt_0012,A,A,can you assign the tasks based on the inforamation you have on us
+grp_20260806_054331,evt_0067,A,A,Can you give me a hint?
+grp_20260806_054331,evt_0103,A,A,all of our test cases pass now. are we done?

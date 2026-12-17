@@ -1,0 +1,67 @@
+# Server overlay: TLS in front, CloudWatch logs underneath.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Kept as an overlay rather than a second full file so the app service is
+# defined once. The base file stays runnable on a laptop, where neither the
+# awslogs driver (needs an instance role) nor Caddy (needs port 80 reachable
+# from the internet for the ACME challenge) can work.
+services:
+  app:
+    environment:
+      LEARNLOOP_DEPLOYMENT_ENV: "ec2"
+      LEARNLOOP_METRICS_ENABLED: "true"
+      LEARNLOOP_COOKIE_SECURE: "true"
+      # Verification and reset links are built from this, so it must be the
+      # public URL. Set LEARNLOOP_PUBLIC_HOST in the server's .env.
+      LEARNLOOP_APP_BASE_URL: "https://${LEARNLOOP_PUBLIC_HOST}"
+
+    # Ship stdout to CloudWatch Logs. This is also the metrics pipeline: the EMF
+    # records printed by monitoring.py are parsed out of these log events by
+    # CloudWatch, which is why no PutMetricData call is ever made.
+    # Credentials come from the instance role, so no keys appear here.
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: "${AWS_REGION:-us-east-1}"
+        awslogs-group: "/learnloop/app"
+        awslogs-create-group: "true"
+        # One stream per container start makes a crash-restart obvious in the
+        # console instead of blending into the previous run's output.
+        tag: "{{.Name}}-{{.ID}}"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+
+    # 80 must stay open even though the site is https-only: Let's Encrypt's
+    # HTTP-01 challenge is served on it, and Caddy also uses it to issue the
+    # permanent redirect to https.
+    ports:
+      - "80:80"
+      - "443:443"
+
+    environment:
+      LEARNLOOP_PUBLIC_HOST: "${LEARNLOOP_PUBLIC_HOST}"
+      LEARNLOOP_ACME_EMAIL: "${LEARNLOOP_ACME_EMAIL}"
+
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates and ACME account keys. Losing this volume means re-issuing
+      # on every redeploy, and Let's Encrypt rate-limits that to 5 duplicate
+      # certificates per week, which is easy to hit while iterating.
+      - caddy-data:/data
+      - caddy-config:/config
+
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: "${AWS_REGION:-us-east-1}"
+        awslogs-group: "/learnloop/caddy"
+        awslogs-create-group: "true"
+
+volumes:
+  caddy-data:
+  caddy-config:

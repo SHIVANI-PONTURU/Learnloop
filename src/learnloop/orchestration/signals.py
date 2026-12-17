@@ -1,9 +1,4 @@
-"""Behavioural signals derived PURELY from the trace — no NLP/sentiment.
-
-The Motivator (highest-risk agent) triggers on these and only these. Crucially it
-gates on the SAME-ERROR streak, not a bare failing-run count, so a learner doing
-fast red/green iteration (changing errors = progress) is not misread as distress.
-"""
+"""Behavioural signals derived PURELY from the trace, with no NLP or sentiment."""
 from __future__ import annotations
 
 import re
@@ -48,9 +43,16 @@ def _result_ok(payload: dict) -> bool:
     return payload.get("returncode") == 0 and not payload.get("timed_out")
 
 
+def recovered_from_failure(events) -> bool:
+    """Did the most recent run turn a red result green?"""
+    results = [e for e in events if e.type == "tool_result"]
+    if len(results) < 2:
+        return False
+    return _result_ok(results[-1].payload) and not _result_ok(results[-2].payload)
+
+
 def derive_signals(events) -> BehaviouralSignals:
-    """Compute signals from a chronological list of trace events (duck-typed:
-    each has ``.type`` and ``.payload``)."""
+    """Compute signals from a chronological list of duck-typed trace events."""
     sig = BehaviouralSignals()
     results = [e for e in events if e.type == "tool_result"]
     sig.runs_this_session = len(results)
@@ -69,7 +71,7 @@ def derive_signals(events) -> BehaviouralSignals:
         elif es == last_sig:
             same += 1
         else:
-            break  # error changed -> the "stuck" streak ends
+            break
     sig.consecutive_failing_runs = streak
     sig.same_error_signature_streak = same
     sig.turns_since_progress = streak

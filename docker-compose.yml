@@ -1,0 +1,45 @@
+# Base stack: the app alone, reachable on http://127.0.0.1:8000.
+#
+# This file is what you run locally to check the image before shipping it. The
+# server adds TLS and CloudWatch logging on top via docker-compose.prod.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  app:
+    build: .
+    image: learnloop-app:latest
+    restart: unless-stopped
+
+    # Loopback only. On the server nothing but Caddy should reach the app, and
+    # binding 0.0.0.0 here would publish port 8000 straight past the security
+    # group's 80/443 rules, because Docker writes its own iptables rules.
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      # Compose defaults, overridable per environment from .env.
+      LEARNLOOP_SANDBOX: "docker"
+      LEARNLOOP_DEPLOYMENT_ENV: "${LEARNLOOP_DEPLOYMENT_ENV:-local-container}"
+
+    volumes:
+      # THE LOAD-BEARING MOUNT. The app shells out to `docker run` to execute
+      # learner code, so it needs to reach a daemon. It uses the host's, which
+      # makes each sandbox a SIBLING container, not a child: no Docker-in-Docker,
+      # no nested storage driver, and the same hardening flags apply as on a
+      # laptop. The security consequence is documented in deployment.md: socket
+      # access is root-equivalent on the host, which is why nothing derived from
+      # learner input is ever interpolated into a docker argv (the program
+      # travels on stdin, or base64-encoded, never as a shell word).
+      - /var/run/docker.sock:/var/run/docker.sock
+
+      # Traces, cost ledgers, mutual models, memory, prefs and the SQLite
+      # database. Everything the study needs to survive a redeploy lives here,
+      # so this is the one directory to back up.
+      - ./data:/app/data
+
+  # The sandbox images are NOT services. They are started per code-run by the
+  # app on the host daemon and removed immediately (`docker run --rm`), so they
+  # have no lifecycle compose can manage. They do need to be present on the host
+  # before first use: see deploy/user-data.sh, which pre-pulls all four.

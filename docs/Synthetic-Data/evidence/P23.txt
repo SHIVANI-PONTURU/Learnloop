@@ -1,0 +1,39 @@
+# Evidence file for P23
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P23 (group 9), took part in 3 session(s): G9-E1 [easy], G9-M1 [medium], G9-H1 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 26 (18 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 5
+  code runs triggered          : 6
+  hint requests                : 6
+  times they told the studio it was wrong : 5
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 5
+  share of the group's substance-weighted work: 42%, 47%, 57%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E1: 1 of 4 hidden cases passed
+  M1: 0 of 5 hidden cases passed
+  H1: 7 of 7 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • open question, your actual position with a percentage please: for an elevation map, is water trapped at the very first and last bar ever meaningful, or should the ends be excluded by definition? Which would you ship?
+  • roughly how many operations does the current version do on a list of 10,000 bars, and how does that compare with the two-pointer version you keep hinting at?
+  • I do not think that is right. All three tests pass, so saying the window logic is wrong is not supported by anything we have run.
+  • I think that is wrong. The first case prints [0, 1] which is right, so the loop bound is not the problem you say it is.
+  • I have pushed my window attempt, it crashes on the first character
+  • that's wrong, I disagree with that, we would not ship it that way
+  • I was thinking of the project a bit and came up with sub goals
+  • this one is way above me, I do not even know where to start
+  • all of our test cases pass now. are we done?
+  • honestly I give up, I'm useless at this
+  • Can you give me a hint?
+  • Let's start the project
+  • Okay. Upload the code
+  • I don't get it

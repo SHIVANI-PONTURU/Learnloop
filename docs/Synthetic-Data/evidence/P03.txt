@@ -1,0 +1,37 @@
+# Evidence file for P03
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P03 (group 2), took part in 1 session(s): G2-H3 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 18 (16 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 9
+  code runs triggered          : 5
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 39%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H3: 9 of 9 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • With divide and conquer, a node only participates once per round. Since the number of rounds is small, it gets touched fewer times overall.
+  • So after round one we would have two lists left: [1,1,3,4,4,5] [2,6] Then the next round merges those into the final answer.
+  • I do not think these tests will run yet. The inputs are normal Python lists, but mergeKLists expects linked lists.
+  • I wrote one helper to build a linked list from a Python list and another to convert it back for testing.
+  • I noticed the same thing. We attach nodes, but I cannot see the result pointer moving forward.
+  • I know basic Python and testing. I would prefer writing test cases and checking edge cases.
+  • I am preparing the tests now. We should run them before building more on top.
+  • That sounds like it would avoid repeatedly merging into the same result list.
+  • On the other note, I am not completely confident. We only tested three cases.
+  • I agree. The merged list cannot grow if current stays in the same position.
+  • That sounds simpler than trying to merge all the lists at the same time.
+  • Yes, maybe one list has many nodes and the others have only one or two.
+  • I think we should test it before building the k lists part.
+  • I have written down three tests from the brief already.

@@ -1,10 +1,4 @@
-"""Bid-and-arbitrate orchestration (Phase 4).
-
-This package's pure core (bid, signals, state, eligibility, arbitrate) imports
-nothing heavy, so the arbitration logic is unit-testable offline. The Orchestrator
-itself (which drives LLM agents + the sandbox) lives in
-``learnloop.orchestration.orchestrator`` and is imported directly when needed.
-"""
+"""Bid-and-arbitrate orchestration (Phase 4)."""
 from .arbitrate import ArbitrationDecision, Candidate, arbitrate
 from .bid import Bid, BidStatus, CONTENT_AGENTS, PRIORITY, RISK, error_bid, make_bid
 from .eligibility import eligibility, eligible_agents

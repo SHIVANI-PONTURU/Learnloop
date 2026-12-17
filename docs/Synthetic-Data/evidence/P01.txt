@@ -1,0 +1,38 @@
+# Evidence file for P01
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P01 (group 1), took part in 2 session(s): G1-E3 [easy], G1-M4 [medium]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 25 (22 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 12
+  code runs triggered          : 8
+  hint requests                : 1
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 3
+  share of the group's substance-weighted work: 63%, 32%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E3: 7 of 7 hidden cases passed
+  M4: 6 of 6 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • I think digit 7 gives 4 letters and digit 9 gives 4 letters, so I would expect 16 combinations in total. If the output has 16 items, then the logic is working for digits with four letters too.
+  • After digit "2", I think result would contain ["a", "b", "c"]. After digit "3", each of those should combine with d, e and f, so we would get things like ad, ae, af, bd, be and so on.
+  • I have done some basic Python and string processing. I would prefer to work on the test cases and checking different Roman numeral examples. I have not done much CLI work before.
+  • I think pressing Enter without typing anything could stop the program. But before we add that, is there any Roman numeral input that could still break our current solution?
+  • I have done some Python before. I am comfortable trying the combination generation part. I can also help with testing after we have a first version.
+  • That makes sense. I think we understand the limits of the current solution. Can you give us a short summary of how our final solution works?
+  • I will start with a simple version. Can you show us the basic structure of a CLI loop that asks for a Roman numeral and prints the result?
+  • That works for me as well. I will take S2 and focus on the test cases. We can decide about the CLI later once the main parts are working.
+  • I think the loop should go through each letter for the current digit. Then we need to do something with that letter inside the loop.
+  • I would use input() to get the Roman numeral from the user. Then I would pass that string to roman_to_int() and print the result.
+  • I can think of IV, IX and XL because they use subtraction. Are there any other important test cases we should include?
+  • I can take the CLI part. I think a simple input loop should be manageable, and Oishee can help me if I get stuck.
+  • I expect 27 outputs because 2 has 3 letters, 3 has 3 letters and 4 has 3 letters. So 3 × 3 × 3 = 27 combinations.
+  • That makes sense. I can start writing test cases. What Roman numerals should we definitely test besides MCMXCIV?

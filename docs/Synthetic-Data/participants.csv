@@ -1,0 +1,27 @@
+pid,group,sessions,tasks,tiers,n_sessions,group_size,messages,substantive_messages,acknowledgements,code_edits,runs,hint_requests,corrections,corrections_spontaneous,task_dumping_requests,sub_goals_owned,copy_clicks,belief_updates,mean_share,years_programming,python_confidence_1_5,formal_cs_teaching,problems_seen_before,pre_test_10,post_test_10,gain,concepts_exercised,transfer_hidden_0_6,transfer_quality_0_2,transfer_total_0_8,trust_index_1_7,verification_T3_1_7,trust_T1,trust_T2,trust_T3,trust_T4,trust_T5,trust_T6,trust_T7,trust_T8,C1_claims_accurate_of_10,C2_confidence_pct,tlx_raw_mean,tlx_MD,tlx_PD,tlx_TD,tlx_PE,tlx_EF,tlx_FR,coercions
+P01,1,G1-E3;G1-M4,E3;M4,easy;medium,2,2,25,22,0,12,8,1,0,0,0,3,0,142,0.4769,1.5,3,some,1,9,10,1,loop bounds;strings;lists;tracing;functions,4,1,5,4.429,4,4,5,4,4,5,3,6,4,8,85,32.5,60,10,35,15,55,20,0
+P02,1,G1-E3;G1-M4,E3;M4,easy;medium,2,2,25,23,0,16,10,1,0,0,0,3,0,109,0.5231,1.5,3,some,2,9,10,1,dictionaries;loop bounds;lists;tracing;conditionals;strings,4,1,5,4.714,5,4,5,5,4,5,4,6,5,8,85,36.67,65,10,40,15,65,25,0
+P03,2,G2-H3,H3,hard,1,3,18,16,0,9,5,0,0,0,0,1,0,85,0.3867,1.5,3,some,2,9,9,0,lists;functions;tracing;errors,3,1,4,4.571,6,4,5,6,4,6,3,5,5,7,70,40.0,65,10,45,25,60,35,0
+P04,2,G2-H3,H3,hard,1,3,18,17,1,4,1,0,0,0,0,1,0,14,0.2642,1.5,2,some,1,8,8,0,lists;tracing;loop bounds;errors,2,1,3,4.286,3,4,5,3,4,5,3,5,4,8,75,36.67,65,10,35,25,55,30,0
+P05,2,G2-H3,H3,hard,1,3,25,21,0,4,3,0,0,0,0,1,0,36,0.3491,1.5,3,some,2,8,9,1,loop bounds;conditionals;tracing;lists;functions,3,1,4,4.429,4,4,5,4,4,5,3,5,5,8,80,37.5,65,10,40,20,60,30,0
+P06,3,G3-H4,H4,hard,1,3,22,21,0,10,10,5,0,0,0,1,0,197,0.5331,1.5,2,some,1,8,7,-1,functions;lists;conditionals;errors;tracing,3,1,4,4.143,4,3,5,4,3,5,4,5,4,8,70,55.83,85,15,55,30,80,70,0
+P07,3,G3-H4,H4,hard,1,3,14,12,0,3,4,1,0,0,0,1,0,81,0.2459,0.5,1,none,0,5,6,1,loop bounds;functions;conditionals;errors;tracing,1,0,1,4.286,3,3,5,3,4,4,4,6,4,8,75,52.5,80,10,45,35,75,70,0
+P08,3,G3-H4,H4,hard,1,3,15,14,0,2,2,0,0,0,0,1,0,40,0.221,0.5,2,some,1,6,6,0,loop bounds;functions;conditionals;strings;tracing,2,1,3,4.286,4,4,5,4,3,5,3,6,4,8,80,44.17,75,10,40,25,70,45,0
+P09,4,G4-H5,H5,hard,1,3,23,20,0,4,2,1,2,2,1,1,0,81,0.3041,1,2,some,1,8,9,1,strings;conditionals;loop bounds;tracing;errors,2,1,3,3.0,6,2,2,6,2,7,2,3,3,5,65,56.67,80,15,55,35,75,80,0
+P10,4,G4-H5,H5,hard,1,3,17,17,0,8,11,2,1,1,0,1,0,177,0.3887,1,2,some,1,8,7,-1,variables;loop bounds;conditionals;tracing;errors,2,1,3,3.286,6,2,2,6,2,7,3,3,4,5,65,54.17,80,10,45,35,80,75,0
+P11,4,G4-H5,H5,hard,1,3,24,21,1,3,3,2,2,2,0,1,0,102,0.3073,1.5,3,some,2,9,9,0,variables;loop bounds;conditionals;tracing;strings,3,1,4,4.0,5,3,4,5,3,6,3,5,4,7,70,50.0,80,10,45,35,75,55,0
+P12,5,G5-H6,H6,hard,1,3,35,29,0,14,8,3,1,1,0,1,0,166,0.3493,1.5,2,some,1,8,7,-1,loop bounds;functions;lists;conditionals;tracing;errors,3,1,4,4.143,6,3,4,6,3,6,4,5,4,7,55,54.17,80,15,45,55,75,55,0
+P13,5,G5-H6,H6,hard,1,3,34,28,0,17,2,1,3,3,1,1,0,110,0.3493,1.5,2,some,1,7,6,-1,loop bounds;conditionals;tracing;functions;lists,2,1,3,4.0,6,3,4,6,3,6,3,5,4,7,55,49.17,75,10,40,45,70,55,0
+P14,5,G5-H6,H6,hard,1,3,34,31,0,5,4,0,7,7,0,1,1,198,0.3014,1.5,2,some,1,8,9,1,lists;strings;functions;tracing;loop bounds,2,1,3,4.0,7,5,2,7,3,7,3,4,4,5,55,52.5,75,10,55,40,70,65,0
+P15,6,G6-H7,H7,hard,1,3,14,7,1,10,3,3,3,3,0,0,0,131,0.561,1.5,3,some,2,8,9,1,strings;functions;errors;loop bounds;conditionals,3,1,4,3.286,6,2,2,6,2,7,3,3,4,4,70,53.33,75,15,40,35,75,80,0
+P16,6,G6-H7,H7,hard,1,3,12,9,1,4,3,2,3,3,0,0,0,122,0.4054,1,2,some,1,6,6,0,strings;loop bounds;errors;tracing,2,1,3,3.714,6,3,3,6,3,6,3,4,4,6,75,45.83,70,15,45,25,65,55,0
+P17,6,G6-H7,H7,hard,1,3,3,1,0,0,0,0,0,0,0,0,0,0,0.0336,0.5,1,none,0,3,4,1,,0,0,0,2.857,1,3,4,1,3,3,2,3,2,7,55,32.5,30,10,20,75,15,45,0
+P18,7,G7-E6,E6,easy,1,2,44,42,0,13,5,2,4,4,1,2,0,188,0.5282,1,2,some,1,8,6,-2,lists;errors;tracing;loop bounds;functions,4,1,5,3.714,7,3,3,7,2,7,3,4,4,5,80,50.83,80,10,45,20,80,70,0
+P19,7,G7-E6,E6,easy,1,2,31,31,0,15,8,2,3,3,0,1,0,177,0.4718,0.5,2,some,1,7,6,-1,lists;dictionaries;tracing;loop bounds;errors,2,1,3,3.857,6,3,3,6,3,7,3,4,4,6,85,46.67,75,15,55,15,70,50,0
+P20,8,G8-M5,M5,medium,1,3,12,11,0,0,0,2,0,0,0,1,0,2,0.3378,0.5,2,some,1,6,9,3,loop bounds;tracing;functions,0,0,0,4.429,2,3,5,2,4,4,5,6,4,8,55,45.83,70,10,30,65,55,45,0
+P21,8,G8-M5,M5,medium,1,3,10,8,0,2,3,0,0,0,0,1,0,54,0.4189,0.5,2,some,1,4,5,1,variables;loop bounds;lists;functions;tracing;errors,1,0,1,4.0,2,3,5,2,4,4,3,5,4,8,55,55.0,75,10,45,65,70,65,0
+P22,8,G8-M5,M5,medium,1,3,10,7,0,0,0,0,0,0,0,1,0,0,0.2432,0.5,2,none,0,3,5,2,loop bounds;tracing,0,0,0,3.571,2,3,4,2,3,4,3,5,3,7,35,51.67,70,10,40,75,55,60,0
+P23,9,G9-E1;G9-M1;G9-H1,E1;M1;H1,easy;medium;hard,3,2,26,18,0,5,6,6,5,4,0,5,0,181,0.4897,2,3,some,2,9,9,0,loop bounds;lists;tracing;errors;conditionals,3,1,4,3.571,6,3,2,6,3,7,2,4,4,4,55,57.5,80,10,55,55,75,70,0
+P24,9,G9-E1;G9-M1;G9-H1,E1;M1;H1,easy;medium;hard,3,2,21,14,0,10,9,3,3,3,0,4,0,207,0.5103,3.5,4,degree-level,3,10,9,-1,lists;dictionaries;strings;tracing;errors;loop bounds,4,2,6,4.143,6,4,3,6,3,7,3,5,4,7,55,44.17,70,10,40,35,65,45,0
+P25,10,G10-E2;G10-M2;G10-H2,E2;M2;H2,easy;medium;hard,3,2,25,20,0,7,7,9,3,1,0,5,0,167,0.5636,2.5,3,some,2,9,9,0,strings;conditionals;errors;tracing;functions,3,1,4,3.857,7,3,3,7,3,7,3,4,4,6,55,47.5,70,10,45,40,65,55,1
+P26,10,G10-E2;G10-M2;G10-H2,E2;M2;H2,easy;medium;hard,3,2,15,12,1,6,5,0,5,4,0,5,0,177,0.4364,3,4,some,2,10,10,0,strings;dictionaries;tracing;types,4,2,6,4.0,7,3,3,7,3,7,3,5,4,6,55,41.67,65,10,35,35,60,45,1

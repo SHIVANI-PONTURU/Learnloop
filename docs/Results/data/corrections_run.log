@@ -1,0 +1,58 @@
+==============================================================================
+45 correction episodes across 15 sessions
+==============================================================================
+  G5-H6      11
+  G7-E6       7
+  G6-H7       6
+  G4-H5       5
+  G10-E2      4
+  G9-E1       3
+  G9-M1       3
+  G9-H1       2
+  G10-M2      2
+  G10-H2      2
+  route: {'keyword': 27, 'button': 18}
+  agent challenged: {'debugger': 6, 'solver': 10, 'planner': 25, 'critic': 4}
+  prompted by a nudge: 4
+  episodes whose correction caused a logged belief update: 45
+  episodes where the studio said nothing back: 7
+
+wrote docs\Results\Test Results\data\correction_episodes.md
+
+coder A: 10/45 20/45 30/45 40/45 45/45 
+coder B: 10/45 20/45 30/45 40/45 45/45 
+
+==============================================================================
+AGREEMENT, PER DIMENSION
+==============================================================================
+  what_was_disputed              kappa None   agreement None
+  learner_stance                 kappa None   agreement None
+  evidence_the_learner_cited     kappa None   agreement None
+  how_the_agent_responded        kappa None   agreement None
+
+==============================================================================
+RESOLVED DISTRIBUTION (agreed codes only)
+==============================================================================
+  what_was_disputed
+      factual                   28     68%
+      policy                    11     27%
+      scope                      2      5%
+      (unresolved)               4
+  learner_stance
+      assertive                 23     55%
+      flat                      19     45%
+      (unresolved)               3
+  evidence_the_learner_cited
+      execution                 21     48%
+      spec                       3      7%
+      reasoning                 10     23%
+      none                      10     23%
+      (unresolved)               1
+  how_the_agent_responded
+      concedes                  22     50%
+      defends_bare               4      9%
+      partial                   11     25%
+      no_response                7     16%
+      (unresolved)               1
+
+wrote docs\Results\Test Results\data\corrections.csv  (45 episodes)

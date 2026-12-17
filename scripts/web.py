@@ -1,19 +1,4 @@
-"""Launch the LearnLoop studio web UI.
-
-    conda activate learnloop
-    pip install -e ".[web]"          # one-time: FastAPI + uvicorn
-    python scripts/web.py            # then open http://127.0.0.1:8000
-
-Flags:
-    --host 0.0.0.0   bind address (default 127.0.0.1, local only)
-    --port 8000      port
-    --reload         auto-reload on code change (dev)
-
-The studio runs **live** and **free-form**: write your own Python in the Code & Run
-panel or just ask a question. Turns use the real Bedrock provider (AWS creds resolved
-from your .env / the AWS chain); running code needs the Docker sandbox (Docker Desktop
-running), or set LEARNLOOP_SANDBOX=subprocess for the unsafe local runner.
-"""
+"""Launch the LearnLoop studio web UI."""
 from __future__ import annotations
 
 import argparse

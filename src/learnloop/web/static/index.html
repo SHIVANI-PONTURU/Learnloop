@@ -1,50 +1,371 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LearnLoop — Socratic Coding Studio</title>
-  <link rel="stylesheet" href="/static/app.css?v=3" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='none' stroke='%236d5cf5' stroke-width='8'/><path d='M30 62 Q50 30 70 62' fill='none' stroke='%236d5cf5' stroke-width='8' stroke-linecap='round'/></svg>" />
+  <title>LearnLoop: Socratic Coding Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css?v=28" />
+  <link rel="stylesheet" href="/static/redesign.css?v=28" />
+  <link rel="icon" type="image/png" href="/static/logo.png?v=28" />
+
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("ll_theme"); } catch (e) {  }
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
-<div class="app">
-  <!-- ===================== Sidebar ===================== -->
-  <aside class="sidebar">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+
+    <symbol id="loopy" viewBox="0 0 200 210">
+      <ellipse cx="100" cy="196" rx="52" ry="9" fill="#14213D" opacity=".08"/>
+      <line x1="100" y1="26" x2="100" y2="44" stroke="#B7C7E4" stroke-width="6" stroke-linecap="round"/>
+      <circle class="beacon" cx="100" cy="20" r="9" fill="#E8A32D"/>
+      <rect x="46" y="42" width="108" height="88" rx="30" fill="#FFFFFF" stroke="#C6D5EC" stroke-width="2.5"/>
+      <rect x="60" y="58" width="80" height="56" rx="22" fill="#1E2C4A"/>
+      <g class="blink">
+        <circle cx="84" cy="86" r="8.5" fill="#7FD1F5"/><circle cx="116" cy="86" r="8.5" fill="#7FD1F5"/>
+        <circle cx="86.5" cy="83" r="3" fill="#fff" opacity=".95"/><circle cx="118.5" cy="83" r="3" fill="#fff" opacity=".95"/>
+      </g>
+      <ellipse cx="66" cy="104" rx="7" ry="4.5" fill="#F0A0B4" opacity=".5"/>
+      <ellipse cx="134" cy="104" rx="7" ry="4.5" fill="#F0A0B4" opacity=".5"/>
+      <path d="M91 100 Q100 107 109 100" stroke="#7FD1F5" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <rect x="36" y="72" width="12" height="26" rx="6" fill="#B7C7E4"/>
+      <rect x="152" y="72" width="12" height="26" rx="6" fill="#B7C7E4"/>
+      <rect x="58" y="132" width="84" height="56" rx="24" fill="#FFFFFF" stroke="#C6D5EC" stroke-width="2.5"/>
+      <rect x="82" y="146" width="36" height="20" rx="10" fill="#1B6FD4" opacity=".16"/>
+      <circle cx="100" cy="156" r="5" fill="#1B6FD4"/>
+    </symbol>
+
+    <symbol id="loopy-laptop" viewBox="0 0 200 210">
+      <use href="#loopy"/>
+      <rect x="34" y="140" width="26" height="12" rx="6" fill="#B7C7E4" transform="rotate(-18 47 146)"/>
+      <rect x="140" y="140" width="26" height="12" rx="6" fill="#B7C7E4" transform="rotate(18 153 146)"/>
+      <g transform="translate(38,116)">
+        <rect x="0" y="0" width="124" height="80" rx="9" fill="#1E2C4A"/>
+        <rect x="6" y="6" width="112" height="62" rx="5" fill="#1B6FD4"/>
+        <text x="62" y="33" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" fill="#fff" font-weight="600">Time to</text>
+        <text x="62" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" fill="#fff" font-weight="600">learn</text>
+        <rect x="-8" y="79" width="140" height="9" rx="4.5" fill="#14213D"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.2 10.6 12 3.8l8.8 6.8"/><path d="M5.4 9.4V19a1 1 0 0 0 1 1h11.2a1 1 0 0 0 1-1V9.4"/>
+      <path d="M9.6 20v-5.4h4.8V20"/>
+    </symbol>
+    <symbol id="i-group" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8.4" r="3.1"/><path d="M3.4 19.4a5.6 5.6 0 0 1 11.2 0"/>
+      <path d="M16.2 6.1a3 3 0 0 1 0 5.8"/><path d="M17.4 14.6a5.6 5.6 0 0 1 3.2 4.8"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.2 12.4c0 3.9-3.7 7-8.2 7a9.3 9.3 0 0 1-2.6-.36L4.6 20.4l1.2-3.5a6.6 6.6 0 0 1-2-4.5c0-3.9 3.7-7 8.2-7s8.2 3.1 8.2 7Z"/>
+      <path d="M9 11.6h6"/><path d="M9 14.6h3.6"/>
+    </symbol>
+    <symbol id="i-career" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.1"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.9 12a8.1 8.1 0 1 0 2.4-5.7"/><path d="M3.6 4.6v3.9h3.9"/><path d="M12 7.9V12l2.9 1.7"/>
+    </symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.6"/><path d="M9.6 4.4v15.2"/>
+    </symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 19.6a6.8 6.8 0 0 1 13.6 0"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2.9"/>
+      <path d="M19 12a7 7 0 0 0-.1-1.1l1.7-1.3-1.7-3-2 .8a7 7 0 0 0-1.9-1.1L14.7 4h-3.4l-.3 2.3a7 7 0 0 0-1.9 1.1l-2-.8-1.7 3 1.7 1.3a7 7 0 0 0 0 2.2l-1.7 1.3 1.7 3 2-.8a7 7 0 0 0 1.9 1.1l.3 2.3h3.4l.3-2.3a7 7 0 0 0 1.9-1.1l2 .8 1.7-3-1.7-1.3c.06-.36.1-.73.1-1.1Z"/>
+    </symbol>
+
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.6 8.4 4.8 12l3.8 3.6"/><path d="M15.4 8.4 19.2 12l-3.8 3.6"/>
+      <path d="M13.4 5.6l-2.8 12.8"/>
+    </symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4.6" y="4.2" width="14.8" height="15.6" rx="2.6"/>
+      <path d="M7.8 9.2l1.5 1.5 2.4-2.6"/><path d="M14.2 9.4h3"/>
+      <path d="M7.8 15.2l1.5 1.5 2.4-2.6"/><path d="M14.2 15.4h3"/>
+    </symbol>
+    <symbol id="i-orch" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.4 19.4V4.8"/><path d="M4.4 19.4h15.2"/>
+      <path d="M8.4 19.4v-4.6"/><path d="M12.4 19.4V8.6"/><path d="M16.4 19.4v-7.4"/>
+    </symbol>
+    <symbol id="i-beliefs" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.4 17.2a5.8 5.8 0 1 1 5.2 0"/><path d="M9.6 19.6h4.8"/>
+      <path d="M10.4 17.2v2.4"/><path d="M13.6 17.2v2.4"/>
+    </symbol>
+    <symbol id="i-signout" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.4 7.6V5.4a1.4 1.4 0 0 0-1.4-1.4H5.8a1.4 1.4 0 0 0-1.4 1.4v13.2a1.4 1.4 0 0 0 1.4 1.4H13a1.4 1.4 0 0 0 1.4-1.4v-2.2"/>
+      <path d="M9.8 12h10"/><path d="M16.9 9 19.8 12l-2.9 3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="auth-screen auth-split" id="auth-screen" hidden>
+
+  <div class="auth-art" aria-hidden="true">
+    <div class="auth-orb o1"></div><div class="auth-orb o2"></div><div class="auth-orb o3"></div>
+    <div class="auth-art-inner">
+      <svg class="loopy loopy-float" viewBox="0 0 200 210"
+           role="img" aria-label="Loopy holding a laptop that reads: Time to learn">
+        <use href="#loopy-laptop"/>
+      </svg>
+      <div class="art-copy">
+        <h2 style="margin-bottom:.2em">Meet Loopy</h2>
+        <p class="muted">Six tutors on standby. They ask before they speak,
+          and they never hand you the answer.</p>
+      </div>
+    </div>
+  </div>
+  <div class="auth-form-col">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img class="brand-mark big" src="/static/logo.png?v=28" alt="" aria-hidden="true" />
+      <div>
+        <div class="brand-name">Learn<b>Loop</b></div>
+      </div>
+    </div>
+    <h2 class="auth-heading">Welcome back</h2>
+    <p class="muted auth-sub">Sign in to pick up where your crew left off.</p>
+
+    <div class="auth-tabs">
+      <button class="tab active" data-auth-tab="login">Sign in</button>
+      <button class="tab" data-auth-tab="register">Create account</button>
+    </div>
+
+    <form id="auth-form" autocomplete="on">
+      <div class="field" id="field-name" hidden>
+        <label for="auth-name">Name</label>
+        <input id="auth-name" type="text" placeholder="What should the crew call you?" />
+      </div>
+      <div class="field">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" required placeholder="you@gmail.com" />
+      </div>
+      <div class="field">
+        <label for="auth-password">Password</label>
+        <div class="pw-wrap">
+          <input id="auth-password" type="password" required minlength="8" placeholder="8+ characters" />
+          <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" title="Show password">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <line class="pw-slash" x1="4" y1="20" x2="20" y2="4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="auth-error" id="auth-error" hidden></div>
+      <button class="primary-btn wide" id="auth-submit" type="submit">Sign in</button>
+      <p class="auth-note"><button type="button" class="linkish" id="btn-forgot">Forgot password?</button></p>
+    </form>
+
+    <form id="forgot-form" autocomplete="on" hidden>
+      <div class="field">
+        <label for="forgot-email">Email</label>
+        <input id="forgot-email" type="email" required placeholder="you@gmail.com" />
+      </div>
+      <div class="auth-error" id="forgot-error" hidden></div>
+      <div class="auth-ok" id="forgot-ok" hidden></div>
+      <button class="primary-btn wide" id="forgot-submit" type="submit">Send reset link</button>
+      <p class="auth-note"><button type="button" class="linkish" id="btn-forgot-back">Back to sign in</button></p>
+    </form>
+
+    <form id="reset-form" autocomplete="off" hidden>
+      <p class="auth-note">Choose a new password for your account.</p>
+      <div class="field">
+        <label for="reset-password">New password</label>
+        <input id="reset-password" type="password" required minlength="8" placeholder="8+ characters" />
+      </div>
+      <div class="auth-error" id="reset-error" hidden></div>
+      <button class="primary-btn wide" id="reset-submit" type="submit">Set password and sign in</button>
+    </form>
+  </div>
+  </div>
+</div>
+
+<div class="app home-mode" id="app" hidden>
+
+  <header class="app-header">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="9"/><path d="M28 64 Q50 28 72 64" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
-      </span>
+      <img class="brand-mark" src="/static/logo.png?v=28" alt="LearnLoop" />
       <span class="brand-name">Learn<b>Loop</b></span>
+    </div>
+    <nav class="top-nav" id="top-nav" aria-label="Main">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="group">Studio</button>
+    </nav>
+    <div class="header-actions">
+
+      <button class="theme-btn" id="btn-theme" type="button" aria-pressed="false"
+              aria-label="Switch to the dark theme" title="Switch to the dark theme">
+        <svg class="theme-ico when-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+          <g stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3"/>
+            <path d="M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+          </g>
+        </svg>
+        <svg class="theme-ico when-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"
+                fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="notif-menu">
+        <button class="notif-btn" id="btn-notif" type="button" aria-haspopup="menu"
+                aria-expanded="false" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 3.2-.8 5-1.6 6.1-.5.6 0 1.4.8 1.4h12.6c.8 0 1.3-.8.8-1.4-.8-1.1-1.6-2.9-1.6-6.1A5.5 5.5 0 0 0 12 3z"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9.8 19a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="notif-badge" id="notif-badge" hidden>0</span>
+        </button>
+        <div class="menu-pop notif-pop" id="notif-pop" role="menu" hidden>
+          <div class="menu-head"><b>Notifications</b>
+            <button class="ghost-btn small" id="notif-readall" type="button">Mark all read</button></div>
+          <div id="notif-list"><p class="muted small-note">Nothing yet.</p></div>
+        </div>
+      </div>
+      <div class="me-menu">
+        <button class="avatar-btn" id="btn-me" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">
+          <span id="me-avatar-top"></span>
+        </button>
+        <div class="menu-pop" id="me-pop" role="menu" hidden>
+          <div class="menu-head">
+            <span id="me-pop-ava"></span>
+            <div><b id="me-pop-name">You</b><span class="muted small-note" id="me-pop-mail"></span></div>
+          </div>
+          <button role="menuitem" data-view="profile">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-profile"/></svg> My profile</button>
+          <button role="menuitem" data-view="settings">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-settings"/></svg> Settings</button>
+          <button role="menuitem" id="me-signout" class="danger">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-signout"/></svg> Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <button class="nav-toggle" id="btn-nav" aria-label="Show navigation" aria-expanded="false"
+          title="Show navigation">☰</button>
+  <button class="nav-scrim" id="nav-scrim" aria-label="Hide navigation" tabindex="-1"></button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <button class="icon-btn small sidebar-close" id="btn-sidebar"
+              title="Minimise the sidebar to icons" aria-label="Minimise the sidebar to icons"
+              aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-collapse"/></svg>
+      </button>
     </div>
 
     <nav class="nav">
-      <button class="nav-item active" data-view="studio">
-        <span class="nav-ico">◆</span> Studio session
+      <button class="nav-item" data-view="home" title="Home">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span>
+        <span class="nav-label">Home</span>
       </button>
-      <div class="nav-future">
-        <button class="nav-item" disabled>👤 Career guidance <span class="soon">soon</span></button>
-        <button class="nav-item" disabled>💬 Personal chat <span class="soon">soon</span></button>
-        <button class="nav-item" disabled>✦ My interests <span class="soon">soon</span></button>
-        <button class="nav-item" disabled>⚙ Settings <span class="soon">soon</span></button>
-      </div>
+      <button class="nav-item active" data-view="group" title="Group chat">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-group"/></svg></span>
+        <span class="nav-label">Group chat</span>
+      </button>
+      <button class="nav-item" data-view="studio" title="Personal chat">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <span class="nav-label">Personal chat</span>
+      </button>
+      <button class="nav-item" data-view="career" title="Career guidance">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-career"/></svg></span>
+        <span class="nav-label">Career guidance</span>
+      </button>
+      <button class="nav-item" data-view="history" title="History">
+        <span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-history"/></svg></span>
+        <span class="nav-label">History</span>
+      </button>
     </nav>
 
     <div class="sidebar-foot">
-      <button id="btn-trace" class="ghost-btn small">View raw trace</button>
-      <div class="sess-meta">
-        <span class="muted">session</span>
-        <code id="sess-id">—</code>
+
+      <div class="me-card" id="me-card" hidden>
+        <span class="me-avatar" id="me-avatar"></span>
+        <div class="me-lines">
+          <span class="me-name" id="me-name">-</span>
+          <button class="linkish" id="btn-logout">sign out</button>
+        </div>
       </div>
     </div>
   </aside>
 
-  <!-- ===================== Main ===================== -->
-  <main class="main">
-    <!-- Top bar -->
+  <main class="main" id="view-home">
+    <div class="home-wrap">
+
+      <section class="home-hero">
+        <div>
+          <span class="badge">Six tutors. One speaks at a time.</span>
+
+          <h1>Learn programming by being asked the right question.</h1>
+          <p class="lede">LearnLoop runs your code before it says anything about it, and the
+            crew stays quiet unless one of them can actually help. Pick a room to start.</p>
+        </div>
+        <svg class="loopy loopy-float" viewBox="0 0 200 210" width="100%" height="320" aria-hidden="true">
+          <use href="#loopy"/>
+        </svg>
+      </section>
+
+      <h2>Where do you want to work?</h2>
+
+      <div class="rail-wrap">
+        <div class="rail" tabindex="0" role="group" aria-label="Rooms, scroll left and right with the arrow keys">
+          <div class="home-rooms" id="home-rooms"></div>
+        </div>
+      </div>
+
+      <h2>What one turn looks like</h2>
+      <p class="muted rail-sub">Every message runs the same five steps, and each one is
+        written to a log you can read back.</p>
+      <div class="rail-wrap">
+        <div class="rail" tabindex="0" role="group" aria-label="The five steps of one turn, scroll left and right with the arrow keys">
+          <div class="home-flow" id="home-flow"></div>
+        </div>
+      </div>
+
+      <h2>Your week so far</h2>
+      <div class="home-stats" id="home-stats"></div>
+    </div>
+  </main>
+
+  <main class="main" id="view-studio" hidden>
     <header class="topbar">
       <div class="topbar-left">
-        <h1 class="title">Studio session</h1>
+        <h1 class="title">Personal chat</h1>
         <p class="subtitle"><span id="member-line">1 learner · 6 agents observing</span></p>
       </div>
       <div class="topbar-right">
@@ -53,34 +374,50 @@
           <button class="seg-btn active" data-engine="studio">on</button>
           <button class="seg-btn" data-engine="baseline">off</button>
         </div>
-        <span class="badge model-badge" id="model-badge" title="live model">connecting…</span>
-        <button id="btn-theme" class="icon-btn" title="Toggle theme">◐</button>
+
+        <button id="btn-trace" class="ghost-btn small"
+                title="Open this session's append-only trace: every event, grouped by turn">⛓ Trace</button>
+
+        <div class="export-menu">
+          <button id="btn-export" class="ghost-btn small" aria-haspopup="menu"
+                  aria-expanded="false" title="Download this chat">⭳ Export</button>
+          <div class="export-pop" id="export-pop" role="menu" hidden>
+            <button data-export="md" role="menuitem">Transcript <span class="muted">.md</span></button>
+            <button data-export="jsonl" role="menuitem">Raw trace <span class="muted">.jsonl</span></button>
+          </div>
+        </div>
         <button id="btn-new" class="primary-btn small">New session</button>
       </div>
     </header>
 
-    <!-- Listening row -->
     <div class="listening">
       <span class="listening-label">listening</span>
-      <div class="chips" id="agent-chips"><!-- chips injected --></div>
+      <div class="chips" id="agent-chips"></div>
     </div>
 
-    <!-- Stage: chat + drawer -->
     <section class="stage">
       <div class="chat-col">
         <div class="transcript" id="transcript">
-          <!-- empty state injected -->
+
         </div>
 
         <div class="composer">
+          <div class="correction-banner" id="correction-banner" hidden>
+            ⚡ Challenging <b id="correction-agent">the agent</b>, say what they got wrong.
+            Your correction updates the studio's beliefs.
+            <button class="linkish" id="btn-correction-cancel">cancel</button>
+          </div>
           <div class="quick" id="quick-actions">
             <button class="chip-btn" data-quick="run">▶ Run my code</button>
             <button class="chip-btn" data-quick="hint">💡 Ask for a hint</button>
             <button class="chip-btn" data-quick="next">What should I do next?</button>
-            <button class="chip-btn" data-quick="solve">Just give me the answer</button>
           </div>
           <div class="composer-row">
             <textarea id="composer-input" rows="1" placeholder="Message the studio…"></textarea>
+            <span class="hint-stack">
+              <button id="btn-hint-composer" class="ghost-btn btn-hint" title="Ask for the next hint">💡 Hint</button>
+              <span class="hint-rungs" id="hint-rungs" aria-label="Hint ladder progress"></span>
+            </span>
             <button id="btn-send" class="send-btn" title="Send (Enter)">
               <span class="send-ico">➤</span> Send
             </button>
@@ -88,35 +425,56 @@
         </div>
       </div>
 
-      <!-- Right drawer -->
       <aside class="drawer" id="drawer">
+
         <div class="drawer-head">
-          <div class="drawer-tabs">
-            <button class="tab active" data-tab="orch">Orchestrator</button>
-            <button class="tab" data-tab="code">Code &amp; Run</button>
+          <div class="drawer-title">
+            <span class="drawer-name">Workspace</span>
+            <button id="btn-drawer" class="icon-btn small drawer-collapse"
+                    title="Minimise the panel to icons" aria-label="Minimise the panel to icons"
+                    aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-collapse"/></svg>
+            </button>
           </div>
-          <button id="btn-drawer" class="icon-btn small" title="Collapse panel">⟩</button>
+          <div class="drawer-tabs">
+            <button class="tab active" data-tab="orch" title="Orchestrator">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-orch"/></svg></span>
+              <span class="tab-label">Orchestrator</span>
+            </button>
+            <button class="tab" data-tab="code" title="Code &amp; Run">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <span class="tab-label">Code &amp; Run</span>
+            </button>
+            <button class="tab" data-tab="beliefs" title="Beliefs">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-beliefs"/></svg></span>
+              <span class="tab-label">Beliefs</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Orchestrator inspector -->
         <div class="tab-pane active" id="pane-orch">
           <div id="orch-body" class="orch-body">
             <div class="inspector-empty">
               <div class="glass-ico">🔍</div>
               <p>The <b>glass-box</b>. Every turn, each eligible agent submits a bid; the
-              Coordinator arbitrates and at most one speaks — or the studio stays silent.
+              Coordinator arbitrates and at most one speaks, or the group stays silent.
               Send a message and watch the decision unfold here.</p>
             </div>
           </div>
         </div>
 
-        <!-- Code & Run -->
         <div class="tab-pane" id="pane-code">
           <div class="code-pane">
             <div class="editor-wrap">
               <div class="editor-bar">
-                <span class="muted">solution.py</span>
+                <span class="muted" id="editor-filename">solution.py</span>
                 <span class="grow"></span>
+                <select id="lang-select" class="lang-select" title="Programming language (runs in its own sandboxed runtime)">
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="c">C</option>
+                  <option value="r">R</option>
+                </select>
                 <button id="btn-run" class="primary-btn small">▶ Run</button>
               </div>
               <div class="editor" id="editor">
@@ -135,7 +493,7 @@
                 <span>run output</span>
                 <span class="console-status muted" id="console-status">no run yet</span>
               </div>
-              <pre class="console-body" id="console-body">—</pre>
+              <pre class="console-body" id="console-body">-</pre>
             </div>
 
             <div class="hint-ladder">
@@ -143,29 +501,607 @@
                 <span>hint ladder</span>
                 <button id="btn-hint" class="ghost-btn small">Ask for a hint ↑</button>
               </div>
-              <div class="rungs" id="rungs"><!-- injected --></div>
+              <div class="rungs" id="rungs"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-beliefs">
+          <div class="orch-body" id="beliefs-body">
+            <div class="inspector-empty">
+              <div class="glass-ico">🧠</div>
+              <p>The studio's <b>beliefs</b>, its model of you, its model of itself, and
+              your trust signal. Corrections update these live; watch the before/after in
+              the trace.</p>
             </div>
           </div>
         </div>
       </aside>
     </section>
   </main>
+
+  <main class="main" id="view-profile" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="title">My profile</h1>
+        <p class="subtitle">Who you are, and what the studio believes about you.</p>
+      </div>
+    </header>
+    <section class="profile-stage">
+      <div class="profile-col">
+        <div class="card" style="text-align:center">
+          <h3>Your picture</h3>
+          <span id="pf-avatar-big" style="display:inline-block;margin:6px 0 10px"></span>
+          <p class="muted small-note">Shown in every group you join. Without a photo you get a
+            creature, picked from your name so it is always the same one.</p>
+          <label class="ghost-btn small" style="cursor:pointer">Upload a photo
+            <input type="file" id="pf-avatar-upload" accept="image/*" hidden /></label>
+          <div class="avatar-swatches" id="pf-avatar-swatches"></div>
+        </div>
+        <div class="card">
+          <h3>What the studio believes about you</h3>
+          <p class="muted small-note">In plain English, built from every session you have had.
+            This is a belief, not a fact: rewrite it and the agents treat your version as more
+            authoritative than their own estimates, in every chat and group from then on.</p>
+          <textarea id="olm-narrative" rows="7"
+                    placeholder="The studio has not formed a view yet."></textarea>
+          <div class="narrative-row">
+            <button class="primary-btn small" id="olm-narrative-save">Save my version</button>
+            <button class="ghost-btn small" id="olm-narrative-reset"
+                    title="Discard your edit and go back to what the studio derived">Reset to the studio's view</button>
+            <span class="muted small-note" id="olm-narrative-note"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Session memory</h3>
+          <p class="muted small-note">One line per past session, distilled from the trace with no
+            model call. This is what the agents are shown about your history.</p>
+          <div id="olm-memory"><p class="muted small-note">Loading…</p></div>
+        </div>
+        <div class="card">
+          <h3>About you</h3>
+
+          <div class="onb-banner" id="pf-onb-banner" hidden>
+            <div>
+              <b>Your setup is not finished</b>
+              <p class="muted small-note">A few questions let the studio start with a real
+                picture of you instead of a blank one. It takes about a minute.</p>
+            </div>
+            <button class="primary-btn small" id="pf-onb-resume">Finish setup</button>
+          </div>
+          <div class="field"><label>Name</label><input id="pf-name" type="text" /></div>
+          <div class="field"><label>Experience level</label>
+            <select id="pf-experience">
+              <option value="beginner">Beginner: new to programming</option>
+              <option value="some">Some experience</option>
+              <option value="confident">Confident, want mastery</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Programming languages</label>
+            <p class="muted small-note" style="margin:-2px 0 8px">Which ones you have written
+              something in. The studio opens new editors in the first one you pick, and the
+              agents know not to assume the others.</p>
+            <div class="chip-set" id="pf-languages"></div>
+          </div>
+          <div class="field"><label>Learning goals</label>
+            <textarea id="pf-goals" rows="3" placeholder="e.g. pass my intro module, get comfortable with loops…"></textarea></div>
+          <div class="field"><label>Interests</label>
+            <textarea id="pf-interests" rows="2" placeholder="e.g. games, data, web…"></textarea></div>
+          <button class="primary-btn" id="btn-save-profile">Save profile</button>
+          <span class="muted" id="pf-saved" hidden>saved ✓</span>
+        </div>
+
+        <div class="card">
+          <h3>How the studio sees you <span class="olm-flag" id="olm-flag"></span></h3>
+          <p class="muted small-note">This is the <b>open learner model</b>, the AI's live beliefs about your
+            skills. It learns from your runs, hints, and corrections. Disagree? Drag a slider:
+            your edit is a first-class correction and the studio adapts.</p>
+          <div id="olm-skills"></div>
+        </div>
+      </div>
+
+      <div class="profile-col">
+        <div class="card">
+          <h3>The studio's self-model</h3>
+          <p class="muted small-note">One number per agent, from 0 to 1: how much that agent
+            currently trusts <i>its own</i> judgement when it talks to you. Every agent starts at
+            0.70. Each time you correct one, its number drops by 0.10 and the correction is kept
+            below as a blind spot in your own words.</p>
+          <p class="muted small-note">It is here because it is the other half of the open learner
+            model. That page shows what the studio thinks of you; this shows what it admits it
+            gets wrong about you, which is the part that is usually hidden.</p>
+          <div id="olm-self"></div>
+        </div>
+        <div class="card">
+          <h3>Trust &amp; corrections</h3>
+          <p class="muted small-note">Two numbers, 0 to 1, measuring different things.</p>
+          <p class="muted small-note"><b>Perceived reliability</b>: how much you trust its
+            answers. Starts at 0.70, falls 0.05 each time you correct it.</p>
+          <p class="muted small-note"><b>Engagement signal</b>: how readily you push back.
+            Starts at 0.60, rises 0.02 when you correct it or edit your own model.</p>
+          <p class="muted small-note">Correcting the studio moves them in opposite
+            directions on purpose. You trusted that answer less, and you checked its work
+            instead of taking it on faith. Both are shown so you can see what the studio
+            thinks of you. Nothing here adapts silently.</p>
+          <div id="olm-trust"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="main" id="view-group" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="title" id="g-title">Group chat</h1>
+        <p class="subtitle" id="g-subtitle">A project chat with your teammates, the agents stay quiet unless invited.</p>
+      </div>
+      <div class="topbar-right">
+        <button id="g-btn-mode" class="ghost-btn small" hidden
+                title="Switch between chat mode (agents wait to be invited) and agent mode (they reply to every message)">💬 Chat mode</button>
+        <span class="badge" id="g-code-badge" hidden title="Share this code so teammates can join">code -</span>
+
+        <button id="g-btn-trace" class="ghost-btn small" hidden
+                title="Open this group's append-only trace: every event, grouped by turn">⛓ Trace</button>
+
+        <div class="export-menu" id="g-export-menu" hidden>
+          <button id="g-btn-export" class="ghost-btn small" aria-haspopup="menu"
+                  aria-expanded="false" title="Download this group's chat">⭳ Export</button>
+          <div class="export-pop" id="g-export-pop" role="menu" hidden>
+            <button data-gexport="md" role="menuitem">Transcript <span class="muted">.md</span></button>
+            <button data-gexport="jsonl" role="menuitem">Raw trace <span class="muted">.jsonl</span></button>
+          </div>
+        </div>
+        <button id="g-btn-new" class="primary-btn small"
+                title="Start a new group project (this one stays in History)">New session</button>
+      </div>
+    </header>
+
+    <section class="profile-stage" id="group-setup">
+      <div class="profile-col">
+        <div class="card">
+          <h3>Start a group project</h3>
+          <p class="muted small-note">Tell the studio what your project or assignment is, every agent
+            will know the brief when called on.</p>
+          <div class="field"><label>Project / assignment title</label>
+            <input id="g-new-title" type="text" placeholder="e.g. Weather dashboard in Python" /></div>
+          <div class="field"><label>Details</label>
+            <textarea id="g-new-details" rows="4" placeholder="What are you building? Requirements, constraints, anything the agents should know…"></textarea></div>
+          <div class="field"><label>Language</label>
+            <select id="g-new-lang">
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="c">C</option>
+              <option value="r">R</option>
+            </select></div>
+
+          <div class="field"><label for="g-new-deadline">Project deadline</label>
+            <input id="g-new-deadline" type="date" />
+            <p class="muted small-note" id="g-deadline-note">Optional, but the Planner
+              works backwards from this date and will tell you if the scope does not fit.</p></div>
+
+          <div class="field"><label for="g-new-people">How many people are working on this?</label>
+            <input id="g-new-people" class="no-spin" type="number" inputmode="numeric"
+                   min="1" max="12" step="1" value="1" />
+            <p class="muted small-note">Including you. Add what each person plans to
+              work on if you know it, or leave it blank and the Planner will ask them.</p></div>
+          <div id="g-people-rows" class="people-rows"></div>
+          <p class="muted small-note">Everyone with an email address here is invited
+            automatically when you create the project. They get a link that joins
+            them with no code to type, and a notification if they already have an
+            account.</p>
+
+          <button class="primary-btn" id="g-btn-create">Create group chat</button>
+        </div>
+      </div>
+      <div class="profile-col">
+        <div class="card">
+          <h3>Join a group</h3>
+          <p class="muted small-note">Got a code from a teammate? Enter it here.</p>
+          <div class="field"><label>Join code</label>
+            <input id="g-join-code" type="text" placeholder="e.g. 7KQ2MD" maxlength="8" style="text-transform:uppercase" /></div>
+          <button class="primary-btn" id="g-btn-join">Join</button>
+        </div>
+        <div class="card">
+          <h3>Your groups</h3>
+          <div id="g-mine"><p class="muted small-note">No groups yet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="group-stage" hidden>
+      <div class="chat-col">
+        <div class="transcript" id="g-transcript"></div>
+
+        <div class="composer">
+          <div id="g-bubble-slot"></div>
+
+          <div class="correction-banner" id="g-correction-banner" hidden>
+            ⚡ Challenging <b id="g-correction-agent">the agent</b>, say what they got wrong.
+            Your correction updates the studio's beliefs about you.
+            <button class="linkish" id="g-btn-correction-cancel">cancel</button>
+          </div>
+          <div class="composer-row">
+            <textarea id="g-input" rows="1" placeholder="Message your group, start with /learnloop to call the agents"></textarea>
+            <span class="hint-stack">
+              <button id="g-btn-hint" class="ghost-btn btn-hint" title="Ask for the next hint">💡 Hint</button>
+              <span class="hint-rungs" id="g-hint-rungs" aria-label="Hint ladder progress"></span>
+            </span>
+            <button id="g-btn-send" class="send-btn" title="Send (Enter)"><span class="send-ico">➤</span> Send</button>
+          </div>
+          <p class="muted g-composer-note" id="g-note">Agents never interrupt. <code>/learnloop &lt;question&gt;</code> invites them,
+            <code>/hint</code> asks for a hint, or click the bubble when one raises its hand.</p>
+        </div>
+      </div>
+
+      <aside class="drawer" id="g-drawer">
+
+        <div class="drawer-head">
+          <div class="drawer-title">
+            <span class="drawer-name">Workspace</span>
+            <button id="g-btn-drawer" class="icon-btn small drawer-collapse"
+                    title="Minimise the panel to icons" aria-label="Minimise the panel to icons"
+                    aria-expanded="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-collapse"/></svg>
+            </button>
+          </div>
+          <div class="drawer-tabs">
+            <button class="tab active" data-gtab="project" title="Project">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <span class="tab-label">Project</span>
+            </button>
+            <button class="tab" data-gtab="plan" title="Plan">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg></span>
+              <span class="tab-label">Plan</span>
+            </button>
+            <button class="tab" data-gtab="orch" title="Orchestrator">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-orch"/></svg></span>
+              <span class="tab-label">Orchestrator</span>
+            </button>
+            <button class="tab" data-gtab="beliefs" title="Beliefs">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-beliefs"/></svg></span>
+              <span class="tab-label">Beliefs</span>
+            </button>
+            <button class="tab" data-gtab="users" title="Users">
+              <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-group"/></svg></span>
+              <span class="tab-label">Users</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="g-pane-orch">
+          <div id="g-orch-body" class="orch-body">
+            <div class="inspector-empty">
+              <div class="glass-ico">🔍</div>
+              <p>The <b>glass-box</b>. When the studio is invited, each eligible agent
+              submits a bid; the Coordinator arbitrates and at most one speaks, or the
+              group stays silent. Invite them and the decision appears here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="g-pane-plan">
+          <div id="g-plan-edit" class="plan-edit" hidden>
+            <div class="plan-edit-sec">
+              <div class="plan-edit-head">
+                <h4>Details</h4>
+                <span class="muted small-note" id="g-details-state"></span>
+              </div>
+              <p class="muted small-note">The brief every agent works from. Add
+                requirements, constraints or decisions as you make them.</p>
+              <textarea id="g-details-edit" rows="5"
+                        placeholder="What are you building? Requirements, constraints, anything the agents should know…"></textarea>
+              <div class="plan-edit-actions">
+                <button class="primary-btn small" id="g-details-save">Save details</button>
+                <button class="ghost-btn small" id="g-details-reset" hidden>Discard</button>
+              </div>
+            </div>
+            <div class="plan-edit-sec">
+              <div class="plan-edit-head">
+                <h4>Sub-goals</h4>
+                <span class="muted small-note" id="g-subgoals-state"></span>
+              </div>
+              <p class="muted small-note">One per line. Named jobs anyone can take,
+                shown above the shared editor. A job that already has an owner keeps
+                it as long as you leave its line alone.</p>
+              <textarea id="g-subgoals-edit" rows="4"
+                        placeholder="Track which characters are in the current window&#10;Fix the window's left edge when a repeat is found&#10;Decide the empty-string and case-sensitivity policy"></textarea>
+              <div class="plan-edit-actions">
+                <button class="primary-btn small" id="g-subgoals-save">Save sub-goals</button>
+                <button class="ghost-btn small" id="g-subgoals-reset" hidden>Discard</button>
+              </div>
+            </div>
+          </div>
+          <div id="g-plan-body" class="orch-body">
+            <p class="muted small-note">Loading the plan…</p>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="g-pane-beliefs">
+          <div id="g-beliefs-body" class="orch-body">
+            <p class="muted small-note">Loading learner models…</p>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="g-pane-users">
+          <div id="g-users-body" class="orch-body"></div>
+
+          <div id="g-invite-panel" class="invite-panel">
+            <h4>Add someone else</h4>
+            <p class="muted small-note">Everyone listed when the project was created
+              has already been invited. Use this for anyone who was not.</p>
+            <div class="invite-form">
+
+              <label class="inv-field" for="g-invite-name">Their name</label>
+              <input id="g-invite-name" type="text" placeholder="start typing a name…"
+                     autocomplete="off" />
+              <label class="inv-field" for="g-invite-email">Their email address</label>
+              <input id="g-invite-email" type="email" placeholder="name@example.com"
+                     autocomplete="off" />
+              <label class="inv-field" for="g-invite-focus">What will they work on? (optional)</label>
+              <input id="g-invite-focus" type="text" placeholder="e.g. the merge loop" />
+              <button class="primary-btn small" id="g-btn-invite">✉ Send invite</button>
+            </div>
+
+            <div id="g-invite-sent" class="invite-sent" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="tab-pane active" id="g-pane-project">
+          <div class="code-pane">
+
+            <div id="g-subgoals" class="subgoals" hidden></div>
+            <div class="editor-wrap">
+              <div class="editor-bar">
+                <span class="muted" id="g-editor-filename">shared.py</span>
+                <span class="grow"></span>
+                <select id="g-lang" class="lang-select" title="Programming language (runs in its own sandboxed runtime)">
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="c">C</option>
+                  <option value="r">R</option>
+                </select>
+                <button id="g-btn-run" class="primary-btn small">▶ Run</button>
+              </div>
+              <textarea id="g-code" class="g-code-area" spellcheck="false" wrap="off"
+                        placeholder="# the group's shared Python, anyone can edit and run"></textarea>
+            </div>
+            <div class="console">
+              <div class="console-head">
+                <span>run output</span>
+                <span class="console-status muted" id="g-console-status">no run yet</span>
+              </div>
+              <pre class="console-body" id="g-console-body">-</pre>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <main class="main" id="view-career" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="title">Career guidance</h1>
+        <p class="subtitle">Paths that fit the evidence, from your chats and what the studio has learned about you.</p>
+      </div>
+    </header>
+    <section class="profile-stage career-stage">
+      <div class="profile-col">
+        <div class="card">
+          <h3>Your career mentor</h3>
+          <p class="muted small-note">The mentor reads your <b>group chat history</b> (or your personal
+            chats if you haven't joined a group), your profile, and the studio's open learner model -
+            then recommends concrete directions with next steps. Nothing is invented: thin evidence is
+            said out loud.</p>
+          <button class="primary-btn" id="career-btn">Analyse my path</button>
+          <span class="muted" id="career-src" style="margin-left:10px"></span>
+        </div>
+
+        <div class="card" id="career-card" hidden>
+          <div class="career-head">
+            <h3 id="career-when">Latest analysis</h3>
+            <button class="ghost-btn small" id="career-latest" hidden>Back to latest</button>
+          </div>
+          <div id="career-result" class="career-result"></div>
+        </div>
+
+        <div class="card" id="career-fit-card">
+          <h3>Where your evidence points</h3>
+          <p class="muted small-note">Each slice is that direction's share of the skills the
+            studio has actually observed, weighted by how much each direction leans on
+            them. It is a reading of your evidence so far, not a prediction, and it
+            moves as the studio watches you work.</p>
+          <div class="fit-dash">
+            <div class="fit-chart" id="career-fit-chart"></div>
+            <ul class="fit-legend" id="career-fit-legend"></ul>
+          </div>
+          <p class="muted small-note" id="career-fit-evidence"></p>
+        </div>
+
+      </div>
+
+      <div class="profile-col career-side">
+        <div class="card">
+          <h3>Past analyses</h3>
+          <p class="muted small-note">Each time you ask, the answer is kept here with the
+            evidence it was based on.</p>
+          <div id="career-history"><p class="muted small-note">Loading…</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="main" id="view-history" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="title">History</h1>
+        <p class="subtitle">Every personal and group chat you've had, replayed read-only from the append-only trace.</p>
+      </div>
+      <div class="topbar-right">
+        <button id="h-btn-back" class="ghost-btn small" hidden>← All sessions</button>
+      </div>
+    </header>
+
+    <section class="profile-stage" id="history-list-stage">
+      <div class="profile-col">
+        <div class="card">
+          <h3>Group sessions</h3>
+          <p class="muted small-note">Rooms you created or joined. Opening one rejoins it.</p>
+          <div id="h-list-group"><p class="muted small-note">Loading…</p></div>
+        </div>
+      </div>
+      <div class="profile-col">
+        <div class="card">
+          <h3>Personal sessions</h3>
+          <p class="muted small-note">Your own chats with the studio. Opening one resumes it.</p>
+          <div id="h-list-personal"><p class="muted small-note">Loading…</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="stage" id="history-view-stage" hidden>
+      <div class="chat-col">
+        <div class="transcript" id="h-transcript"></div>
+      </div>
+    </section>
+  </main>
+
+  <main class="main" id="view-settings" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="title">Settings</h1>
+        <p class="subtitle">Personalize the studio. Engine-affecting choices are logged in the trace, nothing adapts invisibly.</p>
+      </div>
+      <div class="topbar-right">
+        <button id="st-save" class="primary-btn small">Save settings</button>
+        <span class="muted" id="st-saved" hidden>saved</span>
+      </div>
+    </header>
+    <section class="profile-stage">
+      <div class="profile-col">
+        <div class="card">
+          <h3>Current session</h3>
+          <p class="muted small-note">The live personal-chat session and what it has cost so far.</p>
+          <div class="sess-meta">
+            <span class="muted">session</span>
+            <code id="sess-id">-</code>
+          </div>
+          <div class="sess-meta">
+            <span class="muted">spend</span>
+            <code id="cost-badge" title="Session LLM cost (all bid calls, priced from real token usage)">$0.0000</code>
+          </div>
+
+          <p class="muted small-note">The append-only trace opens from the header of the
+            chat it belongs to: <b>⛓ Trace</b> in a group session.</p>
+        </div>
+        <div class="card">
+          <h3>Personalization</h3>
+          <div class="field"><label>Default language</label>
+            <select id="st-language">
+              <option value="python">Python</option><option value="java">Java</option>
+              <option value="c">C</option><option value="r">R</option>
+            </select></div>
+          <div class="field"><label>Difficulty</label>
+            <select id="st-difficulty">
+              <option value="beginner">Beginner: introduce ideas gently</option>
+              <option value="intermediate">Intermediate: skip the basics</option>
+              <option value="advanced">Advanced: terse, edge cases, efficiency</option>
+            </select></div>
+          <div class="field"><label>Tone &amp; response style</label>
+            <select id="st-tone">
+              <option value="socratic">Socratic (default): questions first</option>
+              <option value="formal">Formal: precise, complete sentences</option>
+              <option value="simple">Simple: everyday words, one idea at a time</option>
+              <option value="step_by_step">Step-by-step: small numbered steps</option>
+            </select></div>
+        </div>
+        <div class="card">
+          <h3>Feedback modes</h3>
+          <label class="st-toggle"><input type="checkbox" id="st-hints" /> Hint ladder (the Hint button + Solver hints)</label>
+          <label class="st-toggle"><input type="checkbox" id="st-explanations" /> Full explanations (off = keep exposition minimal)</label>
+          <label class="st-toggle"><input type="checkbox" id="st-motivator" /> Motivator (morale check-ins)</label>
+          <label class="st-toggle"><input type="checkbox" id="st-solver" /> Solver (hint-giver agent)</label>
+          <p class="muted small-note">Toggles apply to your <b>next</b> session and are logged as standing dismissals.</p>
+        </div>
+      </div>
+      <div class="profile-col">
+        <div class="card">
+          <h3>Studio</h3>
+          <label class="st-toggle"><input type="checkbox" id="st-latency" /> Show turn latency</label>
+          <label class="st-toggle"><input type="checkbox" id="st-cost" /> Show LLM cost</label>
+          <div class="field"><label>Group-chat quiet nudge after (seconds)</label>
+            <input id="st-idle" type="number" min="15" max="600" step="5" /></div>
+          <div class="field"><label>Session LLM-call budget (kill-switch)</label>
+            <input id="st-budget" type="number" min="10" max="2000" step="10" /></div>
+        </div>
+        <div class="card">
+          <h3>Your data</h3>
+          <p class="muted small-note">Everything the studio remembers about you is inspectable: the open learner model lives on your profile; distilled session memory below.</p>
+          <button class="ghost-btn small" id="st-memory-view">View my session memory</button>
+          <div id="st-memory" class="st-memory" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
 
-<!-- Raw-trace modal -->
+<div class="onb-screen" id="onb-screen" hidden>
+  <div class="onb-frame">
+    <header class="onb-head">
+      <div class="brand">
+        <img class="brand-mark" src="/static/logo.png?v=28" alt="LearnLoop" />
+        <span class="brand-name">Learn<b>Loop</b></span>
+      </div>
+      <button class="linkish onb-skip" id="onb-skip">Finish this later</button>
+    </header>
+
+    <div class="onb-rail" id="onb-rail" role="progressbar" aria-label="Setup progress"></div>
+
+    <div class="onb-stage" id="onb-stage"></div>
+
+    <footer class="onb-foot">
+      <button class="ghost-btn" id="onb-back">Back</button>
+      <span class="onb-count muted" id="onb-count"></span>
+      <button class="primary-btn" id="onb-next">Continue</button>
+    </footer>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="trace-modal" hidden>
-  <div class="modal">
+  <div class="modal modal-wide">
     <div class="modal-head">
-      <h2>Session trace <span class="muted" id="trace-count"></span></h2>
-      <button id="btn-trace-close" class="icon-btn">✕</button>
+      <h2>Append-only trace <span class="muted" id="trace-count"></span></h2>
+      <div class="trace-head-actions">
+        <button id="btn-trace-raw" class="ghost-btn small"
+                title="Download this log unchanged, one JSON object per line">⭳ .jsonl</button>
+        <button id="btn-trace-close" class="icon-btn">✕</button>
+      </div>
     </div>
-    <div class="modal-body"><table class="trace-table" id="trace-table"></table></div>
-    <div class="modal-foot muted">The append-only log — the single source of truth every metric reads (proposal §4.10).</div>
+
+    <div class="trace-summary" id="trace-summary"></div>
+    <div class="trace-filters" id="trace-filters" role="tablist">
+      <button class="trace-chip active" data-tfilter="all">Everything</button>
+      <button class="trace-chip" data-tfilter="dialogue">Dialogue</button>
+      <button class="trace-chip" data-tfilter="decision">Bids &amp; arbitration</button>
+      <button class="trace-chip" data-tfilter="execution">Runs</button>
+      <button class="trace-chip" data-tfilter="belief">Corrections &amp; beliefs</button>
+      <button class="trace-chip" data-tfilter="cost">Cost</button>
+    </div>
+    <div class="modal-body"><div class="trace-view" id="trace-view"></div></div>
+    <div class="modal-foot muted">Append-only: nothing here was edited after it was written, and
+      a correction is a new event that <code>refs</code> the old one. This log is what
+      <code>replay.py</code> rebuilds the whole session from with zero model calls, what
+      <code>verify.check_one_speaker</code> tests the one-speaker rule against, and what every
+      number in <code>metrics.md</code> is computed from (proposal §4.10).</div>
   </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="/static/app.js?v=3"></script>
+<script src="/static/avatars.js?v=28"></script>
+<script src="/static/app.js?v=28"></script>
+<script src="/static/redesign.js?v=28"></script>
+
+<script src="/static/onboarding.js?v=28"></script>
 </body>
 </html>

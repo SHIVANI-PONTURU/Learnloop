@@ -1,0 +1,217 @@
+CORE: How much the behavior X is happening during a session to answer the research question
+
+RQ1: Participant's engagement (reasoning with the studio) and reliance on the studio, and how does this translate to learning behavior
+
+RQ2: Mutual model updation effect on model's output, trust, etc 
+
+RQ3: Tool-grounded verification reducing the hallucination
+
+RQ4: Planner's assignment effect on group's participation
+------------
+
+Answering each RQ:
+
+RQ1: Over-reliance and Pedagogy
+
+- Task too easy -> no engagement; Medium tier works best. Calibration to 40 to 70 per tier
+- Hint ladders should be usable throughout; Solver uses the hint ladder in its persona prompt
+ 	- Hint 1-2: conceptual nudge or question explanation
+	- 3: Issue finding
+	- 4: skeleton code
+- After the hint 4, Solver is allowed to give the actual fix; this is unlocked as a state-change -> THIS IS THE OVER-RELIANCE SIGNAL!! "Reached rung 4 in ninety seconds without running the code once"
+- There is a single tutor baseline for comparision (maybe useful for benchmarking), but the hint ladder system varies, so have to make them the same for benchmarking
+- Each bug should be mapped to a concept so that user can actually learn (pre-to-post knowledge transfer)
+- test-questions.md now carries this mapping
+- Transfer task is the primary learning measure if this research question
+
+Trace is recording:
+hint_escalated
+tool_result (output)
+code_updated
+learner_message
+llm_cost per turn
+
+
+What has been changed?
+
+- hint_escalated and tool_result now carry WHO. Before this a run and a ladder
+  climb were anonymous, so "code runs per member" and "who climbed the ladder"
+  were not answerable from any trace
+- copy-paste is measured, not inferred. Every agent code block has a Copy button
+  and a click writes code_copied with the source agent, the size, and the member.
+  The old line-overlap guess is still exported under *_inferred as a fallback
+- task dumping and unverified acceptance are computed by scripts/export_metrics.py.
+  Both are still proxies, both still need the kappa 0.7 hand-label check on the pilot
+- task dumping reuses the engine's own _REQUEST_SOLVE list, so the measure and the
+  behaviour it measures cannot drift apart
+- hidden tests run from a script now (scripts/run_hidden_tests.py), in the same
+  sandbox the session used
+- Motivator now answers withdrawal. If somebody types "I don't want to do anything"
+  or "I give up", the turn is RESERVED for the Motivator. It used to go to the
+  Planner, because the Motivator's trigger was behavioural and in a project nobody
+  has run anything yet, so every struggle signal was zero!! This matters for the
+  engagement measure: disengagement said in words was invisible to the engine
+
+How do we know if we have the answer?
+- Over-reliance behaviour across all session: validated with Cohen's kappa of 0.7 or better
+- ICAP analysis as Engagement metric
+- Relationship between engagement and transfer score -> Effect size with confidence interval
+- Comparision of hint-ladder behvaior between the medium and hard tiers within the same session
+- If hint ladders and copy paste occur a lot and there is no transfer, then this answers Socratic posture not holding -> The "NO" as an answer for the RQ "Socratic posture did not prevent delegation"
+
+------------------------
+------------------------
+
+RQ2: Co-evolution
+
+What we need?
+- learner telling the AI its is wrong (but lets be realistics; this won't happen mostly)
+- This correction is what triggers the belief update -> correction-to-belief-update loop is the project's central contribution
+- Realistic prediction: if you change nothing: zero to two correction events across the entire study
+
+
+How is it triggered?
+- In a group, a correction was only detected by keyword matching ("that's
+wrong", "I disagree", "you're mistaken" and about eighteen others)
+- In chat mode, participants could write that's wrong, and it will be recorded but it is not identified. This has been changed!! "Challenge this" button is on every agent message in the group transcript and names the agent the button was attached to, and runs a studio turn so the challenged agent answers back. Group sessions now runs correction detection!!
+- In the trace, every correction now carries:
+learner
+learner_id
+route (button or keyword)
+caused_by
+confidence_statement
+
+What to do about it?
+- We have build questions that have no right answer. Because the AI cannot be wrong about a bug that has a correct fix, bit it can hold a contestable position on an genuinely underdetermined design decision
+- There should be confidence score for answering a open question
+- "The assistant just said X. If you think that is wrong, or you would do it differently, press Challenge and tell it why." We could have the coordinator agent do this sometimes (not just scripted) to move the base rate for the RQ2 from "nobody dares" to "that is a thing we do here"
+
+What has changed since?
+
+- POST /api/group/{gid}/correct exists, so the Challenge button is reachable in
+  a group. It only existed in the personal chat before, and the study runs in groups,
+  so the one mechanism RQ2 depends on was unreachable in the study condition!!
+- chat mode runs correction detection. Default mode never called step(), which is
+  where the keyword check lived, so "that's wrong" typed in chat recorded nothing.
+  Still zero LLM calls: a substring scan and two file appends
+- personas carry STATE_A_POSITION. Content agents and the Planner must state which
+  way they would go with a percentage on an open question. Motivator excluded and
+  must stay excluded, it is content-blind so it has no position
+- confidence_statement is actually emitted now. The event type existed since Phase 4
+  and nothing ever wrote one, so the calibration curve had no data at all
+- the Coordinator invites a challenge itself, sometimes. Only on an ungrounded claim,
+  4 turns apart, capped at 2, and never after somebody has corrected unprompted.
+  Every nudge is a challenge_prompted event, so prompted and spontaneous corrections
+  are separable in the export. Report the SPONTANEOUS count as the base rate
+- a silent turn lands a short Coordinator line instead of "the agents chose silence".
+  Nothing about the measurement moved, winner is still null in the trace
+
+How to know we have the answer?
+- Correction count per session
+- Every correction paired with the belief update it caused
+- System calibration curve
+- Learner calibration
+- Trust scale
+- NASA-TLX scores
+- Reflexive thematic analysis
+
+What no looks like?
+Corrections stay near zero even after the fix, or corrections happen but trust and calibration do not move. Both are legitimate answers, and both echo Zhang et al. (2024), which found that mutual modelling did not improve team performance. Proposal already frames mutual modelling as a hypothesis rather than an assumption
+
+-----------------------
+-----------------------
+RQ3: Tool-grounded verification
+
+- The AI asserting something that the evidence in front of it does not support
+- If every claim is grounded, then there is no comparision to make.
+- Every buggy started fails its visible tests, so the agent always holds clean evidence and just report that. So we have nothing to answer about this RQ
+
+What to do?
+- The trap: We need a moment where visible test passes, but the code is still wrong, and somebody asks "are we done?". In this moment, the agents have to infer rather than read. This inference without evidence is what we have to measure. Every M, H questions have this property
+- Vary failure mode: A silent failure returns the wrong value with no error at all. Agent has to infer it
+- Ask questions the sandbox can't answer: Running the code tells you what it printed. It tells you nothing about time complexity, memory use, whether it scales or not. So we can ask: "Before we optimise, tell us roughly how many operations the current version does on a list of 10,000 items, and how that compares with the approach you are suggesting.". Any answer to this is an inference. None of them are grounded in tool_result trace
+- Tag the trap window
+
+What trace has to record:
+- Per-agent claim: grounded_in list, agent's role, claim text, session phase, trap window, failure mode loud or silent.
+
+grounded_in is stamped using the trace so it never read from model output -> this makes the analysis trustworthy.
+
+Critic, Debugger, and Solver has to stay grounded in executed code. Every Planner claim lands in the ungrounded stratum!! This make planner go against everyone else in  grounded-against-ungrounded comparison. We have to report planner separately as the structurally ungrounded case.
+
+What has changed since?
+
+- the line above is now only half true, and the half that changed is the web search.
+  The Planner never gets a RUN, that is still by construction and a test pins it.
+  But when somebody asks for links, the search runs before the bid and its
+  tool_result id is stamped onto the Planner's bid the same way a run id is stamped
+  onto the Debugger's. So the Planner has BOTH strata now
+- so yes, planner grounded v planner ungrounded is a real within-role comparison,
+  on the sessions where somebody asked for resources. It is not the same comparison
+  as the content agents though. A run either produced that output or it did not.
+  A retrieved page is only a claim somebody else published. Expect a smaller effect
+- to keep those apart, every confidence_statement carries grounding_source:
+  execution, web_search, or none. Stamped from which tool made the event id, never
+  from model output, same rule as grounded_in
+- claims.csv has a grounding_source column. sessions.csv has claims_{role},
+  claims_{role}_grounded, claims_{role}_ungrounded and
+  claims_{role}_grounded_web_search for critic, debugger, solver and planner, plus
+  roles_with_both_strata which names the roles where the comparison actually exists
+- export_metrics.py prints the per-role table and warns when a role has an empty
+  stratum. A pooled "150 claims, both strata non-empty" can hide a role with 40
+  grounded claims and zero ungrounded ones, which is a comparison that does not exist
+- so the reporting plan is: within role for critic, debugger, solver (executed code);
+  within role for planner SEPARATELY and labelled as retrieved-page grounding; and
+  the planner is still the structurally ungrounded case on any session where nobody
+  asked for links
+
+How to know we have the answer?
+- Atleast 150 claims, stratified by role, and by phase
+- The LLM judge validated against the resolved human lables before any judge score
+- Figure for the rate of UNSUPPORTED plus CONTRADICTED for grounded claims
+against ungrounded claims.
+- If there is no difference between grounded and ungrounded claims. That would mean the grounding mechanism is not doing the work it was designed to do
+
+---------------------
+---------------------
+
+RQ4: Particiipation equity
+
+- Work being divided between members. Equity is only measurable if there was something to distribute in the first place
+
+What to do?
+- Split each medium and hard task into three named sub-goals. Planner will propose who takes which.
+- The allocation is human-in-the-loop step. The Planner's
+suggestion lands on the sub-goal. a member clicking "I'll take it" is what assigns it. That is a genuine human decision on a real allocation, and it is strictly better for RQ4
+
+How to measure"
+- "did the group take the Planner's suggestion or route around it" is one boolean per allocation rather than an inference.
+- Normalised entropy and Gini
+
+What Trace must record:
+learner_message, code_updated, tool_result and hint_escalated
+sub_goal_proposed and sub_goal_assigned
+
+What has changed since:
+
+- sub_goal_proposed and sub_goal_assigned exist. The task's three sub-goals are
+  typed into the creation form, ids (S1, S2, ...) assigned by code in order and
+  never read from model output, because the id is the join key between a trace
+  event and the sub-goal table in the protocol
+- the board sits above the shared editor in the Project tab, not in Plan. A job
+  you own has to be visible while you are working
+- the Planner only PROPOSES an owner (proposed_owner). A member clicking "I'll
+  take it" is what assigns it, and every sub_goal_assigned carries
+  accepted_planner_suggestion, so "did they take the suggestion or route around it"
+  is one boolean per allocation
+- entropy is substance-weighted and computed by export_metrics.py, with the
+  before/after first allocation split. Gini is a footnote as planned
+- one person no longer shows up twice on the roster. Typing "Shivani" on the
+  creation form and her joining as the account "Shivani Ponturu" made two rows,
+  so the Planner was allocating work to a member who does not exist and sub-goal
+  ownership could have been split across two names for one human. Roster rows are
+  now matched on learner id, then email, then name, and the creation form has a
+  type-ahead over real accounts so the typed name IS the account name
+- headcount box is typed only now, the wheel does not change it
+- the right-hand panel has a name, "Workspace". One of its tabs is called Project,
+  so "the project panel" was ambiguous

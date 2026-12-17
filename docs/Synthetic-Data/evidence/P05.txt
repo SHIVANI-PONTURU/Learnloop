@@ -1,0 +1,37 @@
+# Evidence file for P05
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P05 (group 2), took part in 1 session(s): G2-H3 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 25 (21 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 4
+  code runs triggered          : 3
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 35%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H3: 9 of 9 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • I think the loop should continue while both lists still have nodes. Once one list becomes empty, we stop comparing and attach the remaining nodes from the other list.
+  • The merge functions are working with linked list nodes. We need helper functions to convert between arrays and linked lists before we can test properly.
+  • After choosing a node, I think the result pointer should move to that node, and the pointer in the list I picked from should also move forward.
+  • So if mergeTwo works, we can keep reusing it. Merge the first two lists, then merge that result with the third list, and so on.
+  • I have done basic linked list questions before. I am comfortable with loops and comparisons. I can take the merge logic part.
+  • I think it should be: current = current.next That would move the result pointer to the node we just attached.
+  • I agree. I understand the divide and conquer idea, but I do not think we need to implement it for the brief.
+  • Maybe we need a check at the start of mergeKLists that returns None or an empty result when lists is empty.
+  • That might be a problem. If current never moves, we could keep overwriting the same next pointer.
+  • I think this follows the logic we discussed. I am not completely sure about the pointer updates.
+  • That seems more balanced than repeatedly merging into one growing result list.
+  • what is the simplest way to think about merging two sorted linked lists?
+  • Same for me. We tested the examples, duplicates, and uneven list sizes.
+  • the code compiles, but we have not run the three cases from the brief.

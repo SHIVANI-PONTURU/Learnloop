@@ -1,8 +1,4 @@
-"""Append-only JSONL trace store: one file per session under ``data/traces/``.
-
-JSONL is naturally append-only, human-readable, git-diffable, and trivially loaded
-into pandas for the Phase 8 metric export.
-"""
+"""Append-only JSONL trace store: one file per session under ``data/traces/``."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -19,7 +15,6 @@ class JsonlTraceStore:
         return self.traces_dir / f"{session_id}.jsonl"
 
     def append(self, event: TraceEvent) -> None:
-        # Append + flush each event so a crash never loses prior events.
         with open(self.path(event.session_id), "a", encoding="utf-8") as f:
             f.write(event.to_json() + "\n")
 
@@ -34,6 +29,18 @@ class JsonlTraceStore:
                 if line:
                     events.append(TraceEvent.from_json(line))
         return events
+
+    def load_first(self, session_id: str) -> TraceEvent | None:
+        """Read ONLY the first event (``session_started``)."""
+        path = self.path(session_id)
+        if not path.exists():
+            return None
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    return TraceEvent.from_json(line)
+        return None
 
     def list_sessions(self) -> list[str]:
         return sorted(p.stem for p in self.traces_dir.glob("*.jsonl"))

@@ -1,9 +1,4 @@
-"""Sample introductory-Python tasks for the Socratic tutor.
-
-Each task ships a deliberately BUGGY starter so the tutor has something real to
-work with from the first turn. ``tests`` (optional) is appended after the
-learner's code when running, so the tutor sees pass/fail output as ground truth.
-"""
+"""Sample introductory-Python tasks for the Socratic tutor."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -15,7 +10,7 @@ class Task:
     title: str
     statement: str
     starter_code: str
-    tests: str = ""  # appended after the learner's code when running
+    tests: str = ""
 
 
 FACTORIAL = Task(
@@ -27,7 +22,7 @@ FACTORIAL = Task(
     ),
     starter_code=(
         "def factorial(n):\n"
-        "    result = 0\n"  
+        "    result = 0\n"
         "    for i in range(1, n + 1):\n"
         "        result = result * i\n"
         "    return result\n"
@@ -50,7 +45,7 @@ COUNT_VOWELS = Task(
         "def count_vowels(s):\n"
         "    count = 0\n"
         "    for ch in s:\n"
-        "        if ch in 'aeiou':\n" 
+        "        if ch in 'aeiou':\n"
         "            count += 1\n"
         "    return count\n"
     ),

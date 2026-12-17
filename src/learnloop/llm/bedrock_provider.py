@@ -1,23 +1,4 @@
-"""Amazon Bedrock implementation of ``LLMProvider`` with client-side fallback.
-
-Opus 4.6 and Sonnet 4.6 live on two different Bedrock surfaces, so each is wrapped
-in a ``_Backend`` (one SDK client + one model id):
-
-  * Opus 4.6  -> the "Claude in Amazon Bedrock" (Mantle) endpoint, via
-                 ``AnthropicBedrockMantle``, model id ``anthropic.claude-opus-4-8``.
-  * Sonnet 4.6 -> the legacy InvokeModel endpoint, via ``AnthropicBedrock``,
-                  model id ``global.anthropic.claude-sonnet-4-6``.
-
-Both expose the same Messages API (``client.messages.create``). The backends are
-chained: the primary is tried first, and on any API error we fall back to the
-next one. Bedrock has no server-side fallback, so this client-side chain is the
-supported pattern.
-
-Credentials and region come from the standard AWS chain (env vars
-``AWS_ACCESS_KEY_ID`` / ``AWS_SECRET_ACCESS_KEY`` / ``AWS_SESSION_TOKEN`` or
-``~/.aws/credentials``). ``aws_region`` is passed explicitly because the Bedrock
-SDK does not read the region from ``~/.aws/config``.
-"""
+"""Amazon Bedrock implementation of ``LLMProvider`` with client-side fallback."""
 from __future__ import annotations
 
 import logging
@@ -78,12 +59,11 @@ class BedrockProvider(LLMProvider):
 
     def __init__(self, settings: Settings):
         self._settings = settings
-        # Primary first, then fallback(s).
         self._chain = [
             _Backend(settings.primary_backend, settings.model, settings.aws_region),
             _Backend(settings.fallback_backend, settings.fallback_model, settings.aws_region),
         ]
-        self.model = settings.model  # the primary, for reporting
+        self.model = settings.model
 
     def complete(
         self,
@@ -124,7 +104,7 @@ class BedrockProvider(LLMProvider):
                     be.backend,
                     be.model,
                     exc,
-                    " — falling back" if has_more else "",
+                    ", falling back" if has_more else "",
                 )
                 continue
 

@@ -1,0 +1,33 @@
+# Evidence file for P21
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P21 (group 8), took part in 1 session(s): G8-M5 [medium]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 10 (8 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 2
+  code runs triggered          : 3
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 42%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  M5: 0 of 6 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • We have a brief about study hours and test scores and it wants covariance and a correlation coefficient out of the same function, and we are not allowed to use the statistics module for any of it. None of us has written this from scratch before. Where should we start with the ave
+  • The board's open question is exactly this: the tutor's ten students are her whole class, so should we divide by n or by n-1? You just told Lakshmi either is fine as long as we're consistent, but the brief is asking us to pick. I want your actual position, not both sides — which o
+  • There are three sub-goals on the board and three of us. Who should take which one, and why that person for that one? None of us has done statistics in code before so I'm not sure it matters, but I'd rather you suggested it than us just grabbing whatever.
+  • Three of our six checks failed. The first two are fine but then it says 78.5 when it wanted 73.4, and on the second set of numbers it says 160.0 and 190.0 when it wanted 3.0 and 30.0. What is the error telling us?
+  • We are doing Covariance Between Study Hours and Test Scores Pearson Correlation Coefficient that has been told to do in class
+  • I've only done small python things, loops and lists, nothing with maths in it
+  • I think all six will pass, it's just adding up a list and dividing
+  • I'll go first, I've put my bit in the editor, running it now
+  • I'm lost.
+  • hii guys

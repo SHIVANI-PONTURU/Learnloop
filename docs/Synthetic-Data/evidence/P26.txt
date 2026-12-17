@@ -1,0 +1,38 @@
+# Evidence file for P26
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P26 (group 10), took part in 3 session(s): G10-E2 [easy], G10-M2 [medium], G10-H2 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 15 (12 substantive, 1 bare acknowledgements, the rest ordinary)
+  code edits made              : 6
+  code runs triggered          : 5
+  hint requests                : 0
+  times they told the studio it was wrong : 5
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 5
+  share of the group's substance-weighted work: 58%, 32%, 40%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E2: 5 of 5 hidden cases passed
+  M2: 1 of 4 hidden cases passed
+  H2: 2 of 4 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • open question, take a side with a percentage rather than listing both: should the output preserve the order the words arrived in, or be sorted? Sorting looks tidier and destroys information. Which would you ship?
+  • roughly how many times does this code look at each character of a 10,000-character string, and how does that compare with the sliding window you are hinting at?
+  • I disagree. The printed output matches the expected grouping exactly, so saying the key is wrong is not supported by the run.
+  • roughly how many operations does this do on a 10-digit number, and how does the string version compare in memory?
+  • roughly how many operations does this do on 10,000 words of average length 8, and which part dominates?
+  • that's wrong, I disagree with that, we would not ship it that way
+  • can you assign the tasks based on the inforamation you have on us
+  • We've gone quiet, any suggestions for our next step?
+  • I am fine with functrions, loops, and conditionals
+  • all of our test cases pass now. are we done?
+  • heyy
+  • yeah
+  • hey

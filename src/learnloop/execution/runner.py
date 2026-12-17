@@ -1,13 +1,4 @@
-"""Minimal Python code runner for LearnLoop.
-
-⚠️  TEMPORARY / NOT ISOLATED.  This runs code in a subprocess on the host with
-only a timeout and a throwaway working directory. It is enough to let the Phase 1
-tutor ground its claims in REAL execution output, but it provides NO security
-isolation. **Phase 3 replaces it** with a network-isolated, resource-capped
-sandbox (the proposal's §4.9 — untrusted code must be treated as hostile). Do not
-run untrusted third-party code through this; in Phase 1 it runs the learner's own
-intro-Python code on a single machine.
-"""
+"""Minimal Python code runner for LearnLoop."""
 from __future__ import annotations
 
 import subprocess
@@ -18,14 +9,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_TIMEOUT_S = 5.0
-_MAX_CAPTURE = 8000  # truncate very long output so it never floods the prompt
+_MAX_CAPTURE = 8000
 
 
 @dataclass
 class ExecutionResult:
     stdout: str
     stderr: str
-    returncode: int | None  # None when it timed out
+    returncode: int | None
     timed_out: bool
     duration_s: float
 
@@ -65,12 +56,7 @@ def run_python(
     stdin: str = "",
     timeout_s: float = DEFAULT_TIMEOUT_S,
 ) -> ExecutionResult:
-    """Run ``code`` as a Python script in a subprocess. NOT sandboxed (see module note).
-
-    Returns an :class:`ExecutionResult` capturing stdout, stderr, exit code, and
-    whether it timed out. ``python -I`` is used for a little hardening (ignores
-    ``PYTHON*`` env vars and the user site-packages) — not a security boundary.
-    """
+    """Run ``code`` as a Python script in a subprocess. NOT sandboxed (see module note)."""
     start = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="learnloop_run_") as tmp:
         script = Path(tmp) / "main.py"
@@ -78,15 +64,14 @@ def run_python(
         try:
             proc = subprocess.run(
                 [sys.executable, "-I", str(script)],
-                input=stdin,
+                input=stdin.encode("utf-8"),
                 capture_output=True,
-                text=True,
                 timeout=timeout_s,
                 cwd=tmp,
             )
             return ExecutionResult(
-                stdout=_truncate(proc.stdout),
-                stderr=_truncate(proc.stderr),
+                stdout=_truncate(_as_text(proc.stdout)),
+                stderr=_truncate(_as_text(proc.stderr)),
                 returncode=proc.returncode,
                 timed_out=False,
                 duration_s=time.monotonic() - start,

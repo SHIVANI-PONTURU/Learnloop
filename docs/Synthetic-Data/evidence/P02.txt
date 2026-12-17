@@ -1,0 +1,38 @@
+# Evidence file for P02
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P02 (group 1), took part in 2 session(s): G1-E3 [easy], G1-M4 [medium]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 25 (23 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 16
+  code runs triggered          : 10
+  hint requests                : 1
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 3
+  share of the group's substance-weighted work: 37%, 68%  (an equal split would be 50%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  E3: 7 of 7 hidden cases passed
+  M4: 6 of 6 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • I think using assertions would be a good idea because they will tell us immediately if a test case fails. I will start with the dictionary and the loop, and then we can run Hari's test cases against it.
+  • I have written some Python functions before and I have used dictionaries a little. I am okay with working on the conversion logic. I am less confident with building the CLI part.
+  • I am happy to work on the keypad mapping and basic structure first. I am okay with loops and dictionaries. I would rather not take the recursive part initially.
+  • Yes, that sounds good to me. I can take S1 and work on the conversion logic first. I can also help with S3 after we get the main logic working. I have taken it
+  • I checked the output and it looks like every letter from 7 is combined with every letter from 9. So the total number of combinations matches what I expected.
+  • I think "234" should start with combinations using a, b and c from the first digit, then each of those should combine with the letters from the next digits.
+  • That is a good point. If someone enters lowercase letters, the current version may fail. Should we convert the input to uppercase before processing it?
+  • I think we need to check if there is a next symbol first. Then we need to check if the next symbol has a larger value than the current symbol.
+  • Okay, that makes sense. Hari will add the CLI wrapper and I will review it. After that, I think we will have completed all the requirements.
+  • Yes, I think we need to build combinations step by step. The first digit creates the starting combinations, and the next digit expands them.
+  • I understand the dictionary mapping. I am a little less clear about the subtract or add decision. Can we walk through MCMXCIV step by step?
+  • At the moment we process one digit at a time. I think we need to keep partial combinations and extend them when we see the next digit.
+  • Yes, I agree. Before we add the CLI, is there anything in the conversion function that you would still test or question?
+  • I also notice we wrote mappingresult.append(ch) together. I expected us to loop through letters from the mapping first.

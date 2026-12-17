@@ -1,0 +1,37 @@
+# Evidence file for P14
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P14 (group 5), took part in 1 session(s): G5-H6 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 34 (31 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 5
+  code runs triggered          : 4
+  hint requests                : 0
+  times they told the studio it was wrong : 7
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 1
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 30%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H6: 6 of 9 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • I own the testing part. what should a test actually check for this problem, apart from counting how many boards come back? I am not sure whether comparing the boards themselves is worth doing or if the count is enough.
+  • back to the open question from the start. one board that we undo, or a fresh board each level? we have working code now. I want your actual position with a percentage, and what would change your mind.
+  • can you point me to two links or a tutorial on how backtracking works for this kind of board problem? I want something I can read while we write, because I have only done tests before and not this.
+  • that's not right, you said there are 92 valid arrangements for 4 queens and then at the end you said 4 queens has exactly 2. I was expecting 2 as well. I think 92 is the number for the 8 by 8 one.
+  • I have written small test scripts before with prints, so I can take the testing side. I do not really know what the answer is supposed to look like though, a grid or a list of strings.
+  • I don't think that's right. you said the boards come back as strings but the output shows lists of single letters. the brief asked for strings.
+  • that's not right. n=6 is 18 against 4, that is 14 extra not one. and the line after place is just return results, nothing adds a board there.
+  • I don't think that's right. a knight cannot attack five rows away at all, it only moves two rows. so that example does not show anything.
+  • now that we have working code, roughly how much work does it do on an 8 by 8 compared to a 4 by 4? is it much worse than double?
+  • so the answer is a list of boards and each board is a list of strings. I will write the tests to compare against that shape
+  • I can draft the tests. so far I have n=1 gives 1 board, n=4 gives 2 boards, n=5 I do not know yet. I will look that one up.
+  • we copied the board before saving it and the boards are still all dots. which part of that copy is not doing what we think?
+  • we have a bit of time left. who should take what for the last few minutes, tidying the global and adding the bigger tests?
+  • tests will be n=1, n=2, n=3, n=4, n=5 and I will also check the actual boards for n=4 not just how many.

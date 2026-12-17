@@ -1,0 +1,37 @@
+# Evidence file for P08
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P08 (group 3), took part in 1 session(s): G3-H4 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 15 (14 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 2
+  code runs triggered          : 2
+  hint requests                : 0
+  times they told the studio it was wrong : 0
+  requests that the studio just solve it  : 0
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 22%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H4: 4 of 4 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • I added my S2 validation function below Pavan's code to check if a number can go in a cell. But when I test putting '4' in (0, 2), it gives True. When I test putting '5' at (4, 2), it gives True even though '5' is already in row 0 column 0, wait, no, let me test row 4.
+  • We refactored is_valid to convert num to str once at the top. The code runs cleanly and outputs Solved: True. All three sub-goals (S1, S2, and S3) are complete and integrated!
+  • Oh, the Critic is right! Inside is_valid, we do str(num) in the row/col loop and again in the 3x3 box loop. We can just set num_str = str(num) at the very top of is_valid!
+  • Oh! That's why the board stays filled when it finds a solution, but if all 9 numbers fail, it moves past the loop to reset the cell back to "." before returning False!
+  • The Critic is right! Inside is_valid, we were converting str(num) repeatedly. I'm updating my S2 function to convert num to a string once at the top so it's cleaner.
+  • That's actually a great idea! Let's test a second LeetCode board to be 100% sure our logic isn't accidentally tied to the specific dot layout of the first board
+  • can you explain in simple terms what the problem is actually asking us to do with the sudoku board? Also, we have taken the tasks
+  • we think our 3x3 box check in is_valid is checking the wrong coordinates, which range should we be using for the sub-box?
+  • I refactored is_valid to convert num to str once at the top. Does this fulfill the optimization suggestion for S2?
+  • Wait, if you copy the board locally, doesn't the parent call lose all the changes made by the recursive calls?
+  • Wait, if it succeeds, shouldn't you keep the digit? Why are you resetting it when solve_sudoku returns True?
+  • I have done basic python loops before, but I don't know much about recursion or grid problems.
+  • Did you reset the dots back when a number doesn't work?
+  • guide us on how to start the project

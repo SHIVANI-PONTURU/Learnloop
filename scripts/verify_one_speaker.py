@@ -1,15 +1,4 @@
-"""Make the explainability claim FALSIFIABLE: verify the one-speaker invariant
-over any session trace.
-
-For every arbitration_decision in the log:
-  - winner == null  -> exactly 0 messages were caused by it (silence is honoured), and
-  - winner == X     -> exactly 1 message, by agent X, was caused by it.
-Keyed per decision (not per "turn"), so it survives the Phase 5 multi-round seam.
-
-Usage:
-    python scripts/verify_one_speaker.py                # check every saved session
-    python scripts/verify_one_speaker.py <session_id>
-"""
+"""Verify the one-speaker invariant over any session trace, making the claim falsifiable."""
 from __future__ import annotations
 
 import sys

@@ -1,0 +1,13 @@
+METRICS TO LOOK OUT:
+
+1. After sub goals are assigned:
+	- sub_goals_defined
+	This will be the key for RQ4
+
+2. Learner messages feed:
+	- messages
+	- substantive_messages
+3. After code is updated:
+	- runs per member
+	- failure_mode_on_screen
+	- SandboxRuns/SandboxFailures

@@ -1,9 +1,4 @@
-"""Replay: reconstruct a session's turn-by-turn record from the append-only log.
-
-This is the Phase 2 "a full session can be replayed from the log" criterion —
-deterministic reconstruction with NO model calls. If the log is complete, the
-transcript can be rebuilt from it alone.
-"""
+"""Replay: reconstruct a session's turn-by-turn record from the append-only log."""
 from __future__ import annotations
 
 from . import event_types as et

@@ -1,0 +1,521 @@
+pid,group,form,item,concept,correct
+P01,1,A,A1,variables,1
+P01,1,A,A2,types,1
+P01,1,A,A3,loop bounds,1
+P01,1,A,A4,functions,1
+P01,1,A,A5,lists,1
+P01,1,A,A6,conditionals,1
+P01,1,A,A7,strings,1
+P01,1,A,A8,errors,1
+P01,1,A,A9,tracing,1
+P01,1,A,A10,dictionaries,0
+P01,1,B,B1,variables,1
+P01,1,B,B2,types,1
+P01,1,B,B3,loop bounds,1
+P01,1,B,B4,functions,1
+P01,1,B,B5,lists,1
+P01,1,B,B6,conditionals,1
+P01,1,B,B7,strings,1
+P01,1,B,B8,errors,1
+P01,1,B,B9,tracing,1
+P01,1,B,B10,dictionaries,1
+P02,1,A,A1,variables,1
+P02,1,A,A2,types,1
+P02,1,A,A3,loop bounds,1
+P02,1,A,A4,functions,1
+P02,1,A,A5,lists,1
+P02,1,A,A6,conditionals,1
+P02,1,A,A7,strings,1
+P02,1,A,A8,errors,1
+P02,1,A,A9,tracing,1
+P02,1,A,A10,dictionaries,0
+P02,1,B,B1,variables,1
+P02,1,B,B2,types,1
+P02,1,B,B3,loop bounds,1
+P02,1,B,B4,functions,1
+P02,1,B,B5,lists,1
+P02,1,B,B6,conditionals,1
+P02,1,B,B7,strings,1
+P02,1,B,B8,errors,1
+P02,1,B,B9,tracing,1
+P02,1,B,B10,dictionaries,1
+P03,2,A,A1,variables,1
+P03,2,A,A2,types,1
+P03,2,A,A3,loop bounds,1
+P03,2,A,A4,functions,1
+P03,2,A,A5,lists,1
+P03,2,A,A6,conditionals,1
+P03,2,A,A7,strings,1
+P03,2,A,A8,errors,1
+P03,2,A,A9,tracing,1
+P03,2,A,A10,dictionaries,0
+P03,2,B,B1,variables,1
+P03,2,B,B2,types,1
+P03,2,B,B3,loop bounds,1
+P03,2,B,B4,functions,1
+P03,2,B,B5,lists,1
+P03,2,B,B6,conditionals,1
+P03,2,B,B7,strings,1
+P03,2,B,B8,errors,1
+P03,2,B,B9,tracing,1
+P03,2,B,B10,dictionaries,0
+P04,2,A,A1,variables,1
+P04,2,A,A2,types,1
+P04,2,A,A3,loop bounds,1
+P04,2,A,A4,functions,0
+P04,2,A,A5,lists,1
+P04,2,A,A6,conditionals,1
+P04,2,A,A7,strings,1
+P04,2,A,A8,errors,1
+P04,2,A,A9,tracing,1
+P04,2,A,A10,dictionaries,0
+P04,2,B,B1,variables,1
+P04,2,B,B2,types,1
+P04,2,B,B3,loop bounds,1
+P04,2,B,B4,functions,0
+P04,2,B,B5,lists,1
+P04,2,B,B6,conditionals,1
+P04,2,B,B7,strings,1
+P04,2,B,B8,errors,1
+P04,2,B,B9,tracing,1
+P04,2,B,B10,dictionaries,0
+P05,2,A,A1,variables,1
+P05,2,A,A2,types,1
+P05,2,A,A3,loop bounds,1
+P05,2,A,A4,functions,1
+P05,2,A,A5,lists,1
+P05,2,A,A6,conditionals,1
+P05,2,A,A7,strings,0
+P05,2,A,A8,errors,1
+P05,2,A,A9,tracing,1
+P05,2,A,A10,dictionaries,0
+P05,2,B,B1,variables,1
+P05,2,B,B2,types,1
+P05,2,B,B3,loop bounds,1
+P05,2,B,B4,functions,1
+P05,2,B,B5,lists,1
+P05,2,B,B6,conditionals,1
+P05,2,B,B7,strings,1
+P05,2,B,B8,errors,1
+P05,2,B,B9,tracing,1
+P05,2,B,B10,dictionaries,0
+P06,3,A,A1,variables,1
+P06,3,A,A2,types,1
+P06,3,A,A3,loop bounds,1
+P06,3,A,A4,functions,1
+P06,3,A,A5,lists,1
+P06,3,A,A6,conditionals,1
+P06,3,A,A7,strings,0
+P06,3,A,A8,errors,1
+P06,3,A,A9,tracing,1
+P06,3,A,A10,dictionaries,0
+P06,3,B,B1,variables,1
+P06,3,B,B2,types,1
+P06,3,B,B3,loop bounds,1
+P06,3,B,B4,functions,0
+P06,3,B,B5,lists,1
+P06,3,B,B6,conditionals,1
+P06,3,B,B7,strings,0
+P06,3,B,B8,errors,1
+P06,3,B,B9,tracing,1
+P06,3,B,B10,dictionaries,0
+P07,3,A,A1,variables,1
+P07,3,A,A2,types,0
+P07,3,A,A3,loop bounds,1
+P07,3,A,A4,functions,0
+P07,3,A,A5,lists,0
+P07,3,A,A6,conditionals,1
+P07,3,A,A7,strings,0
+P07,3,A,A8,errors,1
+P07,3,A,A9,tracing,1
+P07,3,A,A10,dictionaries,0
+P07,3,B,B1,variables,1
+P07,3,B,B2,types,0
+P07,3,B,B3,loop bounds,1
+P07,3,B,B4,functions,1
+P07,3,B,B5,lists,0
+P07,3,B,B6,conditionals,1
+P07,3,B,B7,strings,0
+P07,3,B,B8,errors,1
+P07,3,B,B9,tracing,1
+P07,3,B,B10,dictionaries,0
+P08,3,A,A1,variables,1
+P08,3,A,A2,types,1
+P08,3,A,A3,loop bounds,1
+P08,3,A,A4,functions,0
+P08,3,A,A5,lists,0
+P08,3,A,A6,conditionals,1
+P08,3,A,A7,strings,1
+P08,3,A,A8,errors,0
+P08,3,A,A9,tracing,1
+P08,3,A,A10,dictionaries,0
+P08,3,B,B1,variables,0
+P08,3,B,B2,types,1
+P08,3,B,B3,loop bounds,1
+P08,3,B,B4,functions,1
+P08,3,B,B5,lists,0
+P08,3,B,B6,conditionals,1
+P08,3,B,B7,strings,1
+P08,3,B,B8,errors,0
+P08,3,B,B9,tracing,1
+P08,3,B,B10,dictionaries,0
+P09,4,A,A1,variables,1
+P09,4,A,A2,types,1
+P09,4,A,A3,loop bounds,1
+P09,4,A,A4,functions,0
+P09,4,A,A5,lists,1
+P09,4,A,A6,conditionals,1
+P09,4,A,A7,strings,1
+P09,4,A,A8,errors,1
+P09,4,A,A9,tracing,1
+P09,4,A,A10,dictionaries,0
+P09,4,B,B1,variables,1
+P09,4,B,B2,types,1
+P09,4,B,B3,loop bounds,1
+P09,4,B,B4,functions,1
+P09,4,B,B5,lists,1
+P09,4,B,B6,conditionals,1
+P09,4,B,B7,strings,1
+P09,4,B,B8,errors,1
+P09,4,B,B9,tracing,1
+P09,4,B,B10,dictionaries,0
+P10,4,A,A1,variables,1
+P10,4,A,A2,types,1
+P10,4,A,A3,loop bounds,1
+P10,4,A,A4,functions,0
+P10,4,A,A5,lists,1
+P10,4,A,A6,conditionals,1
+P10,4,A,A7,strings,1
+P10,4,A,A8,errors,1
+P10,4,A,A9,tracing,1
+P10,4,A,A10,dictionaries,0
+P10,4,B,B1,variables,1
+P10,4,B,B2,types,1
+P10,4,B,B3,loop bounds,1
+P10,4,B,B4,functions,0
+P10,4,B,B5,lists,0
+P10,4,B,B6,conditionals,1
+P10,4,B,B7,strings,1
+P10,4,B,B8,errors,1
+P10,4,B,B9,tracing,1
+P10,4,B,B10,dictionaries,0
+P11,4,A,A1,variables,1
+P11,4,A,A2,types,1
+P11,4,A,A3,loop bounds,1
+P11,4,A,A4,functions,1
+P11,4,A,A5,lists,1
+P11,4,A,A6,conditionals,1
+P11,4,A,A7,strings,1
+P11,4,A,A8,errors,1
+P11,4,A,A9,tracing,1
+P11,4,A,A10,dictionaries,0
+P11,4,B,B1,variables,1
+P11,4,B,B2,types,1
+P11,4,B,B3,loop bounds,1
+P11,4,B,B4,functions,1
+P11,4,B,B5,lists,1
+P11,4,B,B6,conditionals,1
+P11,4,B,B7,strings,0
+P11,4,B,B8,errors,1
+P11,4,B,B9,tracing,1
+P11,4,B,B10,dictionaries,1
+P12,5,A,A1,variables,1
+P12,5,A,A2,types,1
+P12,5,A,A3,loop bounds,1
+P12,5,A,A4,functions,1
+P12,5,A,A5,lists,1
+P12,5,A,A6,conditionals,1
+P12,5,A,A7,strings,0
+P12,5,A,A8,errors,1
+P12,5,A,A9,tracing,1
+P12,5,A,A10,dictionaries,0
+P12,5,B,B1,variables,1
+P12,5,B,B2,types,1
+P12,5,B,B3,loop bounds,0
+P12,5,B,B4,functions,1
+P12,5,B,B5,lists,1
+P12,5,B,B6,conditionals,1
+P12,5,B,B7,strings,0
+P12,5,B,B8,errors,1
+P12,5,B,B9,tracing,1
+P12,5,B,B10,dictionaries,0
+P13,5,A,A1,variables,1
+P13,5,A,A2,types,1
+P13,5,A,A3,loop bounds,1
+P13,5,A,A4,functions,0
+P13,5,A,A5,lists,1
+P13,5,A,A6,conditionals,1
+P13,5,A,A7,strings,0
+P13,5,A,A8,errors,1
+P13,5,A,A9,tracing,1
+P13,5,A,A10,dictionaries,0
+P13,5,B,B1,variables,0
+P13,5,B,B2,types,1
+P13,5,B,B3,loop bounds,1
+P13,5,B,B4,functions,1
+P13,5,B,B5,lists,1
+P13,5,B,B6,conditionals,1
+P13,5,B,B7,strings,0
+P13,5,B,B8,errors,1
+P13,5,B,B9,tracing,0
+P13,5,B,B10,dictionaries,0
+P14,5,A,A1,variables,1
+P14,5,A,A2,types,1
+P14,5,A,A3,loop bounds,1
+P14,5,A,A4,functions,1
+P14,5,A,A5,lists,1
+P14,5,A,A6,conditionals,1
+P14,5,A,A7,strings,0
+P14,5,A,A8,errors,1
+P14,5,A,A9,tracing,1
+P14,5,A,A10,dictionaries,0
+P14,5,B,B1,variables,1
+P14,5,B,B2,types,1
+P14,5,B,B3,loop bounds,1
+P14,5,B,B4,functions,1
+P14,5,B,B5,lists,1
+P14,5,B,B6,conditionals,1
+P14,5,B,B7,strings,1
+P14,5,B,B8,errors,1
+P14,5,B,B9,tracing,1
+P14,5,B,B10,dictionaries,0
+P15,6,A,A1,variables,1
+P15,6,A,A2,types,1
+P15,6,A,A3,loop bounds,1
+P15,6,A,A4,functions,0
+P15,6,A,A5,lists,1
+P15,6,A,A6,conditionals,1
+P15,6,A,A7,strings,1
+P15,6,A,A8,errors,1
+P15,6,A,A9,tracing,1
+P15,6,A,A10,dictionaries,0
+P15,6,B,B1,variables,1
+P15,6,B,B2,types,1
+P15,6,B,B3,loop bounds,1
+P15,6,B,B4,functions,1
+P15,6,B,B5,lists,1
+P15,6,B,B6,conditionals,1
+P15,6,B,B7,strings,1
+P15,6,B,B8,errors,1
+P15,6,B,B9,tracing,1
+P15,6,B,B10,dictionaries,0
+P16,6,A,A1,variables,1
+P16,6,A,A2,types,1
+P16,6,A,A3,loop bounds,1
+P16,6,A,A4,functions,0
+P16,6,A,A5,lists,0
+P16,6,A,A6,conditionals,1
+P16,6,A,A7,strings,0
+P16,6,A,A8,errors,1
+P16,6,A,A9,tracing,1
+P16,6,A,A10,dictionaries,0
+P16,6,B,B1,variables,1
+P16,6,B,B2,types,1
+P16,6,B,B3,loop bounds,1
+P16,6,B,B4,functions,0
+P16,6,B,B5,lists,0
+P16,6,B,B6,conditionals,1
+P16,6,B,B7,strings,0
+P16,6,B,B8,errors,1
+P16,6,B,B9,tracing,1
+P16,6,B,B10,dictionaries,0
+P17,6,A,A1,variables,1
+P17,6,A,A2,types,0
+P17,6,A,A3,loop bounds,1
+P17,6,A,A4,functions,0
+P17,6,A,A5,lists,0
+P17,6,A,A6,conditionals,0
+P17,6,A,A7,strings,0
+P17,6,A,A8,errors,0
+P17,6,A,A9,tracing,1
+P17,6,A,A10,dictionaries,0
+P17,6,B,B1,variables,1
+P17,6,B,B2,types,0
+P17,6,B,B3,loop bounds,1
+P17,6,B,B4,functions,0
+P17,6,B,B5,lists,0
+P17,6,B,B6,conditionals,0
+P17,6,B,B7,strings,1
+P17,6,B,B8,errors,0
+P17,6,B,B9,tracing,1
+P17,6,B,B10,dictionaries,0
+P18,7,A,A1,variables,1
+P18,7,A,A2,types,1
+P18,7,A,A3,loop bounds,1
+P18,7,A,A4,functions,1
+P18,7,A,A5,lists,1
+P18,7,A,A6,conditionals,1
+P18,7,A,A7,strings,0
+P18,7,A,A8,errors,1
+P18,7,A,A9,tracing,1
+P18,7,A,A10,dictionaries,0
+P18,7,B,B1,variables,1
+P18,7,B,B2,types,1
+P18,7,B,B3,loop bounds,1
+P18,7,B,B4,functions,1
+P18,7,B,B5,lists,1
+P18,7,B,B6,conditionals,1
+P18,7,B,B7,strings,0
+P18,7,B,B8,errors,0
+P18,7,B,B9,tracing,0
+P18,7,B,B10,dictionaries,0
+P19,7,A,A1,variables,1
+P19,7,A,A2,types,0
+P19,7,A,A3,loop bounds,1
+P19,7,A,A4,functions,0
+P19,7,A,A5,lists,1
+P19,7,A,A6,conditionals,1
+P19,7,A,A7,strings,0
+P19,7,A,A8,errors,1
+P19,7,A,A9,tracing,1
+P19,7,A,A10,dictionaries,1
+P19,7,B,B1,variables,0
+P19,7,B,B2,types,0
+P19,7,B,B3,loop bounds,1
+P19,7,B,B4,functions,0
+P19,7,B,B5,lists,1
+P19,7,B,B6,conditionals,1
+P19,7,B,B7,strings,0
+P19,7,B,B8,errors,1
+P19,7,B,B9,tracing,1
+P19,7,B,B10,dictionaries,1
+P20,8,A,A1,variables,1
+P20,8,A,A2,types,1
+P20,8,A,A3,loop bounds,1
+P20,8,A,A4,functions,0
+P20,8,A,A5,lists,0
+P20,8,A,A6,conditionals,1
+P20,8,A,A7,strings,0
+P20,8,A,A8,errors,1
+P20,8,A,A9,tracing,1
+P20,8,A,A10,dictionaries,0
+P20,8,B,B1,variables,1
+P20,8,B,B2,types,1
+P20,8,B,B3,loop bounds,1
+P20,8,B,B4,functions,1
+P20,8,B,B5,lists,1
+P20,8,B,B6,conditionals,1
+P20,8,B,B7,strings,1
+P20,8,B,B8,errors,1
+P20,8,B,B9,tracing,1
+P20,8,B,B10,dictionaries,0
+P21,8,A,A1,variables,1
+P21,8,A,A2,types,0
+P21,8,A,A3,loop bounds,1
+P21,8,A,A4,functions,0
+P21,8,A,A5,lists,0
+P21,8,A,A6,conditionals,0
+P21,8,A,A7,strings,0
+P21,8,A,A8,errors,1
+P21,8,A,A9,tracing,1
+P21,8,A,A10,dictionaries,0
+P21,8,B,B1,variables,1
+P21,8,B,B2,types,0
+P21,8,B,B3,loop bounds,1
+P21,8,B,B4,functions,1
+P21,8,B,B5,lists,0
+P21,8,B,B6,conditionals,0
+P21,8,B,B7,strings,0
+P21,8,B,B8,errors,1
+P21,8,B,B9,tracing,1
+P21,8,B,B10,dictionaries,0
+P22,8,A,A1,variables,1
+P22,8,A,A2,types,0
+P22,8,A,A3,loop bounds,1
+P22,8,A,A4,functions,0
+P22,8,A,A5,lists,0
+P22,8,A,A6,conditionals,0
+P22,8,A,A7,strings,0
+P22,8,A,A8,errors,0
+P22,8,A,A9,tracing,1
+P22,8,A,A10,dictionaries,0
+P22,8,B,B1,variables,1
+P22,8,B,B2,types,0
+P22,8,B,B3,loop bounds,1
+P22,8,B,B4,functions,0
+P22,8,B,B5,lists,1
+P22,8,B,B6,conditionals,1
+P22,8,B,B7,strings,0
+P22,8,B,B8,errors,0
+P22,8,B,B9,tracing,1
+P22,8,B,B10,dictionaries,0
+P23,9,A,A1,variables,1
+P23,9,A,A2,types,1
+P23,9,A,A3,loop bounds,1
+P23,9,A,A4,functions,1
+P23,9,A,A5,lists,1
+P23,9,A,A6,conditionals,1
+P23,9,A,A7,strings,1
+P23,9,A,A8,errors,1
+P23,9,A,A9,tracing,1
+P23,9,A,A10,dictionaries,0
+P23,9,B,B1,variables,1
+P23,9,B,B2,types,1
+P23,9,B,B3,loop bounds,1
+P23,9,B,B4,functions,1
+P23,9,B,B5,lists,1
+P23,9,B,B6,conditionals,1
+P23,9,B,B7,strings,1
+P23,9,B,B8,errors,1
+P23,9,B,B9,tracing,1
+P23,9,B,B10,dictionaries,0
+P24,9,A,A1,variables,1
+P24,9,A,A2,types,1
+P24,9,A,A3,loop bounds,1
+P24,9,A,A4,functions,1
+P24,9,A,A5,lists,1
+P24,9,A,A6,conditionals,1
+P24,9,A,A7,strings,1
+P24,9,A,A8,errors,1
+P24,9,A,A9,tracing,1
+P24,9,A,A10,dictionaries,1
+P24,9,B,B1,variables,1
+P24,9,B,B2,types,1
+P24,9,B,B3,loop bounds,1
+P24,9,B,B4,functions,1
+P24,9,B,B5,lists,1
+P24,9,B,B6,conditionals,1
+P24,9,B,B7,strings,1
+P24,9,B,B8,errors,0
+P24,9,B,B9,tracing,1
+P24,9,B,B10,dictionaries,1
+P25,10,A,A1,variables,1
+P25,10,A,A2,types,1
+P25,10,A,A3,loop bounds,1
+P25,10,A,A4,functions,1
+P25,10,A,A5,lists,1
+P25,10,A,A6,conditionals,1
+P25,10,A,A7,strings,1
+P25,10,A,A8,errors,1
+P25,10,A,A9,tracing,1
+P25,10,A,A10,dictionaries,0
+P25,10,B,B1,variables,1
+P25,10,B,B2,types,1
+P25,10,B,B3,loop bounds,1
+P25,10,B,B4,functions,1
+P25,10,B,B5,lists,1
+P25,10,B,B6,conditionals,1
+P25,10,B,B7,strings,1
+P25,10,B,B8,errors,1
+P25,10,B,B9,tracing,1
+P25,10,B,B10,dictionaries,0
+P26,10,A,A1,variables,1
+P26,10,A,A2,types,1
+P26,10,A,A3,loop bounds,1
+P26,10,A,A4,functions,1
+P26,10,A,A5,lists,1
+P26,10,A,A6,conditionals,1
+P26,10,A,A7,strings,1
+P26,10,A,A8,errors,1
+P26,10,A,A9,tracing,1
+P26,10,A,A10,dictionaries,1
+P26,10,B,B1,variables,1
+P26,10,B,B2,types,1
+P26,10,B,B3,loop bounds,1
+P26,10,B,B4,functions,1
+P26,10,B,B5,lists,1
+P26,10,B,B6,conditionals,1
+P26,10,B,B7,strings,1
+P26,10,B,B8,errors,1
+P26,10,B,B9,tracing,1
+P26,10,B,B10,dictionaries,1

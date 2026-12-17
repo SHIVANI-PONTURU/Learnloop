@@ -1,9 +1,4 @@
-"""Phase 3 tests for the sandbox layer. Docker-independent — no daemon needed.
-
-The Docker backend's *containment* is validated separately by
-scripts/validate_sandbox.py (which needs Docker running); these unit tests cover
-the factory wiring and the host-side subprocess backend only.
-"""
+"""Phase 3 tests for the sandbox layer. Docker-independent, no daemon needed."""
 import pytest
 
 from learnloop.config import Settings
@@ -25,7 +20,6 @@ def test_unknown_sandbox_raises():
 
 
 def test_subprocess_sandbox_runs_code():
-    # The subprocess backend executes on the host, so this needs no Docker.
     r = SubprocessSandbox(Settings()).run("print(6 * 7)")
     assert r.ok
     assert r.stdout.strip() == "42"

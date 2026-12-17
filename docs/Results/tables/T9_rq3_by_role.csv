@@ -1,0 +1,5 @@
+role,n,n_grounded,n_ungrounded,grounded,ungrounded,difference,comparison_exists
+critic,49,49,0,"24.5% [14.6, 38.1]",--,n/a,False
+debugger,21,21,0,"38.1% [20.8, 59.1]",--,n/a,False
+solver,48,48,0,"31.2% [19.9, 45.3]",--,n/a,False
+planner,54,10,44,"90.0% [59.6, 98.2]","88.6% [76.0, 95.0]","1.4% [-29.7, 16.4]",True

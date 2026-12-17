@@ -1,9 +1,4 @@
-"""The Tracer — the one object every component writes events to.
-
-It assigns a sequential id and a timestamp, then appends to the store. Components
-get back the new event's id so they can set ``caused_by`` on whatever they emit
-next, building the causal chain.
-"""
+"""The Tracer: the one object every component writes events to."""
 from __future__ import annotations
 
 from datetime import datetime, timezone

@@ -12,11 +12,23 @@ dependencies = [
     "pydantic>=2.5",
     "pydantic-settings>=2.1",
     "python-dotenv>=1.0",
+    "langgraph>=0.2.60",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
-web = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
+# The results pipeline. Only ``make_result_figures.py`` needs matplotlib; every
+# other analysis script is pure Python and stays that way on purpose, so the
+# numbers in the write-up can be recomputed on a machine with nothing installed.
+# Kept out of the core dependencies for the same reason: the engine does not
+# plot anything.
+analysis = ["matplotlib>=3.8"]
+web = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.1",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

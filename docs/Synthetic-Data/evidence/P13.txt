@@ -1,0 +1,37 @@
+# Evidence file for P13
+# Everything below is read from the append-only trace. This is the
+# entire input the instrument generator was given for this person.
+# The participant's display name is deliberately NOT included in the
+# prompt; only the behaviour and the words they typed.
+
+Participant P13 (group 5), took part in 1 session(s): G5-H6 [hard]
+
+OBSERVED BEHAVIOUR, summed across their session(s), read from the append-only trace:
+  messages sent                : 34 (28 substantive, 0 bare acknowledgements, the rest ordinary)
+  code edits made              : 17
+  code runs triggered          : 2
+  hint requests                : 1
+  times they told the studio it was wrong : 3
+  requests that the studio just solve it  : 1
+  code blocks copied from an agent        : 0
+  sub-goals they took ownership of        : 1
+  share of the group's substance-weighted work: 35%  (an equal split would be 33%)
+
+HOW THEIR GROUP'S FINAL CODE SCORED on tests they never saw:
+  H6: 6 of 9 hidden cases passed
+
+THINGS THEY ACTUALLY TYPED, verbatim from the trace:
+  • ok so the distance formula catches every diagonal, I will use that bit. but you also said earlier that checking early and pruning is what keeps it fast. I think the far rows are already handled, because when we put the queen in row 2 we already checked it against row 0, so by the
+  • here is my is_safe, I have not changed it since I wrote it: def is_safe(board, row, col): if col in cols_used: return False for r in range(max(0, row - 2), row): if col - (row - r) >= 0 and board[r][col - (row - r)] == "Q": return False if col + (row - r) < len(board) and board[r
+  • I have S2 so I will do the safe check. my plan is for each square look at the queens above it and see if any of them can reach it. I think only the nearest rows really matter for the diagonal, a queen five rows up is too far away to be on the same diagonal in practice.
+  • we have not written anything yet so this is just me wondering. if we have to find every arrangement, roughly how much work is that for the computer on a board like 8 by 8 compared to 4 by 4? is it double, or much worse than double?
+  • I own S2 which is the safety check. what should I do first for that part, and what exactly does it need to take in and give back so it fits with Madhan's part?
+  • if the pruning is what saves us, then checking fewer squares each time should make it faster. the queens far above should not matter much anyway.
+  • can you explain back to us in one paragraph what was actually wrong at the start and how we fixed it? we want to check we understood it.
+  • the every-arrangement part worries me. if we have to find all of them for a big board that sounds like a lot of work for the computer.
+  • I don't think that's right. the append line is about what the boards look like. it cannot be the reason we got 7 instead of 2.
+  • ok, no memory between calls, that is the bit I had wrong. every row above, every time. I will write it now.
+  • can you explain in simple words why our safe check is correct? I want to be sure I understand my own part.
+  • I am okay with if statements and comparing numbers, so the checking part sounds doable to me.
+  • which line is making n=4 give 7 instead of 2? I want to know where to look, not the fix.
+  • but the append thing makes the boards blank. it does not add extra boards does it.

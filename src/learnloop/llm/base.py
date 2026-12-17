@@ -1,21 +1,10 @@
-"""Provider-agnostic LLM interface.
-
-LearnLoop must stay swappable across model providers (Anthropic by default, with
-local Ollama or OpenAI available as fallback / comparison conditions). Every
-phase talks to this interface, never to a vendor SDK directly, so the
-orchestration code never hard-codes a provider.
-
-``LLMResponse`` deliberately captures the metadata the trace and the
-reproducibility report need: the model string the provider actually resolved to,
-the stop reason, token usage, and the untouched raw response.
-"""
+"""Provider-agnostic LLM interface."""
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
 
-# A chat message, e.g. {"role": "user", "content": "..."}.
 Message = dict[str, Any]
 
 
@@ -24,10 +13,10 @@ class LLMResponse:
     """Normalised result of a single completion across all providers."""
 
     text: str
-    model: str                       # the model string the provider actually used
+    model: str
     stop_reason: str | None = None
     usage: dict[str, int] = field(default_factory=dict)
-    raw: Any = None                  # untouched provider response, for the trace
+    raw: Any = None
 
 
 class LLMProvider(ABC):

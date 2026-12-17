@@ -1,25 +1,4 @@
-"""Phase 1 interactive REPL for the single Socratic tutor — now trace-instrumented.
-
-Run:
-    python scripts/tutor_cli.py
-
-Bring a task and your code attempt; the tutor guides you with questions, grounds
-its claims in the real run output, and only climbs toward a scaffold when you
-explicitly ask for more help (/hint). Every turn is written to an append-only
-trace under data/traces/, viewable with scripts/trace_view.py.
-
-Commands:
-    /tasks              list the built-in practice tasks
-    /task <id>          load a task (loads its starter code, runs it, tutor opens)
-    /code               enter/replace your code (finish with a line:  /end)
-    /run                re-run your current code and show the output
-    /show               show your current code and last run result
-    /hint               ask for the next hint (climbs the hint ladder one rung)
-    /reset              restart the current task from its starter code
-    /help               show this help
-    /quit               exit
-Anything else is sent to the tutor as a message.
-"""
+"""Phase 1 interactive REPL for the single Socratic tutor, now trace-instrumented."""
 from __future__ import annotations
 
 import logging
@@ -31,7 +10,7 @@ from learnloop.trace import JsonlTraceStore, Tracer, event_types as et, new_sess
 from learnloop.tutor import SocraticTutor
 from learnloop.tutor.prompts import HINT_LADDER
 
-BANNER = "LearnLoop — Socratic Tutor (Phase 1+2).  Type /help for commands, /quit to exit."
+BANNER = "LearnLoop: Socratic Tutor (Phase 1+2).  Type /help for commands, /quit to exit."
 
 
 def _print_result(tutor: SocraticTutor) -> None:
@@ -65,12 +44,12 @@ def _read_code_block() -> str:
 def _safe_ask(tutor: SocraticTutor, message: str) -> None:
     try:
         _print_tutor(tutor.ask(message))
-    except Exception as exc:  # noqa: BLE001 - surface any backend failure, keep the REPL alive
+    except Exception as exc:  # noqa: BLE001
         print(f"\n[tutor unavailable] {type(exc).__name__}: {exc}\n")
 
 
 def main() -> int:
-    try:  # model output / trace arrows may contain non-cp1252 chars
+    try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
@@ -111,7 +90,7 @@ def main() -> int:
             print(__doc__)
         elif raw == "/tasks":
             for tid, t in TASKS.items():
-                print(f"  {tid}: {t.title} — {t.statement.splitlines()[0]}")
+                print(f"  {tid}: {t.title} - {t.statement.splitlines()[0]}")
         elif raw.startswith("/task"):
             parts = raw.split(maxsplit=1)
             if len(parts) < 2 or parts[1] not in TASKS:
@@ -128,7 +107,7 @@ def main() -> int:
             print("Running your code...")
             tutor.run_code()
             _print_result(tutor)
-            _safe_ask(tutor, "I've updated my code and run it — here's where I'm at.")
+            _safe_ask(tutor, "I've updated my code and run it, here's where I'm at.")
         elif raw == "/run":
             if not tutor.code:
                 print("  No code yet. Use /code to enter some, or /task to load one.")

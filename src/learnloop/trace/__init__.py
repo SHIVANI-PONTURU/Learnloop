@@ -1,8 +1,4 @@
-"""The append-only trace — the spine of LearnLoop (proposal §4.10).
-
-One event structure for everything, logged with causal links; the single data
-source for every later metric.
-"""
+"""The append-only trace: the spine of LearnLoop (proposal §4.10)."""
 from . import event_types
 from .event import TraceEvent
 from .store import JsonlTraceStore

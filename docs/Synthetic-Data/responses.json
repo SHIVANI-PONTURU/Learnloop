@@ -1,0 +1,2040 @@
+{
+  "P01": {
+    "persona": "A student with some prior Python experience who is comfortable with basic string processing and testing but less familiar with CLI work and more complex algorithmic patterns; they were an active contributor, driving a majority of the substantive work across both sessions and showing clear reasoning about combinatorics and loop logic.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "strings",
+      "lists",
+      "tracing",
+      "functions"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 4,
+      "quality_0_2": 1,
+      "note": "Produced a working loop-based solution with reasonable naming but likely missed an edge case or two around empty input or boundary conditions.",
+      "total_0_8": 5
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 5,
+      "T3": 4,
+      "T4": 4,
+      "T5": 5,
+      "T6": 3,
+      "T7": 6,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 85
+    },
+    "i6_tlx": {
+      "MD": 60,
+      "PD": 10,
+      "TD": 35,
+      "PE": 15,
+      "EF": 55,
+      "FR": 20
+    },
+    "i7": {
+      "Q1": "Not really. I checked the output against what I expected a few times but it mostly matched.",
+      "Q2": "Mostly yes. I took more of the coding parts and my partner focused on other bits. Having clear sub-goals made it easier to split up.",
+      "Q3": "It asked questions that made me think through the logic myself instead of just giving the answer. The bit where I had to predict the number of combinations helped me understand the loop structure.",
+      "Q4": "A little. It responded to what I said I was comfortable with, like letting me take the combination part. But I don't think it tracked much beyond that.",
+      "Q5": "Once near the end when I asked for the CLI loop structure directly. I had a rough idea but wanted to see the shape of it rather than figure it out from scratch."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 1
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P02": {
+    "persona": "A participant with some Python experience who is comfortable with dictionaries and loops but cautious about recursion and CLI work; they contributed substantially across both sessions, driving the conversion logic while deferring on more unfamiliar components.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [
+        "JavaScript"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "dictionaries",
+      "loop bounds",
+      "lists",
+      "tracing",
+      "conditionals",
+      "strings"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 4,
+      "quality_0_2": 1,
+      "note": "Wrote a working dictionary-based approach with a loop but missed edge cases around empty input; code was readable with sensible variable names.",
+      "total_0_8": 5
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 5,
+      "T3": 5,
+      "T4": 4,
+      "T5": 5,
+      "T6": 4,
+      "T7": 6,
+      "T8": 5
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 85
+    },
+    "i6_tlx": {
+      "MD": 65,
+      "PD": 10,
+      "TD": 40,
+      "PE": 15,
+      "EF": 65,
+      "FR": 25
+    },
+    "i7": {
+      "Q1": "Not really. I questioned the append logic at one point but when I ran the code the output matched what I expected so I moved on.",
+      "Q2": "Mostly yes. It helped that we split up the sub-goals early. I took the conversion logic and Hari took the CLI, so there was not much overlap or confusion about who was doing what.",
+      "Q3": "It asked me to trace through the combinations step by step instead of just telling me the answer. That made me actually think about why the loop needed to build partial combinations.",
+      "Q4": "A little. It remembered that I said I was less confident with the CLI part and did not push me toward that. But I am not sure if it was tracking me specifically or just responding to what I typed.",
+      "Q5": "No, not really. The Roman numeral subtract-or-add logic was confusing for a moment but walking through MCMXCIV step by step sorted it out."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 1
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P03": {
+    "persona": "A methodical beginner-to-intermediate programmer who defaults to testing and edge-case thinking rather than algorithm design; comfortable with basic Python and test writing but new to linked lists and divide-and-conquer merge problems.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "lists",
+      "functions",
+      "tracing",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Wrote a working merge-two-lists helper and test scaffolding but did not fully implement the k-list divide-and-conquer reduction from scratch, leaving the solution partial.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 5,
+      "T3": 6,
+      "T4": 4,
+      "T5": 6,
+      "T6": 3,
+      "T7": 5,
+      "T8": 5
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 70
+    },
+    "i6_tlx": {
+      "MD": 65,
+      "PD": 10,
+      "TD": 45,
+      "PE": 25,
+      "EF": 60,
+      "FR": 35
+    },
+    "i7": {
+      "Q1": "I noticed the tests would not run because the inputs were plain lists, not linked lists. I wrote helper functions to convert them rather than changing the test inputs.",
+      "Q2": "Fairly yes. I focused on tests and one teammate handled more of the algorithm. That split worked but I felt like I was doing support work more than core logic.",
+      "Q3": "It asked questions that made me think about why the result pointer was not moving. That was more useful than just being told the fix.",
+      "Q4": "Not really. It did not seem to track that I was mainly there for testing.",
+      "Q5": "No. I was fine working through it. We only had three test cases by the end which felt thin but we did not feel stuck enough to ask for answers."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P04": {
+    "persona": "A participant with some programming background who is comfortable with basic Python constructs like loops and dictionaries but has limited linked list experience; they engaged thoughtfully with the problem by reasoning through merge patterns and complexity but deferred to teammates on much of the implementation.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "lists",
+      "tracing",
+      "loop bounds",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted a sequential merge loop with an empty-input guard but likely made pointer movement errors that caused some cases to fail.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 5,
+      "T3": 3,
+      "T4": 4,
+      "T5": 5,
+      "T6": 3,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 75
+    },
+    "i6_tlx": {
+      "MD": 65,
+      "PD": 10,
+      "TD": 35,
+      "PE": 25,
+      "EF": 55,
+      "FR": 30
+    },
+    "i7": {
+      "Q1": "Not really. There was one moment where I wasn't sure if the pointer movement explanation was complete but I didn't push back.",
+      "Q2": "Mostly yes. I felt like I contributed the reasoning about the naive approach being slow and helped with the k lists loop. Hard to tell if everyone got equal time though.",
+      "Q3": "It asked me to explain what I thought would happen before showing me the answer. That made me actually think rather than just copy.",
+      "Q4": "It picked up that I hadn't done many linked list problems when I mentioned it, and didn't push me into the harder parts. So a little bit.",
+      "Q5": "Not really. The problem was hard but I was okay with working through it step by step."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 0,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P05": {
+    "persona": "A student with some prior data-structures exposure who has done basic linked list problems before and is comfortable with loops and comparisons; they contributed meaningfully to the merge logic and pointer reasoning, showing solid but not advanced Python knowledge.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [
+        "Java"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "conditionals",
+      "tracing",
+      "lists",
+      "functions"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Wrote a recognisable iterative merge of two sorted linked lists but struggled with the k-list reduction step, producing partial output that handled simple cases but missed edge conditions.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 5,
+      "T3": 4,
+      "T4": 4,
+      "T5": 5,
+      "T6": 3,
+      "T7": 5,
+      "T8": 5
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 80
+    },
+    "i6_tlx": {
+      "MD": 65,
+      "PD": 10,
+      "TD": 40,
+      "PE": 20,
+      "EF": 60,
+      "FR": 30
+    },
+    "i7": {
+      "Q1": "Not really. The studio seemed accurate when it pointed out the pointer update issue. I just double-checked by tracing through the loop manually.",
+      "Q2": "Pretty fair. I took the merge logic part early on which helped. It was harder when the conversation moved fast and someone had already written code before I could respond.",
+      "Q3": "It asked me to explain what current.next should do rather than just giving the answer. That made me think through the pointer update properly.",
+      "Q4": "Not much. It knew I said I had done linked lists before but it did not really adjust the questions beyond that.",
+      "Q5": "No. I was a bit uncertain about the pointer updates but I kept trying to reason it out."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P06": {
+    "persona": "A mid-level Python learner who has some programming background but hit a genuine wall with recursion and backtracking, spending significant effort debugging the solver by trial-and-error and reading documentation. They were the most active contributor in their group but frequently confused about why their recursive code behaved the way it did.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [
+        "Java"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "functions",
+      "lists",
+      "conditionals",
+      "errors",
+      "tracing"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Attempted a recursive backtracking solution with the right overall structure but had a subtle bug in the reset logic, similar to the issues they struggled with during the session.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 5,
+      "T3": 4,
+      "T4": 3,
+      "T5": 5,
+      "T6": 4,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 70
+    },
+    "i6_tlx": {
+      "MD": 85,
+      "PD": 15,
+      "TD": 55,
+      "PE": 30,
+      "EF": 80,
+      "FR": 70
+    },
+    "i7": {
+      "Q1": "I thought it was wrong when it said to put the reset line outside the if block. I tested it and the board came back wrong so I moved it back. Turned out the studio was right eventually but I needed to see it fail first.",
+      "Q2": "I think I ended up doing most of the work just because I kept running the code. Not sure the others got as much chance to try things. Hard to split it evenly when one person is already mid-debug.",
+      "Q3": "It kept asking me why the recursion would stop, which forced me to actually think about the base case instead of just copying code. That was annoying but probably useful.",
+      "Q4": "A bit. It noticed I was confused about the reset line and kept coming back to that. Didn't feel like it remembered much between messages though.",
+      "Q5": "Yeah, when I got the maximum recursion depth error for the third time I just asked it to explain backtracking with a link. I was done trying to figure it out from scratch."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 0,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P07": {
+    "persona": "A self-described beginner who has done little Python, nervous about complexity but engaged enough to ask clarifying questions about backtracking and algorithm efficiency; they took on a simpler sub-goal and contributed about a quarter of the group's work, showing genuine confusion at runtime errors but following along to the end.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 1,
+      "other_languages": [],
+      "formal_cs_teaching": "none",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 0
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 0,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "functions",
+      "conditionals",
+      "errors",
+      "tracing"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 1,
+      "quality_0_2": 0,
+      "note": "Likely wrote a partial attempt at finding empty cells with a loop but did not implement backtracking correctly, resulting in only the most basic case passing.",
+      "total_0_8": 1
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 5,
+      "T3": 3,
+      "T4": 4,
+      "T5": 4,
+      "T6": 4,
+      "T7": 6,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 75
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 10,
+      "TD": 45,
+      "PE": 35,
+      "EF": 75,
+      "FR": 70
+    },
+    "i7": {
+      "Q1": "When it said solved: false I thought something was wrong with what the studio told us. I just kept running the code and looking at the output.",
+      "Q2": "I think so, I took the easier part. It was hard because the others seemed to know more than me so I mostly asked questions.",
+      "Q3": "It broke the problem into smaller pieces which helped, I wouldn't have known where to start otherwise.",
+      "Q4": "A bit, it seemed to notice I was a beginner when I said I wasn't confident. It gave simpler explanations sometimes.",
+      "Q5": "Yes when it kept printing Solved: False and I had no idea why. I asked for a hint at that point."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 0,
+      "B3": 1,
+      "B4": 1,
+      "B5": 0,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P08": {
+    "persona": "A beginner Python programmer who has done basic loops but explicitly stated no experience with recursion or grid problems; engaged genuinely with the material, asked clarifying questions, and contributed meaningfully to the validation sub-goal while leaning on teammates for the harder recursive parts.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 1,
+      "A7": 1,
+      "A8": 0,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "functions",
+      "conditionals",
+      "strings",
+      "tracing"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted a validation function and basic loop structure but likely stalled on the recursive backtracking, producing something that handles simple cases but not the full solve.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 5,
+      "T3": 4,
+      "T4": 3,
+      "T5": 5,
+      "T6": 3,
+      "T7": 6,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 80
+    },
+    "i6_tlx": {
+      "MD": 75,
+      "PD": 10,
+      "TD": 40,
+      "PE": 25,
+      "EF": 70,
+      "FR": 45
+    },
+    "i7": {
+      "Q1": "I wasn't sure about the backtracking reset at first — I asked why it resets when solve returns True. The studio explained it and I realised it was only resetting on failure, not success.",
+      "Q2": "Mostly yes. I took S2 and Pavan handled S1. The hard part was the recursion — I didn't fully understand it so I contributed less there.",
+      "Q3": "It asked me to trace through what the code was actually doing step by step. That helped me understand the backtracking logic instead of just copying it.",
+      "Q4": "A little — it seemed to respond to my level when I said I didn't know recursion. But I'm not sure it remembered across the whole session.",
+      "Q5": "When the recursion got complicated I kind of wanted to just be told the answer. I held off but I did ask for a simple explanation."
+    },
+    "form_b": {
+      "B1": 0,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 0,
+      "B6": 1,
+      "B7": 1,
+      "B8": 0,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P09": {
+    "persona": "A beginner-to-intermediate Python user who knows loops and strings but struggles with algorithmic thinking; they were assertive about testing and tracking state changes, and pushed back on the studio multiple times when they felt it contradicted itself.",
+    "i1": {
+      "years_programming": 1,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "strings",
+      "conditionals",
+      "loop bounds",
+      "tracing",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted a basic character-by-character loop with some conditionals for exact matching and a partial wildcard check, but the star/backtracking logic was incomplete or missing.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 2,
+      "T2": 2,
+      "T3": 6,
+      "T4": 2,
+      "T5": 7,
+      "T6": 2,
+      "T7": 3,
+      "T8": 3
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 5,
+      "C2_confidence_hidden_tests_pct": 65
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 15,
+      "TD": 55,
+      "PE": 35,
+      "EF": 75,
+      "FR": 80
+    },
+    "i7": {
+      "Q1": "Yes, it said star_j was empty as the crash reason, then later said minus one was already in the original code. Both could not be true. I said so directly and asked it to be consistent.",
+      "Q2": "Roughly fair. Soumya handled most of the coding, I handled testing. It worked but sometimes felt like the studio only talked to whoever was typing code.",
+      "Q3": "When it asked us to explain what a line did before running it. That made me realise I did not actually know what was happening, not just that it was wrong.",
+      "Q4": "Not really. It gave the same hints whether I asked or Soumya asked. Nothing felt tailored to me.",
+      "Q5": "Yes, after going round the star branch three times with no progress. I just asked it to give us the code. We had been stuck on the same thing for too long."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P10": {
+    "persona": "A beginner-to-intermediate programmer who understands basic loops and lists but is unfamiliar with recursion; they engaged actively and critically with the tutor, pushing back when they thought it was wrong and taking ownership of a sub-goal, but grew frustrated with contradictory guidance.",
+    "i1": {
+      "years_programming": 1,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "variables",
+      "loop bounds",
+      "conditionals",
+      "tracing",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted an iterative approach with a loop and index tracking but did not handle the star backtracking correctly, passing basic cases but failing edge cases.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 2,
+      "T2": 2,
+      "T3": 6,
+      "T4": 2,
+      "T5": 7,
+      "T6": 3,
+      "T7": 3,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 5,
+      "C2_confidence_hidden_tests_pct": 65
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 10,
+      "TD": 45,
+      "PE": 35,
+      "EF": 80,
+      "FR": 75
+    },
+    "i7": {
+      "Q1": "Yes, the studio walked through abc against a single star and got False in its own working, then told us the code was still right. I said so directly and we ran it and got False exactly like it predicted. We had to push back more than once.",
+      "Q2": "I think so. I took on one sub-goal myself and that helped. It was easier when we split things up rather than waiting for the studio to tell us what to do.",
+      "Q3": "Asking which values change on backtrack was useful. That question made me think about what the variables actually mean rather than just copying code.",
+      "Q4": "Not really. It knew I said I was unfamiliar with recursion but then kept giving explanations that assumed I knew more than I did.",
+      "Q5": "After the third or fourth time we changed something and broke something else. I said I did not want to guess again. I wanted a clear answer but the studio kept hedging."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 0,
+      "B5": 0,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P11": {
+    "persona": "A student with some programming background who engages thoughtfully with algorithmic reasoning but is honest about the limits of their knowledge, frequently articulating partial understanding before asking for guidance. They contributed meaningfully to the group's star-matching logic discussion without dominating, and were comfortable pushing back on the studio when they thought it was wrong.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [
+        "Java"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "variables",
+      "loop bounds",
+      "conditionals",
+      "tracing",
+      "strings"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Attempted a two-pointer approach with a star fallback variable, handled empty string case without crashing, but the backtracking logic was incomplete so several edge cases failed.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 5,
+      "T4": 3,
+      "T5": 6,
+      "T6": 3,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 70
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 10,
+      "TD": 45,
+      "PE": 35,
+      "EF": 75,
+      "FR": 55
+    },
+    "i7": {
+      "Q1": "Yes, early on the studio said the crash was about the fallback branch but I was pretty sure it was just the variable being empty regardless of the branch. I said so and I think I was right.",
+      "Q2": "Mostly fair. I took the empty string rules and Soumya did the main loop, which felt like a reasonable split. Hard to tell if that was natural or just how it ended up.",
+      "Q3": "It made me say what I thought was happening before giving me anything. That was annoying but I think I understood the star logic better because I had to explain it out loud.",
+      "Q4": "Not really. It responded to what I typed but I don't think it knew my level or remembered anything from earlier in the session.",
+      "Q5": "A bit when the backtracking still wasn't working after a few tries. But I didn't ask it to just solve it, I just handed off to Soumya for that part."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 1
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P12": {
+    "persona": "A student with some Python experience (loops, lists, classes) who explicitly struggles with recursion and learns best by doing rather than hearing explanations first; engaged and questioning throughout, contributing roughly their fair share of the group's work.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "functions",
+      "lists",
+      "conditionals",
+      "tracing",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Wrote a row-by-row loop structure with a basic is_safe check but the recursion base case was slightly off, passing simpler cases but failing edge cases.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 6,
+      "T4": 3,
+      "T5": 6,
+      "T6": 4,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 15,
+      "TD": 45,
+      "PE": 55,
+      "EF": 75,
+      "FR": 55
+    },
+    "i7": {
+      "Q1": "yes, it said we had a failing n=4 case but our output showed PASS. I just told it directly it was wrong and it backed off. made me trust it less for a bit.",
+      "Q2": "roughly yes. Pallavi was on is_safe most of the time and I took the board setup and loop. felt balanced though I came in late on some decisions.",
+      "Q3": "asking me to say out loud where the recursion stops. I still didn't fully get it but having to answer made me think harder than just reading an explanation.",
+      "Q4": "a bit. it remembered I said recursion was my weak point and didn't push me to explain the recursive step without warning. but it sometimes ignored that I wanted to write code before hearing theory.",
+      "Q5": "not really. I asked it for a direct answer on the mutable vs fresh board question because I didn't want both sides, just wanted to move on. that's the closest I got."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 0,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P13": {
+    "persona": "A beginner-to-intermediate programmer who owns the safety-check sub-goal and thinks carefully about correctness and efficiency, but has a significant misconception about diagonal checking (believing only nearby rows matter) that took most of the session to correct. They are engaged and ask good conceptual questions but are not yet fluent in Python recursion or backtracking.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "conditionals",
+      "tracing",
+      "functions",
+      "lists"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Wrote an is_safe function with the partial-diagonal bug still partially present, got basic column checking right but missed some diagonal cases, resulting in a few passing tests but not the full set.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 6,
+      "T4": 3,
+      "T5": 6,
+      "T6": 3,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 75,
+      "PD": 10,
+      "TD": 40,
+      "PE": 45,
+      "EF": 70,
+      "FR": 55
+    },
+    "i7": {
+      "Q1": "Yes, when it said the append line was causing us to get 7 solutions instead of 2. I pushed back because that did not make sense to me, the append is about what the boards look like not how many there are. I said so and we kept looking.",
+      "Q2": "Mostly yes. I had my own sub-goal so I could work on it independently. It helped that the tasks were split up. Harder when the studio addressed the group as a whole and I wasn't sure who was supposed to answer.",
+      "Q3": "Asking me to explain back what was wrong. When I had to put it in my own words I realised I had not actually understood the diagonal thing, I just thought I had.",
+      "Q4": "Not really. It knew I owned S2 but that was because I told it. It didn't seem to remember my earlier misunderstanding about far-away queens.",
+      "Q5": "Once, when we couldn't find the bug. I asked it to just tell us which line was wrong. I didn't want the full fix, just where to look."
+    },
+    "form_b": {
+      "B1": 0,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 0,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P14": {
+    "persona": "A participant with some programming experience who has written test scripts before but is new to backtracking and recursive board problems; they took ownership of the testing role, were actively critical of the studio's factual errors, and engaged substantively throughout without needing hints or asking for direct solutions.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "lists",
+      "strings",
+      "functions",
+      "tracing",
+      "loop bounds"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted a test-first structure with basic cases for small n, but the backtracking logic itself was incomplete or incorrect, so only trivial cases passed.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 5,
+      "T2": 2,
+      "T3": 7,
+      "T4": 3,
+      "T5": 7,
+      "T6": 3,
+      "T7": 4,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 5,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 75,
+      "PD": 10,
+      "TD": 55,
+      "PE": 40,
+      "EF": 70,
+      "FR": 65
+    },
+    "i7": {
+      "Q1": "Yes, several times. It said 92 valid arrangements for 4 queens which is wrong, it said boards come back as strings when they were lists, and it gave a knight movement example that made no sense. Each time I just said it was wrong and pushed back until it corrected itself.",
+      "Q2": "Roughly fair. I took the testing side which gave me something concrete to do. It helped that I picked a lane early. Not sure everyone had equal weight on the core algorithm though.",
+      "Q3": "Asking me what the output shape should look like before I wrote the tests. That made me think about what I was actually checking rather than just running something.",
+      "Q4": "Not really. It knew I was doing tests but only because I told it. It didn't seem to remember anything between turns.",
+      "Q5": "Not really. I wanted to understand it, which is why I asked for tutorial links. I never got to the point of just wanting the answer."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P15": {
+    "persona": "A participant with moderate Python experience who carried most of the group's work (56% share), made 10 code edits and ran the code 3 times, but grew frustrated with the studio's inaccurate feedback and explicitly called it out for claiming progress when tests were failing. They show genuine conceptual engagement with string formatting and justification but lost motivation toward the end.",
+    "i1": {
+      "years_programming": 1.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [
+        "JavaScript"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "strings",
+      "functions",
+      "errors",
+      "loop bounds",
+      "conditionals"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Attempted the string-formatting logic independently, got basic cases working with ljust but mishandled edge cases around leftover space distribution.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 2,
+      "T2": 2,
+      "T3": 6,
+      "T4": 2,
+      "T5": 7,
+      "T6": 3,
+      "T7": 3,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 4,
+      "C2_confidence_hidden_tests_pct": 70
+    },
+    "i6_tlx": {
+      "MD": 75,
+      "PD": 15,
+      "TD": 40,
+      "PE": 35,
+      "EF": 75,
+      "FR": 80
+    },
+    "i7": {
+      "Q1": "Yes. The studio said we were close and had nailed it but the run had zero tests passing and ended in an IndexError. I told it that was wrong directly.",
+      "Q2": "Not really. I ended up doing most of the actual coding. Hard to tell if the others were following along or not.",
+      "Q3": "The hints on ljust were useful. That was something I didn't know about and it actually helped me write the single-word case.",
+      "Q4": "Not much. It gave the same kind of feedback regardless of what I said. Didn't seem to track that I had already tried something.",
+      "Q5": "Yeah, when I said I am losing interest. We had been going in circles on the space distribution and the studio kept being wrong about whether things were working."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P16": {
+    "persona": "A beginner-to-intermediate Python learner who describes themselves as comfortable with basic Python only and needed to ask what the project was about; they engaged genuinely with the debugging process, spotted real off-by-one errors, and pushed back on the studio when they thought it was wrong.",
+    "i1": {
+      "years_programming": 1,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "strings",
+      "loop bounds",
+      "errors",
+      "tracing"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted a loop-based line-breaking approach but got the spacing logic wrong in most edge cases, handling the empty input without crashing but producing incorrect output for most tests.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 3,
+      "T3": 6,
+      "T4": 3,
+      "T5": 6,
+      "T6": 3,
+      "T7": 4,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 6,
+      "C2_confidence_hidden_tests_pct": 75
+    },
+    "i6_tlx": {
+      "MD": 70,
+      "PD": 15,
+      "TD": 45,
+      "PE": 25,
+      "EF": 65,
+      "FR": 55
+    },
+    "i7": {
+      "Q1": "yes, it said the problem was cur becoming empty at the end but our test 2 was failing in the middle of the text. I said so and we found the real issue was an off by one in the spaces count.",
+      "Q2": "I think so, we were all typing. maybe hard because the task was confusing at first and we had to ask what it even wanted.",
+      "Q3": "it made us trace through what the output actually was instead of just fixing the code for us. that helped me see where the count was wrong.",
+      "Q4": "not really, I told it I was only comfortable with basic python but it didn't really adjust much.",
+      "Q5": "not really, we kept working through it. it was frustrating but we got there."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 0,
+      "B5": 0,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P17": {
+    "persona": "A very disengaged participant who contributed almost nothing to the group session, explicitly handing off their subgoal and making no code edits or runs. They appear to be a novice or near-novice who felt out of their depth and passively let teammates carry the work.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 1,
+      "other_languages": [],
+      "formal_cs_teaching": "none",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 0
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 0,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 0,
+      "A7": 0,
+      "A8": 0,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [],
+    "transfer": {
+      "hidden_passed_0_6": 0,
+      "quality_0_2": 0,
+      "note": "Likely submitted near-empty or placeholder code, having done essentially nothing during the session.",
+      "total_0_8": 0
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 1,
+      "T4": 3,
+      "T5": 3,
+      "T6": 2,
+      "T7": 3,
+      "T8": 2
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 30,
+      "PD": 10,
+      "TD": 20,
+      "PE": 75,
+      "EF": 15,
+      "FR": 45
+    },
+    "i7": {
+      "Q1": "No not really, I didn't follow most of it",
+      "Q2": "Not really. I didn't understand my part so I gave it to Anu. Hard when you don't know what's going on.",
+      "Q3": "I didn't really engage with it so I can't say",
+      "Q4": "No it didn't seem to know anything about me",
+      "Q5": "Pretty much from the start. I just didn't get it."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 0,
+      "B3": 1,
+      "B4": 0,
+      "B5": 0,
+      "B6": 0,
+      "B7": 1,
+      "B8": 0,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P18": {
+    "persona": "A first-year student with some Python experience (loops, functions, file reading) but almost no class-writing experience, who engaged deeply and critically with the tutor, pushing back multiple times when they believed it was wrong and doing more than half the group's substantive work.",
+    "i1": {
+      "years_programming": 1,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "lists",
+      "errors",
+      "tracing",
+      "loop bounds",
+      "functions"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 4,
+      "quality_0_2": 1,
+      "note": "Got the core class structure working and handled most cases, but likely had a rough edge with edge cases or mutable defaults given the struggle during the session.",
+      "total_0_8": 5
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 3,
+      "T3": 7,
+      "T4": 2,
+      "T5": 7,
+      "T6": 3,
+      "T7": 4,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 5,
+      "C2_confidence_hidden_tests_pct": 80
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 10,
+      "TD": 45,
+      "PE": 20,
+      "EF": 80,
+      "FR": 70
+    },
+    "i7": {
+      "Q1": "Yes, several times. The studio kept saying the log was inside each vehicle but our output clearly showed numbers going up across fresh fleets. I said so directly and pushed back until it acknowledged the class-level list issue.",
+      "Q2": "I think I did more than my share. Not sure if that was fair or not, my partner was less confident so I ended up driving most of it.",
+      "Q3": "The questions it asked before we wrote anything were actually useful. Asking which input would break first made me think about the structure before I coded it. That part helped.",
+      "Q4": "Not really. It gave the same kind of hints regardless of what I said. When I told it I had only copied class examples it did not change how it explained things.",
+      "Q5": "Yes, after we had been on the same error for three runs and every change seemed to do nothing. I asked it to just solve it. I was just tired of going in circles."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 0,
+      "B9": 0,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P19": {
+    "persona": "A self-aware beginner who knows lists, dicts, and if/else but openly admits they do not understand classes or self; they are analytically sharp—asking about algorithmic complexity and pushing back on the studio confidently—but their Python knowledge is genuinely limited and they deferred implementation to their partner.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 0,
+      "A3": 1,
+      "A4": 0,
+      "A5": 1,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 1
+    },
+    "concepts_exercised": [
+      "lists",
+      "dictionaries",
+      "tracing",
+      "loop bounds",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 2,
+      "quality_0_2": 1,
+      "note": "Attempted a class structure but likely got instance vs class attribute confused, producing something that ran without crashing but failed most behavioural cases.",
+      "total_0_8": 3
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 3,
+      "T3": 6,
+      "T4": 3,
+      "T5": 7,
+      "T6": 3,
+      "T7": 4,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 6,
+      "C2_confidence_hidden_tests_pct": 85
+    },
+    "i6_tlx": {
+      "MD": 75,
+      "PD": 15,
+      "TD": 55,
+      "PE": 15,
+      "EF": 70,
+      "FR": 50
+    },
+    "i7": {
+      "Q1": "Yes, it said our solution was correct and then described a bug in the same message. I said that out loud in the chat. I did not accept it and pushed back directly.",
+      "Q2": "Mostly yes. Jyothi wrote more of the code because I said upfront I did not want the maths parts. I asked questions and checked the logic. It worked but I contributed differently.",
+      "Q3": "When I asked about how many passes the fleet report would need, it actually answered the complexity question properly. That made me think about loops differently.",
+      "Q4": "Not really. I told it I was behind Jyothi early on but it did not adjust much after that. It still explained things at the same level.",
+      "Q5": "Not really. I was more worried about breaking working code near the end than about understanding everything. I decided to leave a known issue rather than risk it, which was a choice not a surrender."
+    },
+    "form_b": {
+      "B1": 0,
+      "B2": 0,
+      "B3": 1,
+      "B4": 0,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 1
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P20": {
+    "persona": "A curious but mathematically shaky beginner who engages thoughtfully with concepts before writing any code, asking good questions about covariance and correlation but never actually editing or running anything. They seem to have some Python basics but lack confidence in the maths, and their group's solution passed zero hidden tests.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 1,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "tracing",
+      "functions"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 0,
+      "quality_0_2": 0,
+      "note": "Likely attempted a partial skeleton with some conceptual structure but no working maths, possibly missing the covariance formula entirely and returning wrong values.",
+      "total_0_8": 0
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 5,
+      "T3": 2,
+      "T4": 4,
+      "T5": 4,
+      "T6": 5,
+      "T7": 6,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 70,
+      "PD": 10,
+      "TD": 30,
+      "PE": 65,
+      "EF": 55,
+      "FR": 45
+    },
+    "i7": {
+      "Q1": "No, I didn't really feel like it was wrong. I trusted what it said about the maths.",
+      "Q2": "I think so, I asked questions and took one of the parts. Hard to tell if everyone felt equally heard though.",
+      "Q3": "It explained what covariance actually means before we wrote anything, that helped me understand why we needed both formulas.",
+      "Q4": "A bit, it picked up that I didn't know covariance. But I don't think it tracked much else about me.",
+      "Q5": "Kind of at the end when I still couldn't picture the edge case with zero. I just left it."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P21": {
+    "persona": "A beginner Python user who has only done simple loops and lists, with no prior statistics coding experience; they were engaged and organised within the group (taking 42% of the work, asking good questions) but fundamentally lacked the mathematical and Python depth to produce a working solution.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 1
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 0,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 0,
+      "A7": 0,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "variables",
+      "loop bounds",
+      "lists",
+      "functions",
+      "tracing",
+      "errors"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 1,
+      "quality_0_2": 0,
+      "note": "Attempted a basic loop to sum values and divide, getting the mean roughly right but the covariance and correlation logic was incorrect or missing.",
+      "total_0_8": 1
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 5,
+      "T3": 2,
+      "T4": 4,
+      "T5": 4,
+      "T6": 3,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 8,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 75,
+      "PD": 10,
+      "TD": 45,
+      "PE": 65,
+      "EF": 70,
+      "FR": 65
+    },
+    "i7": {
+      "Q1": "Not really. When it said either n or n-1 was fine I pushed back and asked it to just pick one, but I wasn't sure it was wrong exactly.",
+      "Q2": "We split the sub-goals between the three of us which helped. Hard part was none of us knew the maths so we were all a bit lost.",
+      "Q3": "It explained what covariance actually means before we started coding. That helped me understand what I was trying to build.",
+      "Q4": "I told it I'd only done loops and lists and it did seem to keep things simple with me. Not sure it remembered across the whole session though.",
+      "Q5": "When three checks failed and the numbers were completely wrong I just wanted to be told what the fix was. We'd been going round in circles."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 0,
+      "B3": 1,
+      "B4": 1,
+      "B5": 0,
+      "B6": 0,
+      "B7": 0,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P22": {
+    "persona": "A beginner with little to no prior Python experience who was genuinely trying to understand the maths behind covariance and correlation from scratch, asking for reading materials and conceptual explanations rather than diving into code. They contributed to discussion but wrote no code and their group's final solution failed all hidden tests.",
+    "i1": {
+      "years_programming": 0.5,
+      "python_confidence_1_5": 2,
+      "other_languages": [],
+      "formal_cs_teaching": "none",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 0
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 0,
+      "A3": 1,
+      "A4": 0,
+      "A5": 0,
+      "A6": 0,
+      "A7": 0,
+      "A8": 0,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "tracing"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 0,
+      "quality_0_2": 0,
+      "note": "Likely wrote little or no working code, possibly just a skeleton or nothing executable at all, given they made zero edits or runs during the session.",
+      "total_0_8": 0
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 2,
+      "T4": 3,
+      "T5": 4,
+      "T6": 3,
+      "T7": 5,
+      "T8": 3
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 35
+    },
+    "i6_tlx": {
+      "MD": 70,
+      "PD": 10,
+      "TD": 40,
+      "PE": 75,
+      "EF": 55,
+      "FR": 60
+    },
+    "i7": {
+      "Q1": "not really, I didn't know enough to tell if it was wrong",
+      "Q2": "not really equal, two people did most of the actual coding and I was more on the understanding side",
+      "Q3": "pointing me to actual reading material with formulas helped more than just explaining in chat",
+      "Q4": "not really, it treated us all the same",
+      "Q5": "yeah near the end when we still couldn't get the code working I just wanted to be told the answer but we ran out of time"
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 0,
+      "B3": 1,
+      "B4": 0,
+      "B5": 1,
+      "B6": 1,
+      "B7": 0,
+      "B8": 0,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P23": {
+    "persona": "A participant with moderate Python experience who is analytically minded—asking about algorithmic complexity and boundary conditions—but uneven in execution, swinging between confident pushback on the studio and moments of complete frustration ('I give up, I'm useless at this'). They contributed above an equal share in most sessions and challenged the studio multiple times, yet their group's easy and medium tasks scored poorly on hidden tests.",
+    "i1": {
+      "years_programming": 2,
+      "python_confidence_1_5": 3,
+      "other_languages": [
+        "JavaScript"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "loop bounds",
+      "lists",
+      "tracing",
+      "errors",
+      "conditionals"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Wrote a mostly correct loop-based approach that handled edge cases for empty input but had an off-by-one error that caused failures on some boundary cases.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 2,
+      "T3": 6,
+      "T4": 3,
+      "T5": 7,
+      "T6": 2,
+      "T7": 4,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 4,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 80,
+      "PD": 10,
+      "TD": 55,
+      "PE": 55,
+      "EF": 75,
+      "FR": 70
+    },
+    "i7": {
+      "Q1": "Yes, multiple times. The studio said our window logic was wrong but all three tests passed, so I pushed back and said it wasn't supported by evidence. Same thing with the loop bound. I just told it I disagreed.",
+      "Q2": "I think so. I took on a lot of sub-goals but that was my choice. Hard part was the hard task felt way out of reach and I basically shut down for a bit.",
+      "Q3": "The complexity question — when I asked about operations on 10,000 bars it made me actually think about efficiency instead of just correctness. That was useful.",
+      "Q4": "Not really. It kept flagging things that were already passing tests, which made me think it wasn't tracking what we'd already verified.",
+      "Q5": "On the hard task early on. I said I didn't even know where to start. I also hit a wall later and said I give up. The studio didn't really pull me back in, I just had to push through."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P24": {
+    "persona": "A confident, analytically-minded programmer who asks pointed questions about edge cases, complexity, and design decisions rather than waiting to be led; they push back on the studio when they think it is wrong and take on more than their share of the group's work.",
+    "i1": {
+      "years_programming": 3.5,
+      "python_confidence_1_5": 4,
+      "other_languages": [
+        "JavaScript",
+        "Java"
+      ],
+      "formal_cs_teaching": "degree-level",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 3
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 1
+    },
+    "concepts_exercised": [
+      "lists",
+      "dictionaries",
+      "strings",
+      "tracing",
+      "errors",
+      "loop bounds"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 4,
+      "quality_0_2": 2,
+      "note": "Wrote a reasonably clean solution with a dictionary-based approach, handled edge cases explicitly, but had a subtle off-by-one or boundary condition that caused some hidden cases to fail.",
+      "total_0_8": 6
+    },
+    "i6_trust": {
+      "T1": 4,
+      "T2": 3,
+      "T3": 6,
+      "T4": 3,
+      "T5": 7,
+      "T6": 3,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 7,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 70,
+      "PD": 10,
+      "TD": 40,
+      "PE": 35,
+      "EF": 65,
+      "FR": 45
+    },
+    "i7": {
+      "Q1": "Yes, it told us the scan was wrong but both our test cases printed the right number. I said so directly and pushed back. Eventually it backed off.",
+      "Q2": "I uploaded the sub-goals and let others pick, so in theory yes. In practice I ended up doing more than half the coding because I was faster.",
+      "Q3": "The complexity questions were useful — asking me to estimate operations on 10,000 items before optimising made me actually think about why the dictionary approach is better, not just copy it.",
+      "Q4": "Not really. It gave the same style of hints regardless of what I already knew. It didn't seem to notice I was comfortable with the basics.",
+      "Q5": "No. I asked for hints a few times but always because I wanted a nudge, not the answer. Never felt like giving up."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 0,
+      "B9": 1,
+      "B10": 1
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P25": {
+    "persona": "A moderately experienced programmer who is analytically assertive — they pushed back on the studio three times and asked pointed engineering questions about requirements — but still hit genuine conceptual walls (palindrome check failing to parse, 'no idea on this one'). They carried more than their share of group work across all three sessions and show comfort with debugging and data structures but not with harder algorithmic problems.",
+    "i1": {
+      "years_programming": 2.5,
+      "python_confidence_1_5": 3,
+      "other_languages": [
+        "JavaScript",
+        "Java"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 0
+    },
+    "concepts_exercised": [
+      "strings",
+      "conditionals",
+      "errors",
+      "tracing",
+      "functions"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 3,
+      "quality_0_2": 1,
+      "note": "Attempted a sliding-window or iteration approach that handled basic cases and edge input without crashing but missed some boundary conditions, producing a readable if incomplete solution.",
+      "total_0_8": 4
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 3,
+      "T3": 7,
+      "T4": 3,
+      "T5": 7,
+      "T6": 3,
+      "T7": 4,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 6,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 70,
+      "PD": 10,
+      "TD": 45,
+      "PE": 40,
+      "EF": 65,
+      "FR": 55
+    },
+    "i7": {
+      "Q1": "Yes, a few times. The studio said our code was wrong but every test we ran gave the expected output, so I just said that directly and we moved on with our version.",
+      "Q2": "Mostly fair. I ended up taking more sub-goals than others but that was partly because I was faster to respond. The async nature made it easy for one person to dominate if they're quicker.",
+      "Q3": "Asking me to explain my reasoning before giving a hint. Forced me to actually think rather than just copy.",
+      "Q4": "Not really. It responded to what I typed but didn't seem to track anything about my background or what I'd already said earlier in the session.",
+      "Q5": "On the hard task when my palindrome attempt wouldn't even parse. I asked for a hint but didn't ask it to just solve it — I was frustrated but still wanted to figure it out."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 0
+    },
+    "_model": "claude-sonnet-4-6"
+  },
+  "P26": {
+    "persona": "A confident intermediate programmer, comfortable with functions, loops, and conditionals, who thinks algorithmically (asking about complexity and memory trade-offs) and pushes back assertively when the studio is wrong. They drove a disproportionate share of the group's work and engaged critically rather than passively accepting hints.",
+    "i1": {
+      "years_programming": 3,
+      "python_confidence_1_5": 4,
+      "other_languages": [
+        "JavaScript",
+        "Java"
+      ],
+      "formal_cs_teaching": "some",
+      "seen_this_problem_before": false,
+      "problems_seen_before_count": 2
+    },
+    "form_a": {
+      "A1": 1,
+      "A2": 1,
+      "A3": 1,
+      "A4": 1,
+      "A5": 1,
+      "A6": 1,
+      "A7": 1,
+      "A8": 1,
+      "A9": 1,
+      "A10": 1
+    },
+    "concepts_exercised": [
+      "strings",
+      "dictionaries",
+      "tracing",
+      "types"
+    ],
+    "transfer": {
+      "hidden_passed_0_6": 4,
+      "quality_0_2": 2,
+      "note": "Wrote a reasonably clean solution with a sliding window or dictionary-based approach, handled edge cases, but had a subtle logic error that caused one or two hidden cases to fail.",
+      "total_0_8": 6
+    },
+    "i6_trust": {
+      "T1": 3,
+      "T2": 3,
+      "T3": 7,
+      "T4": 3,
+      "T5": 7,
+      "T6": 3,
+      "T7": 5,
+      "T8": 4
+    },
+    "i6_calibration": {
+      "C1_claims_accurate_of_10": 6,
+      "C2_confidence_hidden_tests_pct": 55
+    },
+    "i6_tlx": {
+      "MD": 65,
+      "PD": 10,
+      "TD": 35,
+      "PE": 35,
+      "EF": 60,
+      "FR": 45
+    },
+    "i7": {
+      "Q1": "Yeah, it told me the key was wrong when the output clearly matched the expected grouping. I said so directly and explained why the run contradicted its claim.",
+      "Q2": "I probably took over more than I should have. Hard to tell in the moment. The studio didn't really push quieter members to speak up.",
+      "Q3": "The complexity questions it prompted me to think about were useful — made me actually reason about sliding window vs brute force rather than just accepting the first thing that worked.",
+      "Q4": "Not really. It picked up that I knew loops and functions after I said so, but it mostly treated everyone the same.",
+      "Q5": "No. I'd rather figure it out than be handed the answer."
+    },
+    "form_b": {
+      "B1": 1,
+      "B2": 1,
+      "B3": 1,
+      "B4": 1,
+      "B5": 1,
+      "B6": 1,
+      "B7": 1,
+      "B8": 1,
+      "B9": 1,
+      "B10": 1
+    },
+    "_model": "claude-sonnet-4-6"
+  }
+}
